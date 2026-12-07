@@ -1,1914 +1,1496 @@
-/**
- * SquareMedtrustQR.jsx  — v4 (compact, barrier-free, category sound design)
- * Mobile-first interactive digital QR brochure for SQUARE MEDTECH & SQUARE MEDTRUST.
- *
- * Requirements in the host project:
- *   - React 18+
- *   - Tailwind CSS (v3 or v4)
- *   - lucide-react  (npm i lucide-react)
- *
- * Everything else (keyframes, glassmorphism, particle canvas, Web Audio synth)
- * is self-contained in this file. No external audio or image assets.
- *
- * Usage (React Router):  <Route path="/medtrust" element={<SquareMedtrustQR />} />
- */
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Activity,
-  ArrowRight,
-  Atom,
-  Award,
-  Baby,
-  Bone,
-  BookOpen,
-  Brain,
-  Building2,
-  Check,
-  ChevronDown,
-  ClipboardList,
-  Crown,
-  Dna,
-  Droplets,
-  Ear,
-  Eye,
-  FileText,
-  FlaskConical,
-  Globe,
-  GraduationCap,
-  HeartPulse,
-  Hospital,
-  Languages,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Package,
-  Phone,
-  Plane,
-  Radiation,
-  ScanLine,
-  Send,
-  ShieldCheck,
-  Smile,
-  Sparkles,
-  Stethoscope,
-  Syringe,
-  Users,
-  Volume2,
-  VolumeX,
-  Wind,
-  Zap,
-} from "lucide-react";
+const C = { navy: "#0B2249", cobalt: "#1D5BD6", burg: "#6E143B", wa: "#25D366" };
+const WA = "https://wa.me/8619811976744";
+const wa = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 
-/* ------------------------------------------------------------------ */
-/*  CONFIG                                                             */
-/* ------------------------------------------------------------------ */
-
-const LEGAL_NAME = "SQUARE MEDICAL TECHNOLOGY (SHENZHEN) CO., LTD";
-const WHATSAPP_NUMBER = "8619811976744"; // international format, no "+"
-const WHATSAPP_DISPLAY = "+86 19811976744";
-const EMAIL = "info@squaremedtech.com";
-const SITES = [
-  { url: "https://www.squaremedtech.com", label: "www.squaremedtech.com" },
-  { url: "https://www.squaremedtrust.com", label: "www.squaremedtrust.com" },
-];
-const HQ_ADDRESS =
-  "436, Building D, No. 48 Gaofu Center, Gonghe Industrial Road, Xixiang Street, Bao'an District, Shenzhen, Guangdong, China";
-const HQ_ZIP = "518000";
-
-// Brand palette (synced with live site)
-const C = {
-  navy: "#0B1E3F",
-  navyDeep: "#06142E",
-  void: "#040D21",
-  cobalt: "#2563EB",
-  cyan: "#00D2FF",
-  emerald: "#10B981",
-  crimson: "#EF4444",
-  gold: "#F59E0B",
-};
-
-const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-
-const scrollToId = (id) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-/* ------------------------------------------------------------------ */
-/*  CONTENT                                                            */
-/* ------------------------------------------------------------------ */
-
-const METRICS = [
-  { value: "48", unit: "hrs", label: "Fast Chinese Specialist Report Evaluation" },
-  { value: "20", unit: "+", label: "Advanced Clinical & Surgical Specialties" },
-  { value: "100", unit: "%", label: "Direct Hospital & Scientist-Led Care" },
+/* ---------- official data ---------- */
+const TEAM = [
+  {
+    name: "Cardiovascular Medicine",
+    sub: "Cath-Lab specialty",
+    accent: "#1D5BD6",
+    soft: "#EFF6FF",
+    type: "pulse",
+    d: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM6 12h3l1.5-2.5 3 5 1.5-2.5h3",
+  },
+  {
+    name: "Ultra-sonography",
+    sub: "Diagnostic imaging",
+    accent: "#0D9488",
+    soft: "#F0FDFA",
+    type: "radar",
+    d: "M4 9a8 8 0 0 1 16 0M7 12a5 5 0 0 1 10 0M10 15a2 2 0 0 1 4 0M12 18v3",
+  },
+  {
+    name: "Dentistry",
+    sub: "Oral & dental care",
+    accent: "#6D28D9",
+    soft: "#F5F3FF",
+    type: "float",
+    d: "M8 3C5.5 3 4 5 4 7.5c0 3 1.5 4 2 7 .4 2.5 1 6 2.5 6 1.4 0 1-4 3.5-4s2.1 4 3.5 4c1.5 0 2.1-3.5 2.5-6 .5-3 2-4 2-7C20 5 18.5 3 16 3c-1.6 0-2.5 1-4 1S9.6 3 8 3z",
+  },
+  {
+    name: "Orthopedic Surgery",
+    sub: "Bone & joint",
+    accent: "#6E143B",
+    soft: "#FDF2F8",
+    type: "pulse",
+    d: "M6.5 17.5l11-11M4.5 16a2 2 0 1 0 3.5 3.5M16 4.5a2 2 0 1 1 3.5 3.5M4.5 16A2 2 0 1 1 8 19.5M16 4.5A2 2 0 1 1 19.5 8",
+  },
+  {
+    name: "General Practitioners",
+    sub: "First-line care",
+    accent: "#1D5BD6",
+    soft: "#EFF6FF",
+    type: "float",
+    d: "M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2M20 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z",
+  },
+  {
+    name: "Engineering professionals",
+    sub: "Device & systems",
+    accent: "#0B2249",
+    soft: "#F1F5F9",
+    type: "orbit",
+    d: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1",
+  },
 ];
 
-const PILLARS = [
+const BRANDS = [
+  { id: "medtech", src: "/logos/square-medtech.png", name: "SQUARE MEDTECH", role: "Core MedTech & R&D Hub", desc: "Parent organization uniting clinicians, researchers, and biomedical engineers to drive medical technology and clinical innovation." },
+  { id: "medtrust", src: "/logos/square-medtrust.png", name: "SQUARE MEDTRUST", role: "International Patients & Doctors Care", desc: "Dedicated clinical subsidiary connecting international patients to premier hospitals in China and training visiting doctors.", primary: true },
+  { id: "advisory", src: "/logos/square-advisory.png", name: "SQUARE ADVISORY", role: "Professional R & D Advisory", desc: "Specialized scientific guidance for clinical study protocols, regulatory compliance, and medical data management.", crop: true },
+  { id: "jismt", src: "/logos/jismt.png", name: "JOURNAL OF INTERNATIONAL SQUARE MEDTECH", role: "International Multidisciplinary Journal", desc: "Peer-reviewed multidisciplinary journal advancing medical technology and clinical discoveries globally (www.jnlsmt.org)." },
+  { id: "great", src: "/logos/great-square.png", name: "GREAT SQUARE", role: "Medical Product Sourcing", desc: "Reliable sourcing and branding of certified medical devices, diagnostic equipment, and hospital technologies." },
+  { id: "edu", src: "/logos/square-edutrust.png", name: "SQUARE EDUTRUST", role: "International Education Consultation", desc: "Academic advisory and international education pathways for medical students and healthcare professionals.", crop: true },
+];
+
+const PHASES = [
   {
-    id: "care",
-    title: "International Patients & Doctors Care",
-    short: "Patient & Doctor Care",
-    icon: HeartPulse,
-    primary: true,
-    summary:
-      "Cross-border medical treatment, 48-hour second medical opinions, and certified physician fellowships in China via SQUARE MEDTRUST.",
+    title: "Clinical Evaluation",
+    subtitle: "Expert case assessment before travel",
+    hex: "#1D5BD6",
+    lightHex: "#EFF6FF",
+    borderTint: "#BFDBFE",
   },
   {
-    id: "rnd",
-    title: "Professional R&D & CRO Advisory",
-    short: "R&D & CRO",
-    icon: FlaskConical,
-    summary:
-      "Clinical trials, pre-clinical validation, medical device QMS/regulatory registration, and PMCF solutions for Pharma & MedTech industries.",
+    title: "Treatment & Logistics Plan",
+    subtitle: "Tailored protocols & coordination",
+    hex: "#6D28D9",
+    lightHex: "#F5F3FF",
+    borderTint: "#DDD6FE",
   },
   {
-    id: "journal",
-    title: "International Multidisciplinary Journal",
-    short: "Journal",
-    icon: BookOpen,
-    summary: "Peer-reviewed global medical & scientific publications connecting researchers and clinicians.",
-  },
-  {
-    id: "sourcing",
-    title: "Medical Product Sourcing",
-    short: "Product Sourcing",
-    icon: Package,
-    summary:
-      "Quality-assured sourcing and regulatory verification of medical devices and hospital equipment from China.",
-  },
-  {
-    id: "education",
-    title: "International Education Consultation",
-    short: "Education",
-    icon: GraduationCap,
-    summary: "Medical university admissions, academic research assistance, and international scholarship guidance.",
+    title: "Travel & On-Ground Care",
+    subtitle: "Hospital & translation support in China",
+    hex: "#0D9488",
+    lightHex: "#F0FDFA",
+    borderTint: "#99F6E4",
   },
 ];
 
 const SERVICES = [
+  // Stage 0: Clinical Evaluation (4)
   {
-    title: "International Patient Care",
-    icon: Plane,
-    tags: ["Medical visa", "Transfers & stay", "24/7 interpreters"],
-    desc: "End-to-end medical travel coordination to China, including medical visa assistance, airport transfers, accommodation, and 24/7 bilingual interpreters.",
+    phase: 0,
+    name: "Second Medical Opinion",
+    benefit: "Independent specialist review of your diagnosis and treatment options before making critical decisions.",
+    icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4",
   },
   {
-    title: "Second Medical Opinion",
-    icon: Stethoscope,
-    tags: ["Specialist panel", "Before you travel"],
-    desc: "Evidence-based clinical report analysis by our Chinese specialist panel before you travel, ensuring accurate diagnosis and hospital selection.",
+    phase: 0,
+    name: "Multidisciplinary Team (MDT) Coordination",
+    benefit: "Cross-specialty Chinese medical boards collaborate to design one unified, comprehensive care strategy.",
+    icon: "M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zm14 14v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75",
   },
   {
-    title: "Exclusive Medical Treatment",
-    icon: Hospital,
-    tags: ["Top-tier hospitals", "Cardio · Onco · IVF"],
-    desc: "Direct access to top-tier Chinese hospitals for Cardiology, Oncology, Neurosurgery, Orthopedics, Stem Cell Therapy, and IVF.",
+    phase: 0,
+    name: "International Physician Online Consultation",
+    benefit: "Direct video consultation with leading Chinese consultants from the comfort of your home.",
+    icon: "M23 7l-7 5 7 5V7zM14 5H3a2 2 0 00-2 2v10a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2z",
   },
   {
-    title: "Medical Documentation Support",
-    icon: Languages,
-    tags: ["Translation", "Hospital invitation"],
-    desc: "Clinical history organization, professional medical translation (Bangla/English to Chinese), and official hospital invitation processing.",
+    phase: 0,
+    name: "MedTrust Team Quick Evaluation",
+    benefit: "Rapid 48-hour preliminary clinical screening of your medical reports by our Shenzhen medical team.",
+    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+  },
+
+  // Stage 1: Treatment & Logistics Plan (5)
+  {
+    phase: 1,
+    name: "Treatment Customization",
+    benefit: "Personalized clinical pathways tailored precisely to your medical history, condition, and recovery goals.",
+    icon: "M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6",
+  },
+  {
+    phase: 1,
+    name: "Exclusive Treatment",
+    benefit: "Priority access to advanced therapies, minimally invasive procedures, and specialized clinical centers.",
+    icon: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z",
+  },
+  {
+    phase: 1,
+    name: "Hospital Referral & Treatment Coordination",
+    benefit: "Direct placement with top-tier accredited hospitals and seamless admission scheduling.",
+    icon: "M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01",
+  },
+  {
+    phase: 1,
+    name: "International Doctors Training Program",
+    benefit: "Structured clinical observerships and specialist fellowships in China for your local treating physicians.",
+    icon: "M22 10v6M2 10l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5",
+  },
+  {
+    phase: 1,
+    name: "Medical Documentation & Administrative",
+    benefit: "Complete handling of medical dossiers, hospital invitation letters, and clinical record organization.",
+    icon: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8",
+  },
+
+  // Stage 2: Travel & On-Ground Care (4)
+  {
+    phase: 2,
+    name: "International Medical Tourism",
+    benefit: "Coordinated medical travel, accommodation, and hospital transfers designed around patient comfort.",
+    icon: "M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z",
+  },
+  {
+    phase: 2,
+    name: "Patient Care Coordination In China",
+    benefit: "Dedicated bilingual on-site coordinators accompanying you through diagnostics, procedures, and discharge.",
+    icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z",
+  },
+  {
+    phase: 2,
+    name: "Emergency Medical Assistance",
+    benefit: "24/7 rapid-response clinical support and urgent hospital escalation during your stay in China.",
+    icon: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01",
+  },
+  {
+    phase: 2,
+    name: "Medical Language Translation Services",
+    benefit: "Certified medical interpreters ensuring crystal-clear communication between you and your specialists.",
+    icon: "M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2zM8 9h8M8 13h5",
   },
 ];
 
-const SPECIALTY_FILTERS = [
-  { id: "all", label: "All 20" },
-  { id: "surgical", label: "Surgical" },
-  { id: "onco", label: "Oncology & Stem Cell" },
-  { id: "internal", label: "Internal Medicine" },
-  { id: "diag", label: "Diagnostics" },
-];
-
-// cats: which filter chips a department appears under
-const SPECIALTIES = [
-  { name: "Cardiology & Cardiac Surgery", detail: "Cath-Lab · PTCA · Pacemaker", icon: HeartPulse, cats: ["surgical", "internal"] },
-  { name: "Oncology & Radiation Therapy", detail: "Gamma Knife · Tomotherapy · IMRT", icon: Radiation, cats: ["onco"] },
-  { name: "Hematology & Stem Cell Therapy", detail: "Stem Cell · CAR-T · TIL Immunotherapy", icon: Dna, cats: ["onco", "internal"] },
-  { name: "Neurology & Neurosurgery", detail: "Brain · Spine · Nervous System", icon: Brain, cats: ["surgical", "internal"] },
-  { name: "Interventional Radiology & Vascular Surgery", detail: "Minimally invasive vascular procedures", icon: Activity, cats: ["surgical", "diag"] },
-  { name: "Orthopedics & Sports Medicine", detail: "Joints · Spine · Sports injuries", icon: Bone, cats: ["surgical"] },
-  { name: "Gastroenterology & Hepatology", detail: "Digestive system · Liver", icon: Stethoscope, cats: ["internal"] },
-  { name: "Nephrology & Urology", detail: "Kidney · Urinary tract", icon: Droplets, cats: ["internal", "surgical"] },
-  { name: "Pulmonology & Respiratory Therapy", detail: "Lungs · Airways", icon: Wind, cats: ["internal"] },
-  { name: "Endocrinology", detail: "Diabetes · Thyroid · Hormones", icon: FlaskConical, cats: ["internal"] },
-  { name: "Obstetrics, Gynecology & IVF", detail: "Women's health · Fertility · IVF", icon: Baby, cats: ["surgical"] },
-  { name: "Pediatrics & Neonatology", detail: "Children · Newborn care", icon: Baby, cats: ["internal"] },
-  { name: "Ophthalmology", detail: "Eye care & eye surgery", icon: Eye, cats: ["surgical"] },
-  { name: "ENT / Otolaryngology", detail: "Ear · Nose · Throat", icon: Ear, cats: ["surgical"] },
-  { name: "Stomatology (Dental & Maxillofacial)", detail: "Dental · Oral & maxillofacial", icon: Smile, cats: ["surgical"] },
-  { name: "Dermatology & Burn Care", detail: "Skin · Burn treatment", icon: Sparkles, cats: ["internal", "surgical"] },
-  { name: "Nuclear Medicine", detail: "Nuclear diagnostics & therapy", icon: Atom, cats: ["diag", "onco"] },
-  { name: "Anesthesiology & Pain Management", detail: "Anesthesia · Pain clinics", icon: Syringe, cats: ["surgical"] },
-  { name: "Psychiatry & Mental Health", detail: "Mental health care", icon: Brain, cats: ["internal"] },
-  { name: "Radiology & Imaging", detail: "CT · MRI · Diagnostic imaging", icon: ScanLine, cats: ["diag"] },
-];
-
-const TRAINING_TRACKS = [
-  { duration: "7–14 Days", title: "Short Clinical Observership", note: "7-Day & 14-Day" },
-  { duration: "1–3 Months", title: "Basic Training", note: "1-Month & 3-Month" },
-  { duration: "6 Months", title: "Intermediate Fellowship", note: "6-Month" },
-  { duration: "1 Year+", title: "Advanced Specialist Training", note: "In China" },
-];
-
-const STEPS = [
-  { n: "01", title: "Clinical Report Submission", icon: FileText, desc: "Share your diagnostic reports securely via our digital portal or WhatsApp." },
-  { n: "02", title: "Specialist Panel Evaluation", icon: Users, desc: "Our Chinese specialists review your case and recommend the optimal hospital and treatment plan." },
-  { n: "03", title: "Transparent Cost & Visa Plan", icon: ClipboardList, desc: "Receive an itemized procedure cost estimate (zero hidden fees) and complete medical visa support." },
-  { n: "04", title: "24/7 Care in China & Follow-Up", icon: HeartPulse, desc: "Dedicated bilingual coordinator in China and post-return telemedicine follow-up." },
-];
-
-const SERVICE_OPTIONS = [
-  "Second Medical Opinion",
-  "Treatment in China",
-  "Corporate B2B Health Partnership",
-  "Doctors Training Fellowship",
-];
-
-const COLLABS = [
-  { name: "Sena Kalyan Sangstha", sub: "Bangladesh Army", icon: ShieldCheck, desc: "Collaborative Medical Camps & Health Advisory Programs" },
-  { name: "Rotary Club", sub: "Community Partner", icon: Users, desc: "Community Healthcare Screening & Specialist Awareness Seminars" },
-  { name: "BIFPCL", sub: "Bangladesh-India Friendship Power Co. Ltd.", icon: Zap, desc: "Corporate Health Checkup & Scientific Medical Seminars" },
-];
-
-const HUB_TABS = [
-  { id: "care", label: "Patient Care", sub: "4 Core Services", icon: HeartPulse },
-  { id: "spec", label: "Medical Specialties", sub: "20 Departments", icon: Stethoscope },
-  { id: "train", label: "Doctors Training", sub: "In China", icon: GraduationCap },
-];
-
-/* ------------------------------------------------------------------ */
-/*  STYLES (self-contained)                                            */
-/* ------------------------------------------------------------------ */
-
-const STYLES = `
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
-
-.smq-root{font-family:Inter,Roboto,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
-.smq-root ::selection{background:rgba(0,210,255,.3);color:#fff}
-.smq-noscroll{scrollbar-width:none}.smq-noscroll::-webkit-scrollbar{display:none}
-
-/* Reveal-from-void */
-.smq-reveal{opacity:0;transform:translateY(40px) scale(.95);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
-.smq-reveal.is-in{opacity:1;transform:none}
-
-/* Hero entrance (runs on mount) */
-.smq-hero-item{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1)}
-.smq-entered .smq-hero-item{opacity:1;transform:none;filter:none}
-
-/* Glass */
-.smq-glass{background:rgba(13,30,64,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,.25)}
-.smq-glass-hover{transition:box-shadow .4s ease,border-color .4s ease,transform .4s cubic-bezier(.16,1,.3,1)}
-.smq-glass-hover:hover{box-shadow:inset 0 0 24px rgba(0,210,255,.10),0 12px 36px -16px rgba(0,210,255,.45);border-color:rgba(56,189,248,.55)}
-.smq-glass-hover:active{transform:scale(.985)}
-
-/* Gradient text */
-.smq-grad-text{background:linear-gradient(100deg,#ffffff 0%,#bae6fd 25%,#00d2ff 50%,#10b981 75%,#ffffff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:smqShine 9s linear infinite}
-.smq-grad-emerald{background:linear-gradient(100deg,#ffffff 0%,#6ee7b7 40%,#10b981 60%,#00d2ff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:smqShine 9s linear infinite}
-@keyframes smqShine{to{background-position:200% center}}
-
-/* Pulses */
-.smq-ring{position:absolute;inset:0;border-radius:9999px;border:1px solid rgba(0,210,255,.55);animation:smqRing 3s cubic-bezier(.16,1,.3,1) infinite}
-.smq-ring.d2{animation-delay:1.5s}
-@keyframes smqRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.8);opacity:0}}
-.smq-dot{animation:smqDot 1.8s ease-in-out infinite}
-@keyframes smqDot{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
-.smq-core{animation:smqCore 4s ease-in-out infinite}
-@keyframes smqCore{0%,100%{box-shadow:0 0 34px -6px rgba(0,210,255,.55),inset 0 0 26px rgba(0,210,255,.15)}50%{box-shadow:0 0 60px -4px rgba(0,210,255,.8),inset 0 0 36px rgba(0,210,255,.25)}}
-
-/* SVG energy beams */
-.smq-beam{stroke-dasharray:1.2 2.4;animation:smqDash 1.4s linear infinite}
-@keyframes smqDash{to{stroke-dashoffset:-7.2}}
-
-/* Content swap + pills */
-.smq-swap{animation:smqSwap .5s cubic-bezier(.16,1,.3,1)}
-@keyframes smqSwap{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-.smq-pill{animation:smqPillIn .5s cubic-bezier(.16,1,.3,1) both}
-.smq-pill:hover{border-color:rgba(0,210,255,.6)!important;color:#fff!important}
-@keyframes smqPillIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
-
-/* Gold privilege frame + shimmer sweep */
-.smq-gold-frame{position:relative;border-radius:24px;padding:1.5px;overflow:hidden;background:linear-gradient(135deg,rgba(245,158,11,.95),rgba(16,185,129,.75) 50%,rgba(251,191,36,.95))}
-.smq-gold-frame::before{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);animation:smqSweep 5s ease-in-out infinite}
-@keyframes smqSweep{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
-.smq-gold-inner{position:relative;z-index:1;border-radius:22.5px;background:linear-gradient(160deg,rgba(10,24,52,.97),rgba(6,20,46,.97))}
-
-/* CTA pulse */
-.smq-cta{animation:smqCta 2.4s ease-in-out infinite}
-@keyframes smqCta{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.55),0 10px 30px -10px rgba(16,185,129,.7)}50%{box-shadow:0 0 0 10px rgba(16,185,129,0),0 10px 36px -8px rgba(16,185,129,.9)}}
-
-.smq-input{background:rgba(4,13,33,.7);border:1px solid rgba(56,189,248,.22);transition:border-color .3s,box-shadow .3s}
-.smq-input:focus{outline:none;border-color:rgba(16,185,129,.7);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
-.smq-input option{background:#06142E;color:#F8FAFC}
-
-@media (prefers-reduced-motion: reduce){
-  .smq-root *,.smq-root *::before,.smq-root *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .smq-reveal,.smq-hero-item{opacity:1;transform:none;filter:none}
-}
-`;
-
-/* ------------------------------------------------------------------ */
-/*  WEB AUDIO — CATEGORY-WISE PREMIUM SOUND ENGINE                     */
-/*                                                                     */
-/*  voices ─┬─► dry bus ───────────────────────────────┐               */
-/*          └─► reverb send ─► Convolver (stereo IR) ─► HPF ─┤         */
-/*  ambient pad ─► LFO-swept lowpass ─► breath ─► pad gain ─┤          */
-/*                                                          ▼          */
-/*                               master ─► compressor ─► speakers      */
-/*                                                                     */
-/*  Silent-first: nothing plays until the visitor's first natural      */
-/*  tap / key press anywhere; scrolling is always silent.              */
-/* ------------------------------------------------------------------ */
-
-const PAD_LEVEL = 0.035; // barely-there lounge warmth
-const PAD_FADE_IN = 3; // seconds
-
-const D2 = 73.42, A2 = 110, E3 = 164.81, Fs3 = 185, Cs4 = 277.18;
-const B1 = 61.74, Fs2 = 92.5, D3 = 146.83, A3 = 220;
-// Two warm chord layers that slowly cross-fade (Dmaj9 ↔ Bm11 colour)
-const PAD_LAYER_A = [[D2, 0.3], [A2, 0.24], [E3, 0.16], [Fs3, 0.14], [Cs4, 0.07]];
-const PAD_LAYER_B = [[B1, 0.28], [Fs2, 0.24], [D3, 0.17], [A3, 0.14], [Cs4, 0.06]];
-
-/** Algorithmic stereo impulse response: decorrelated, darkening noise tail */
-function buildImpulse(ctx, seconds = 2.6, decay = 3.2) {
-  const rate = ctx.sampleRate;
-  const len = Math.floor(rate * seconds);
-  const ir = ctx.createBuffer(2, len, rate);
-  const pre = Math.floor(rate * 0.015);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = ir.getChannelData(ch);
-    let lp = 0;
-    for (let i = 0; i < len; i++) {
-      const t = i / len;
-      const white = Math.random() * 2 - 1;
-      lp += (white - lp) * (0.2 + 0.6 * (1 - t));
-      d[i] = lp * Math.pow(1 - t, decay) * (i < pre ? i / pre : 1) * 0.85;
-    }
-  }
-  return ir;
-}
-
-/** One enveloped oscillator partial */
-function partial(ctx, dest, { freq, t, peak, decay, type = "sine", attack = 0.004, detune = 0, glideTo }) {
-  const o = ctx.createOscillator();
-  const g = ctx.createGain();
-  o.type = type;
-  o.frequency.setValueAtTime(freq, t);
-  if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + attack + decay);
-  o.detune.value = detune;
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(peak, t + attack);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
-  o.connect(g);
-  g.connect(dest);
-  o.start(t);
-  o.stop(t + attack + decay + 0.05);
-}
-
-function rampTo(param, value, seconds, ctx) {
-  const t = ctx.currentTime;
-  param.cancelScheduledValues(t);
-  param.setValueAtTime(param.value, t);
-  param.linearRampToValueAtTime(value, t + seconds);
-}
-
+/* ---------- Procedural Acoustic Sound Engine (No Ocean Waves — Tactile Card Drops, Kalimba Bells & Harp Intervals) ---------- */
 function useSoundEngine() {
+  const [on, setOn] = useState(true);
   const ctxRef = useRef(null);
-  const busRef = useRef(null);
-  const padRef = useRef(null);
-  const suspendTimer = useRef(0);
-  const [enabled, setEnabled] = useState(true);
-  const enabledRef = useRef(true);
+  const onRef = useRef(true);
+  const heroPlayedRef = useRef(false);
+  onRef.current = on;
 
-  /* pause when the tab is hidden; close on unmount */
-  useEffect(() => {
-    const onVis = () => {
-      const ctx = ctxRef.current;
-      if (!ctx || ctx.state === "closed") return;
-      if (document.hidden) ctx.suspend();
-      else if (enabledRef.current) ctx.resume();
-    };
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      document.removeEventListener("visibilitychange", onVis);
-      clearTimeout(suspendTimer.current);
-      if (ctxRef.current && ctxRef.current.state !== "closed") ctxRef.current.close();
-    };
-  }, []);
-
-  /** Build the bus graph on first gesture. Returns a promise that settles after resume. */
-  const unlock = useCallback(() => {
-    if (typeof window === "undefined") return Promise.resolve();
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return Promise.resolve();
+  const ensureCtx = useCallback(() => {
     if (!ctxRef.current) {
-      const ctx = new AC({ latencyHint: "interactive" });
-      const master = ctx.createGain();
-      master.gain.value = 0.9;
-      const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -20;
-      comp.knee.value = 18;
-      comp.ratio.value = 3.5;
-      comp.attack.value = 0.006;
-      comp.release.value = 0.25;
-      master.connect(comp);
-      comp.connect(ctx.destination);
-
-      const dry = ctx.createGain();
-      dry.connect(master);
-
-      const reverbSend = ctx.createGain();
-      const convolver = ctx.createConvolver();
-      convolver.buffer = buildImpulse(ctx);
-      const hp = ctx.createBiquadFilter();
-      hp.type = "highpass";
-      hp.frequency.value = 160;
-      const ret = ctx.createGain();
-      ret.gain.value = 0.8;
-      reverbSend.connect(convolver);
-      convolver.connect(hp);
-      hp.connect(ret);
-      ret.connect(master);
-
-      ctxRef.current = ctx;
-      busRef.current = { master, dry, reverbSend };
+      try {
+        ctxRef.current = new (window.AudioContext || window.webkitAudioContext)();
+      } catch {
+        return null;
+      }
     }
-    const ctx = ctxRef.current;
-    if (ctx.state === "suspended" && enabledRef.current) return ctx.resume().catch(() => {});
-    return Promise.resolve();
+    if (ctxRef.current.state === "suspended") {
+      ctxRef.current.resume().catch(() => {});
+    }
+    return ctxRef.current;
   }, []);
 
-  const isRunning = useCallback(() => ctxRef.current?.state === "running", []);
+  /* 1. Mild Tactile Card-Landing Sound (Soft Paper Thud + Warm Marimba Note) */
+  const playCardLand = useCallback(
+    (idx = 0) => {
+      if (!onRef.current) return;
+      const c = ensureCtx();
+      if (!c || c.state !== "running") return;
 
-  const getCtx = () => {
-    const ctx = ctxRef.current;
-    if (!enabledRef.current || !ctx || ctx.state === "closed" || document.hidden) return null;
-    if (ctx.state === "suspended") ctx.resume();
-    return ctx;
-  };
+      const t = c.currentTime;
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]; // C5 Major Pentatonic
+      const freq = notes[idx % notes.length];
 
-  /** Spatial voice: optional lowpass, stereo pan, dry + reverb sends. Auto-disconnects. */
-  const makeVoice = (ctx, { dry = 0.85, verb = 0.4, pan = 0, life = 2, lowpass } = {}) => {
-    const bus = busRef.current;
-    const input = ctx.createGain();
-    let head = input;
-    let filter = null;
-    if (lowpass) {
-      filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = lowpass;
-      filter.Q.value = 0.5;
-      head.connect(filter);
-      head = filter;
-    }
-    if (ctx.createStereoPanner) {
-      const p = ctx.createStereoPanner();
-      p.pan.value = Math.max(-1, Math.min(1, pan));
-      head.connect(p);
-      head = p;
-    }
-    const sends = [
-      [bus.dry, dry],
-      [bus.reverbSend, verb],
-    ].map(([dest, amt]) => {
-      const g = ctx.createGain();
-      g.gain.value = amt;
-      head.connect(g);
-      g.connect(dest);
-      return g;
+      // Soft tactile card-on-surface thud
+      const thud = c.createOscillator();
+      const thudGain = c.createGain();
+      thud.type = "sine";
+      thud.frequency.setValueAtTime(175, t);
+      thud.frequency.exponentialRampToValueAtTime(72, t + 0.055);
+      thudGain.gain.setValueAtTime(0.0001, t);
+      thudGain.gain.exponentialRampToValueAtTime(0.036, t + 0.008);
+      thudGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+      thud.connect(thudGain).connect(c.destination);
+      thud.start(t);
+      thud.stop(t + 0.085);
+
+      // Warm marimba harmonic pluck
+      const tone = c.createOscillator();
+      const toneGain = c.createGain();
+      tone.type = "triangle";
+      tone.frequency.setValueAtTime(freq, t + 0.01);
+      toneGain.gain.setValueAtTime(0.0001, t + 0.01);
+      toneGain.gain.exponentialRampToValueAtTime(0.026, t + 0.022);
+      toneGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.21);
+      tone.connect(toneGain).connect(c.destination);
+      tone.start(t + 0.01);
+      tone.stop(t + 0.23);
+    },
+    [ensureCtx]
+  );
+
+  /* 2. Ascending Crystalline Bell Chime for 6 Subsidiary Logos */
+  const playLogoReveal = useCallback(
+    (idx = 0) => {
+      if (!onRef.current) return;
+      const c = ensureCtx();
+      if (!c || c.state !== "running") return;
+
+      const t = c.currentTime;
+      const scale = [659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51]; // E5 Major Pentatonic
+      const f = scale[idx % scale.length];
+
+      const osc1 = c.createOscillator();
+      const osc2 = c.createOscillator();
+      const g = c.createGain();
+
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(f, t);
+
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(f * 2, t); // Gentle octave shimmer
+
+      const g2 = c.createGain();
+      g2.gain.value = 0.18;
+
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.032, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+
+      osc1.connect(g);
+      osc2.connect(g2).connect(g);
+      g.connect(c.destination);
+
+      osc1.start(t);
+      osc2.start(t);
+      osc1.stop(t + 0.36);
+      osc2.stop(t + 0.36);
+    },
+    [ensureCtx]
+  );
+
+  /* 3. Refined Two-Note Harp/Celesta Section Transition Tone */
+  const playSectionTransition = useCallback(
+    (variant = 0) => {
+      if (!onRef.current) return;
+      const c = ensureCtx();
+      if (!c || c.state !== "running") return;
+
+      const t = c.currentTime;
+      const intervals = [
+        [392.0, 587.33],  // G4 -> D5
+        [440.0, 659.25],  // A4 -> E5
+        [523.25, 783.99], // C5 -> G5
+        [392.0, 493.88],  // G4 -> B4
+      ];
+      const [f1, f2] = intervals[variant % intervals.length];
+
+      [f1, f2].forEach((freq, i) => {
+        const start = t + i * 0.075;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, start);
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.exponentialRampToValueAtTime(0.025, start + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.46);
+        osc.connect(g).connect(c.destination);
+        osc.start(start);
+        osc.stop(start + 0.48);
+      });
+    },
+    [ensureCtx]
+  );
+
+  /* 4. Crisp Tactile Tap for Buttons & Service Cards */
+  const playTap = useCallback(
+    (pitchOffset = 0) => {
+      if (!onRef.current) return;
+      const c = ensureCtx();
+      if (!c || c.state !== "running") return;
+
+      const t = c.currentTime;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = "sine";
+      const base = 740 + pitchOffset * 70;
+      osc.frequency.setValueAtTime(base, t);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.25, t + 0.055);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.032, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      osc.connect(g).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + 0.18);
+    },
+    [ensureCtx]
+  );
+
+  /* Play initial 6-card landing cascade as soon as AudioContext is unlocked */
+  const triggerInitialCascade = useCallback(() => {
+    if (heroPlayedRef.current || !onRef.current) return;
+    const c = ensureCtx();
+    if (!c || c.state !== "running") return;
+    heroPlayedRef.current = true;
+    TEAM.forEach((_, idx) => {
+      setTimeout(() => playCardLand(idx), 90 + idx * 125);
     });
-    setTimeout(() => {
-      try {
-        input.disconnect();
-        filter && filter.disconnect();
-        sends.forEach((g) => g.disconnect());
-      } catch (e) {
-        /* already gone */
+  }, [ensureCtx, playCardLand]);
+
+  useEffect(() => {
+    // Attempt immediate playback if browser already allows audio
+    ensureCtx();
+    const initTimer = setTimeout(() => {
+      if (ctxRef.current?.state === "running") {
+        triggerInitialCascade();
       }
-    }, life * 1000);
-    return { input, filter };
-  };
+    }, 140);
 
-  /* ---------- ambient pad (3.5% gain) ---------- */
-  const startAmbient = useCallback(() => {
-    const ctx = ctxRef.current;
-    if (!ctx || !enabledRef.current) return;
-    if (padRef.current) {
-      rampTo(padRef.current.gain.gain, PAD_LEVEL, PAD_FADE_IN, ctx);
-      return;
-    }
-    const bus = busRef.current;
-    const t = ctx.currentTime;
-
-    const padGain = ctx.createGain();
-    padGain.gain.setValueAtTime(0, t);
-    padGain.gain.linearRampToValueAtTime(PAD_LEVEL, t + PAD_FADE_IN);
-
-    const breath = ctx.createGain();
-    breath.gain.value = 0.85;
-    const breathLfo = ctx.createOscillator();
-    breathLfo.frequency.value = 0.09;
-    const breathDepth = ctx.createGain();
-    breathDepth.gain.value = 0.13;
-    breathLfo.connect(breathDepth);
-    breathDepth.connect(breath.gain);
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 540;
-    filter.Q.value = 0.9;
-    const sweepLfo = ctx.createOscillator();
-    sweepLfo.frequency.value = 0.045;
-    const sweepDepth = ctx.createGain();
-    sweepDepth.gain.value = 280;
-    sweepLfo.connect(sweepDepth);
-    sweepDepth.connect(filter.frequency);
-
-    const layerA = ctx.createGain();
-    const layerB = ctx.createGain();
-    layerA.gain.value = 0.5;
-    layerB.gain.value = 0.5;
-    const morph = ctx.createOscillator();
-    morph.frequency.value = 0.028;
-    const morphA = ctx.createGain();
-    const morphB = ctx.createGain();
-    morphA.gain.value = 0.5;
-    morphB.gain.value = -0.5;
-    morph.connect(morphA);
-    morph.connect(morphB);
-    morphA.connect(layerA.gain);
-    morphB.connect(layerB.gain);
-    layerA.connect(filter);
-    layerB.connect(filter);
-
-    const addLayer = (notes, dest) => {
-      notes.forEach(([f, w], i) => {
-        const noteGain = ctx.createGain();
-        noteGain.gain.value = w;
-        if (ctx.createStereoPanner) {
-          const p = ctx.createStereoPanner();
-          p.pan.value = (i % 2 ? 1 : -1) * (0.15 + 0.1 * i);
-          noteGain.connect(p);
-          p.connect(dest);
-        } else noteGain.connect(dest);
-        [
-          ["sine", -7, 1],
-          ["triangle", 6, 0.35],
-        ].forEach(([type, cents, amt]) => {
-          const o = ctx.createOscillator();
-          o.type = type;
-          o.frequency.value = f;
-          o.detune.value = cents;
-          const g = ctx.createGain();
-          g.gain.value = amt;
-          o.connect(g);
-          g.connect(noteGain);
-          o.start(t);
-        });
+    // Unlock audio on very first user touch/click/key and play the 6-card cascade
+    const unlock = (e) => {
+      const c = ensureCtx();
+      if (!c) return;
+      c.resume().then(() => {
+        if (!heroPlayedRef.current) {
+          triggerInitialCascade();
+        } else if (e.target?.closest?.("button,a")) {
+          playTap(0);
+        }
       });
     };
-    addLayer(PAD_LAYER_A, layerA);
-    addLayer(PAD_LAYER_B, layerB);
 
-    filter.connect(breath);
-    breath.connect(padGain);
-    padGain.connect(bus.dry);
-    const padVerb = ctx.createGain();
-    padVerb.gain.value = 0.5;
-    padGain.connect(padVerb);
-    padVerb.connect(bus.reverbSend);
-    [breathLfo, sweepLfo, morph].forEach((o) => o.start(t));
-    padRef.current = { gain: padGain };
-  }, []);
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      clearTimeout(initTimer);
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, [ensureCtx, triggerInitialCascade, playTap]);
 
-  /* ---------- 1. Ecosystem pillar nodes: deep medical sonar chord (~140ms) ---------- */
-  const playEcosystemPulse = useCallback((index = 0) => {
-    const ctx = getCtx();
-    if (!ctx) return;
-    const t = ctx.currentTime + 0.005;
-    const root = [196, 220, 246.94, 261.63, 293.66][index % 5];
-    const { input } = makeVoice(ctx, { dry: 0.8, verb: 0.42, pan: -0.4 + (index % 5) * 0.2, life: 0.8, lowpass: 3200 });
-    partial(ctx, input, { freq: root, t, peak: 0.075, decay: 0.14, detune: -9 });
-    partial(ctx, input, { freq: root, t, peak: 0.075, decay: 0.14, detune: 9 });
-    partial(ctx, input, { freq: root * 1.5, t, peak: 0.038, decay: 0.12, attack: 0.008 }); // soft fifth
-    partial(ctx, input, { freq: root / 2, t, peak: 0.035, decay: 0.11, attack: 0.006 }); // warm sub
-    partial(ctx, input, { freq: root * 8, t: t + 0.01, peak: 0.007, decay: 0.12, glideTo: root * 7.6 }); // sonar ping
-  }, []);
-
-  /* ---------- 2. Clinical specialties & tabs: crystal marimba (987 → 1318 Hz) ---------- */
-  const playClinicalChime = useCallback((index = 0) => {
-    const ctx = getCtx();
-    if (!ctx) return;
-    const t = ctx.currentTime + 0.005;
-    const steps = [0, 2, 3, 5, 1, 4]; // stays within B5 (987Hz) → E6 (1318Hz)
-    const f = 987.77 * Math.pow(2, steps[Math.abs(index) % steps.length] / 12);
-    const { input } = makeVoice(ctx, { dry: 0.8, verb: 0.45, pan: ((index % 5) - 2) * 0.12, life: 0.9 });
-    partial(ctx, input, { freq: f, t, peak: 0.06, decay: 0.3, attack: 0.002 });
-    partial(ctx, input, { freq: f * 1.3348, t, peak: 0.016, decay: 0.18, attack: 0.002 }); // fourth harmonic colour (≈1318)
-    partial(ctx, input, { freq: f * 3.93, t, peak: 0.009, decay: 0.045, attack: 0.001 }); // mallet strike
-  }, []);
-
-  /* ---------- 3. Doctors training & academic wing: resonant piano/bell pluck ---------- */
-  const playAcademicTone = useCallback(() => {
-    const ctx = getCtx();
-    if (!ctx) return;
-    const t = ctx.currentTime + 0.005;
-    const { input, filter } = makeVoice(ctx, { dry: 0.8, verb: 0.5, life: 1.6, lowpass: 4200 });
-    filter.frequency.setValueAtTime(4200, t);
-    filter.frequency.exponentialRampToValueAtTime(1100, t + 0.6);
-    partial(ctx, input, { freq: 440, t, peak: 0.05, decay: 1.0, type: "triangle", attack: 0.003 });
-    partial(ctx, input, { freq: 440, t, peak: 0.03, decay: 1.1, detune: 4, attack: 0.003 });
-    partial(ctx, input, { freq: 659.25, t, peak: 0.03, decay: 0.8, attack: 0.003 });
-    partial(ctx, input, { freq: 880, t, peak: 0.015, decay: 0.5, attack: 0.003 });
-    partial(ctx, input, { freq: 1318.51, t, peak: 0.006, decay: 0.25, attack: 0.002 }); // bell shimmer
-    partial(ctx, input, { freq: 220, t, peak: 0.02, decay: 0.6, attack: 0.004 });
-  }, []);
-
-  /* ---------- 4. WhatsApp / privilege CTA: ascending harp-bell arpeggio ---------- */
-  const playSuccessChord = useCallback(() => {
-    const ctx = getCtx();
-    if (!ctx) return;
-    const t0 = ctx.currentTime + 0.005;
-    [523.25, 659.25, 987.77].forEach((f, i) => {
-      const t = t0 + i * 0.09;
-      const { input } = makeVoice(ctx, { dry: 0.8, verb: 0.55, pan: -0.3 + i * 0.3, life: 1.8, lowpass: 5200 });
-      partial(ctx, input, { freq: f, t, peak: 0.06, decay: 1.2, attack: 0.003 });
-      partial(ctx, input, { freq: f * 2, t, peak: 0.012, decay: 0.4, type: "triangle", attack: 0.002 });
-      partial(ctx, input, { freq: f * 3, t, peak: 0.006, decay: 0.22, attack: 0.002 });
-    });
-    const { input } = makeVoice(ctx, { dry: 0.5, verb: 0.8, life: 1.6 });
-    partial(ctx, input, { freq: 1318.51, t: t0 + 0.27, peak: 0.014, decay: 0.9, attack: 0.01 }); // sparkle
-  }, []);
-
-  /* ---------- Sound ON / OFF ---------- */
-  const toggle = useCallback(() => {
-    const next = !enabledRef.current;
-    enabledRef.current = next;
-    setEnabled(next);
-    unlock();
-    const ctx = ctxRef.current;
-    if (!ctx) return;
-    clearTimeout(suspendTimer.current);
+  const toggleSound = () => {
+    const next = !on;
+    setOn(next);
+    onRef.current = next;
     if (next) {
-      ctx.resume();
-      if (padRef.current) rampTo(padRef.current.gain.gain, PAD_LEVEL, 1.5, ctx);
-      else startAmbient();
-    } else {
-      if (padRef.current) rampTo(padRef.current.gain.gain, 0, 0.8, ctx);
-      suspendTimer.current = setTimeout(() => {
-        if (!enabledRef.current && ctx.state === "running") ctx.suspend(); // save battery
-      }, 1000);
+      const c = ensureCtx();
+      if (c) {
+        c.resume().then(() => {
+          heroPlayedRef.current = true;
+          TEAM.forEach((_, idx) => {
+            setTimeout(() => playCardLand(idx), idx * 110);
+          });
+        });
+      }
     }
-  }, [unlock, startAmbient]);
+  };
 
   return {
-    enabled,
-    toggle,
-    unlock,
-    isRunning,
-    startAmbient,
-    playEcosystemPulse,
-    playClinicalChime,
-    playAcademicTone,
-    playSuccessChord,
+    soundOn: on,
+    toggleSound,
+    playCardLand,
+    playLogoReveal,
+    playSectionTransition,
+    playTap,
   };
 }
 
-/* ------------------------------------------------------------------ */
-/*  HELPERS                                                            */
-/* ------------------------------------------------------------------ */
+/* ---------- helpers & high-end vector graphics ---------- */
+const Icon = ({ d, size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
 
-function useInView({ threshold = 0.15, rootMargin = "0px 0px -6% 0px" } = {}) {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
+function useInView(ref, threshold = 0.14, onEnter) {
+  const [v, setV] = useState(false);
+  const cbRef = useRef(onEnter);
+  cbRef.current = onEnter;
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
+      ([e]) => {
+        if (e.isIntersecting) {
+          setV(true);
+          cbRef.current?.();
           io.disconnect();
         }
       },
-      { threshold, rootMargin }
+      { threshold }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [threshold, rootMargin]);
-  return [ref, inView];
+  }, [ref, threshold]);
+  return v;
 }
 
-function Reveal({ children, delay = 0, className = "", as: Tag = "div", ...rest }) {
-  const [ref, inView] = useInView();
-  return (
-    <Tag
-      ref={ref}
-      className={`smq-reveal ${inView ? "is-in" : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-      {...rest}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-/** Sleek 1px glowing section divider */
-function Divider() {
-  return (
-    <div className="mx-auto max-w-5xl px-6" aria-hidden="true">
-      <div
-        className="h-px w-full"
-        style={{
-          background: "linear-gradient(90deg, transparent, rgba(0,210,255,.5), rgba(16,185,129,.5), transparent)",
-          boxShadow: "0 0 10px rgba(0,210,255,.35)",
-        }}
-      />
+function Logo({ b, className = "" }) {
+  return b.crop ? (
+    <div className={`relative h-9 sm:h-10 w-full overflow-hidden ${className}`}>
+      <img src={b.src} alt={b.name} className="absolute left-0 top-1/2 w-full -translate-y-1/2 object-contain" />
+    </div>
+  ) : (
+    <div className={`flex h-9 sm:h-10 w-full items-center ${className}`}>
+      <img src={b.src} alt={b.name} className="max-h-full max-w-full object-contain" />
     </div>
   );
 }
 
-function SectionHeading({ eyebrow, title, subtitle }) {
+/* Clean Section Break ECG Divider */
+function SectionPulseDivider() {
   return (
-    <Reveal className="text-center">
-      {eyebrow && (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-2.5 py-0.5 text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] text-cyan-300 uppercase">
-          <Sparkles className="h-3 w-3" />
-          {eyebrow}
-        </span>
-      )}
-      <h2 className="mt-2.5 text-[21px] leading-[1.2] sm:text-3xl font-bold tracking-tight text-slate-50">{title}</h2>
-      {subtitle && <p className="mt-1.5 text-[12.5px] sm:text-sm text-slate-400 max-w-xl mx-auto">{subtitle}</p>}
-    </Reveal>
-  );
-}
-
-function BrandMark({ size = 36 }) {
-  return (
-    <div
-      className="relative grid place-items-center rounded-xl shrink-0"
-      style={{
-        width: size,
-        height: size,
-        background: `linear-gradient(135deg, ${C.cobalt}, ${C.navy} 70%)`,
-        border: "1px solid rgba(0,210,255,.45)",
-        boxShadow: "0 0 18px -4px rgba(37,99,235,.8)",
-      }}
-    >
-      <Activity className="text-cyan-300" style={{ width: size * 0.5, height: size * 0.5 }} strokeWidth={2.4} />
+    <div className="relative flex h-8 w-full items-center justify-center bg-gradient-to-b from-white to-[#F8FAFC] overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 1000 40" preserveAspectRatio="none" className="h-full w-full">
+        <line x1="0" y1="20" x2="1000" y2="20" stroke="#CBD5E1" strokeWidth="1" />
+        <path
+          d="M0,20 L420,20 L440,20 L452,6 L466,35 L480,4 L493,28 L504,20 L1000,20"
+          fill="none"
+          stroke="#1D5BD6"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="ecg-divider-pulse"
+        />
+      </svg>
     </div>
   );
 }
 
-/** Wordmark with the signature crimson accent dot */
-function Wordmark({ name = "SQUARE MEDTECH", className = "", dotSize = 6 }) {
+/* Cross-Border Dhaka <-> Shenzhen Care Pathway Graphic */
+function CrossBorderCareGraphic() {
   return (
-    <span className={`inline-flex items-start ${className}`}>
-      <span>{name}</span>
-      <span
-        aria-hidden="true"
-        className="ml-[3px] shrink-0 rounded-full"
-        style={{ width: dotSize, height: dotSize, marginTop: "0.12em", background: C.crimson, boxShadow: `0 0 8px ${C.crimson}` }}
-      />
-    </span>
+    <svg viewBox="0 0 210 120" className="h-20 w-auto shrink-0 sm:h-24" aria-hidden="true">
+      <defs>
+        <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#25D366" />
+        </linearGradient>
+      </defs>
+      <circle cx="105" cy="72" r="46" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+      <ellipse cx="105" cy="72" rx="22" ry="46" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+      <path d="M36 74 Q 105 14 174 74" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" strokeDasharray="3 3" />
+      <path d="M36 74 Q 105 14 174 74" fill="none" stroke="url(#arcGrad)" strokeWidth="2.2" strokeLinecap="round" className="route-arc" />
+      <circle cx="36" cy="74" r="5" fill="#38BDF8" />
+      <circle cx="36" cy="74" r="10" fill="none" stroke="#38BDF8" strokeOpacity="0.45" className="animate-ping" />
+      <rect x="10" y="86" width="52" height="18" rx="9" fill="rgba(255,255,255,0.14)" />
+      <text x="36" y="98" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="800" fontFamily="Manrope, sans-serif">
+        DHAKA
+      </text>
+      <circle cx="174" cy="74" r="5" fill="#25D366" />
+      <rect x="140" y="86" width="66" height="18" rx="9" fill="rgba(37,211,102,0.22)" stroke="rgba(37,211,102,0.45)" strokeWidth="0.8" />
+      <text x="173" y="98" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="800" fontFamily="Manrope, sans-serif">
+        SHENZHEN
+      </text>
+      <circle cx="105" cy="43" r="11" fill="#0B2249" stroke="#38BDF8" strokeWidth="1.5" />
+      <path d="M105 38v10M100 43h10" stroke="#25D366" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  BACKGROUND: MOLECULAR / NEURAL NODE CANVAS                         */
-/* ------------------------------------------------------------------ */
-
-function NeuralCanvas() {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, raf = 0, nodes = [], lastW = 0;
-    const MAX_D = 130;
-
-    const seed = () => {
-      const count = Math.round(Math.min(72, Math.max(26, (w * h) / 15000)));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-        r: Math.random() * 1.5 + 0.6,
-        c: Math.random() < 0.22 ? "16,185,129" : "0,210,255",
-      }));
-    };
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (w !== lastW) {
-        seed();
-        lastW = w;
-      }
-    };
-
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const n of nodes) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < -10) n.x = w + 10;
-        if (n.x > w + 10) n.x = -10;
-        if (n.y < -10) n.y = h + 10;
-        if (n.y > h + 10) n.y = -10;
-      }
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < MAX_D * MAX_D) {
-            ctx.strokeStyle = `rgba(56,189,248,${(1 - Math.sqrt(d2) / MAX_D) * 0.16})`;
-            ctx.lineWidth = 0.6;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-      for (const n of nodes) {
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${n.c},0.75)`;
-        ctx.shadowColor = `rgba(${n.c},0.9)`;
-        ctx.shadowBlur = 6;
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.shadowBlur = 0;
-      if (!reduce) raf = requestAnimationFrame(draw);
-    };
-
-    const onVis = () => {
-      cancelAnimationFrame(raf);
-      if (!document.hidden) raf = requestAnimationFrame(draw);
-    };
-
-    resize();
-    raf = requestAnimationFrame(draw);
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, []);
-
-  return <canvas ref={ref} className="fixed inset-0 z-0 pointer-events-none opacity-80" aria-hidden="true" />;
+/* Executive Clinical Fellowship & Global Medical Crest Graphic */
+function FellowshipCrestGraphic() {
+  return (
+    <svg viewBox="0 0 180 140" className="h-22 w-auto shrink-0 sm:h-26" aria-hidden="true">
+      <defs>
+        <linearGradient id="crestRing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.25" />
+        </linearGradient>
+      </defs>
+      <circle cx="90" cy="70" r="58" fill="none" stroke="url(#crestRing)" strokeWidth="1.2" strokeDasharray="5 5" className="spin-crest" />
+      <circle cx="90" cy="70" r="45" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+      <path d="M90 36l25 10v19c0 16-10.5 30-25 35-14.5-5-25-19-25-35V46l25-10z" fill="rgba(11,34,73,0.8)" stroke="#FDE68A" strokeWidth="1.6" />
+      <path d="M90 54v23M78.5 65.5h23" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" />
+      <g className="float-gentle">
+        <rect x="6" y="16" width="62" height="21" rx="10.5" fill="#FFFFFF" />
+        <text x="37" y="29.5" textAnchor="middle" fill="#6E143B" fontSize="9.5" fontWeight="800" fontFamily="Manrope, sans-serif">
+          7d – 1 Yr+
+        </text>
+      </g>
+      <g className="float-gentle-delay">
+        <rect x="108" y="104" width="66" height="21" rx="10.5" fill="#0B2249" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
+        <text x="141" y="117.5" textAnchor="middle" fill="#FDE68A" fontSize="9" fontWeight="800" fontFamily="Manrope, sans-serif">
+          CERTIFIED
+        </text>
+      </g>
+    </svg>
+  );
 }
 
-/* ------------------------------------------------------------------ */
-/*  NAV + HERO                                                         */
-/* ------------------------------------------------------------------ */
+/* ---------- sections ---------- */
+function Masthead({ playCardLand }) {
+  const [activeTile, setActiveTile] = useState(0);
 
-function NavBar({ sound }) {
-  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const t = setInterval(() => {
+      setActiveTile((prev) => (prev + 1) % TEAM.length);
+    }, 2400);
+    return () => clearInterval(t);
   }, []);
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "py-1.5" : "py-2.5"}`}>
-      <div className="mx-auto max-w-6xl px-3 sm:px-6">
-        <div
-          className={`flex items-center justify-between gap-2 rounded-2xl px-2.5 py-1.5 transition-all duration-500 ${
-            scrolled ? "smq-glass shadow-[0_10px_40px_-15px_rgba(0,0,0,.8)]" : "border border-transparent"
-          }`}
+    <header className="relative overflow-hidden bg-white pb-8">
+      {/* Executive Royal Navy & Cobalt Architectural Canopy (Replaces the 3-color line) */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#0B2249] via-[#102E63] to-[#1D5BD6] px-4 pb-16 pt-12 text-white sm:px-10 sm:pb-20 sm:pt-11">
+        {/* Precision Geometric Medical Grid & Radar Rings */}
+        <svg
+          viewBox="0 0 1200 320"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+          aria-hidden="true"
         >
-          <a href="#top" className="flex items-center gap-2.5 min-w-0" onClick={() => sound.playEcosystemPulse(0)}>
-            <BrandMark size={32} />
-            <div className="min-w-0 leading-tight">
-              <p className="text-[12.5px] sm:text-sm font-bold tracking-[0.14em] text-slate-50 whitespace-nowrap">
-                <Wordmark dotSize={5} />
-              </p>
-              <p className="text-[8px] sm:text-[9px] font-medium tracking-[0.24em] text-cyan-300/80 truncate">
-                PRECISION IN EVERY PULSE
-              </p>
-            </div>
-          </a>
+          <defs>
+            <pattern id="medGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+              <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#93C5FD" strokeWidth="0.7" />
+            </pattern>
+          </defs>
+          <rect width="1200" height="320" fill="url(#medGrid)" />
+          <circle cx="600" cy="145" r="170" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="6 6" />
+          <circle cx="600" cy="145" r="260" fill="none" stroke="#FFFFFF" strokeWidth="0.9" />
+          <circle cx="600" cy="145" r="350" fill="none" stroke="#38BDF8" strokeWidth="0.7" strokeDasharray="3 8" />
+        </svg>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                const wasOn = sound.enabled;
-                sound.toggle();
-                if (!wasOn) setTimeout(() => sound.playEcosystemPulse(2), 40);
-              }}
-              aria-pressed={sound.enabled}
-              aria-label={sound.enabled ? "Turn sound off" : "Turn sound on"}
-              className="smq-glass flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:text-white transition"
+        {/* Top Location & Brand Tag */}
+        <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-sky-200 backdrop-blur-xs sm:text-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#25D366] animate-ping" />
+            Shenzhen • Dhaka • Global MedTech &amp; Healthcare
+          </span>
+        </div>
+
+        {/* Smooth Curved Bottom Wave Cutout */}
+        <svg
+          viewBox="0 0 1200 90"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-0 h-10 w-full sm:h-14"
+          aria-hidden="true"
+        >
+          <path d="M0,30 C320,95 880,95 1200,30 L1200,90 L0,90 Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+
+      {/* Elevated Porcelain Brand Medallion — Larger, Prominent, 100% Crisp Logo */}
+      <div className="relative z-10 mx-auto -mt-12 flex max-w-3xl flex-col items-center px-4 sm:-mt-16">
+        <div className="rounded-3xl border-2 border-[#DBEAFE] bg-white px-7 py-4 shadow-[0_20px_42px_-16px_rgba(11,34,73,0.3)] sm:px-10 sm:py-5">
+          <img
+            src="/logos/square-medtech.png"
+            alt="SQUARE MEDTECH — Precision in every pulse"
+            className="w-56 sm:w-72 md:w-80 object-contain"
+          />
+        </div>
+
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#1D5BD6]/25 bg-[#EFF6FF] px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-[#1D5BD6] sm:text-xs">
+          <span className="h-2 w-2 rounded-full bg-[#1D5BD6] animate-ping" />
+          MULTIDISCIPLINARY MEDTECH &amp; CLINICAL TEAM
+        </div>
+
+        <p className="mx-auto mt-3.5 max-w-2xl text-center text-[15px] font-bold leading-relaxed text-[#0B2249] sm:text-lg">
+          SQUARE MEDTECH team is a mixture of trained healthcare professionals with following backgrounds specialties for MedTech development:
+        </p>
+      </div>
+
+      {/* 6 Specialties — Tactile Card-Landing Wave + Interactive Sound on Hover/Tap */}
+      <ul className="relative mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-2.5 px-4 sm:grid-cols-2 sm:gap-3 sm:px-10 lg:grid-cols-3">
+        {TEAM.map((item, i) => {
+          const isHighlighted = activeTile === i;
+          return (
+            <li
+              key={item.name}
+              className="card-land-drop"
+              style={{ animationDelay: `${90 + i * 125}ms` }}
             >
-              {sound.enabled ? <Volume2 className="h-3.5 w-3.5 text-cyan-300" /> : <VolumeX className="h-3.5 w-3.5 text-slate-500" />}
-              <span className="tabular-nums">{sound.enabled ? "ON" : "OFF"}</span>
-            </button>
-            <a
-              href={waLink("Hello SQUARE MEDTRUST, I scanned your digital profile and would like to know more.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => sound.playSuccessChord()}
-              className="flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 sm:px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(16,185,129,.8)] hover:bg-emerald-400 transition"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span className="hidden min-[390px]:inline">WhatsApp</span>
-            </a>
-          </div>
+              <button
+                type="button"
+                onMouseEnter={() => {
+                  setActiveTile(i);
+                  playCardLand(i);
+                }}
+                onClick={() => {
+                  setActiveTile(i);
+                  playCardLand(i);
+                }}
+                style={
+                  isHighlighted
+                    ? { borderColor: item.accent, boxShadow: `0 12px 24px -12px ${item.accent}55` }
+                    : undefined
+                }
+                className={`touch-manipulation group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white px-3.5 py-3 text-left transition-all duration-400 hover:-translate-y-0.5 sm:px-4 sm:py-3.5 ${
+                  isHighlighted ? "-translate-y-0.5" : ""
+                }`}
+              >
+                <div
+                  style={{
+                    backgroundColor: isHighlighted ? item.accent : item.soft,
+                    color: isHighlighted ? "#FFFFFF" : item.accent,
+                  }}
+                  className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors duration-400 sm:h-11 sm:w-11"
+                >
+                  {item.type === "radar" && (
+                    <span
+                      style={{ borderColor: item.accent }}
+                      className={`absolute inset-0 rounded-xl border-2 ${isHighlighted ? "animate-ping opacity-45" : "opacity-0"}`}
+                    />
+                  )}
+                  {item.type === "orbit" && (
+                    <span
+                      style={{ borderColor: isHighlighted ? "#FFFFFF" : item.accent }}
+                      className="spin-center absolute inset-1.5 rounded-lg border border-dashed opacity-50"
+                    />
+                  )}
+                  <Icon d={item.d} size={19} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <span className="block text-sm font-extrabold leading-snug text-[#0B2249] sm:text-[15px]">
+                    {item.name}
+                  </span>
+                  <div className="mt-0.5 flex items-center gap-1.5">
+                    <span
+                      style={{ backgroundColor: item.accent }}
+                      className="h-1.5 w-1.5 rounded-full"
+                    />
+                    <span className="text-xs font-semibold text-[#334155]">{item.sub}</span>
+                  </div>
+                </div>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="relative mx-auto mt-6 max-w-3xl px-4 sm:px-10">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 px-4 py-3.5 text-center sm:px-5 sm:py-4">
+          <p className="text-xs font-medium leading-relaxed text-[#1E293B] sm:text-[15px]">
+            Our team of experienced professionals brings together a wealth of knowledge and expertise in clinical research, regulatory affairs, data management, and patient care. We are committed to continuous learning and improvement, staying abreast of the latest advancements in medical research and technology.
+          </p>
         </div>
       </div>
     </header>
   );
 }
 
-function Hero() {
+function MedicalEcosystem({ playLogoReveal, playSectionTransition, playTap }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, 0.16, () => playSectionTransition(0));
+  const [n, setN] = useState(0);
+  const [sel, setSel] = useState(1);
+
+  useEffect(() => {
+    if (!seen) return;
+    const t = setInterval(() => {
+      setN((x) => {
+        if (x >= 6) {
+          clearInterval(t);
+          return x;
+        }
+        playLogoReveal(x); // Play ascending crystalline bell for each subsidiary logo
+        return x + 1;
+      });
+    }, 620);
+    return () => clearInterval(t);
+  }, [seen, playLogoReveal]);
+
+  const b = BRANDS[sel];
+
   return (
-    <section id="top" className="relative px-5 pt-20 sm:pt-28 pb-10 sm:pb-14 text-center">
-      <div
-        className="pointer-events-none absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 h-[380px] w-[380px] rounded-full blur-3xl opacity-40"
-        style={{ background: "radial-gradient(circle, rgba(0,210,255,.35), rgba(16,185,129,.15) 50%, transparent 70%)" }}
-        aria-hidden="true"
-      />
-      <span className="smq-hero-item relative inline-flex items-center gap-2 rounded-full smq-glass px-3 py-1 text-[9px] sm:text-[11px] font-semibold tracking-[0.2em] text-cyan-200">
-        <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#00d2ff]" />
-        SHENZHEN HQ • GLOBAL MEDICAL INNOVATION
-      </span>
+    <section ref={ref} className="border-b border-[#CBD5E1]/70 bg-[#F8FAFC] px-4 py-9 sm:px-10 sm:py-11">
+      <h2 className="mx-auto max-w-2xl text-center text-lg font-extrabold leading-snug text-[#0B2249] sm:text-2xl">
+        SQUARE MEDTECH Provide Multidisciplinary Medical Ecosystem Service through its dedicated subsidiaries:
+      </h2>
 
-      <h1
-        className="smq-hero-item relative mt-4 text-[40px] leading-[1.02] min-[400px]:text-[46px] sm:text-7xl lg:text-8xl font-extrabold tracking-tight smq-grad-text"
-        style={{ transitionDelay: "100ms" }}
-      >
-        SQUARE
-        <br className="sm:hidden" /> MEDTECH
-      </h1>
-
-      <p
-        className="smq-hero-item relative mt-3 text-[16px] sm:text-xl font-medium leading-snug text-slate-100 max-w-2xl mx-auto"
-        style={{ transitionDelay: "200ms" }}
-      >
-        Bridging Global Medical Innovation with Personalized Patient Care
-      </p>
-
-      <p
-        className="smq-hero-item relative mt-2.5 text-[13px] sm:text-[15px] leading-relaxed text-slate-400 max-w-xl mx-auto"
-        style={{ transitionDelay: "300ms" }}
-      >
-        A Shenzhen-based Medical Technology & Clinical Research company led by medical scientists and
-        specialists—delivering end-to-end healthcare advisory, R&D, and international medical tourism.
-      </p>
-
-      {/* Trust metrics strip */}
-      <div
-        className="smq-hero-item relative mx-auto mt-6 w-full max-w-2xl smq-glass rounded-2xl grid grid-cols-3 divide-x divide-white/10 overflow-hidden"
-        style={{ transitionDelay: "400ms" }}
-      >
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px"
-          style={{ background: `linear-gradient(90deg, transparent, ${C.cyan}, ${C.emerald}, transparent)` }}
-          aria-hidden="true"
-        />
-        {METRICS.map((m) => (
-          <div key={m.label} className="px-2 py-3.5 sm:px-5 sm:py-5">
-            <p className="text-[25px] min-[400px]:text-[28px] sm:text-4xl font-extrabold leading-none tracking-tight text-white tabular-nums">
-              {m.value}
-              <span className="ml-0.5 text-[13px] sm:text-lg font-bold text-cyan-300">{m.unit}</span>
-            </p>
-            <p className="mt-1.5 text-[9.5px] min-[400px]:text-[10.5px] sm:text-xs leading-snug text-slate-400">{m.label}</p>
+      <div className="mx-auto mt-6 flex max-w-5xl flex-col items-center gap-5 sm:mt-8 sm:gap-6 md:flex-row md:items-center">
+        {/* Clockwise Medical Precision Pulse Dial */}
+        <button
+          onClick={() => {
+            const next = n >= 6 ? 1 : n + 1;
+            setN(next);
+            playLogoReveal(next - 1);
+          }}
+          aria-label="Advance ecosystem dial"
+          className="touch-manipulation group relative flex shrink-0 flex-col items-center focus-visible:outline-none"
+        >
+          <div className="relative grid h-28 w-28 place-items-center rounded-full bg-white shadow-[0_12px_30px_-12px_rgba(11,34,73,0.28)] ring-1 ring-[#CBD5E1] sm:h-36 sm:w-36">
+            <svg viewBox="0 0 120 120" className="h-full w-full">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#E2E8F0" strokeWidth="3.5" />
+              <circle
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                stroke={C.cobalt}
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeDasharray="327"
+                strokeDashoffset={327 - (327 * n) / 6}
+                transform="rotate(-90 60 60)"
+                style={{ transition: "stroke-dashoffset 600ms cubic-bezier(.22,1,.36,1)" }}
+              />
+              <g
+                style={{
+                  transform: `rotate(${n * 60}deg)`,
+                  transformOrigin: "60px 60px",
+                  transition: "transform 600ms cubic-bezier(.34,1.4,.64,1)",
+                }}
+              >
+                {[0, 60, 120, 180, 240, 300].map((deg, idx) => (
+                  <circle
+                    key={deg}
+                    cx={60 + 42 * Math.cos((deg * Math.PI) / 180)}
+                    cy={60 + 42 * Math.sin((deg * Math.PI) / 180)}
+                    r={idx === 0 ? "4.5" : "2.5"}
+                    fill={idx === 0 ? C.burg : "#64748B"}
+                  />
+                ))}
+                <polygon points="60,11 56,19 64,19" fill={C.burg} />
+              </g>
+              <circle cx="60" cy="60" r="24" fill={C.navy} />
+              <path d="M60 49v22M49 60h22" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" opacity="0.22" />
+              <path
+                d="M44 60h7l3-7 5 14 4-7h13"
+                fill="none"
+                stroke="#38BDF8"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
-        ))}
+          <span className="mt-2 text-xs font-extrabold text-[#1D5BD6] group-hover:underline">
+            {n >= 6 ? "Replay Ecosystem" : `Step ${n}/6 • Tap to advance`}
+          </span>
+        </button>
+
+        {/* 6 Subsidiary Brand Cards */}
+        <div className="w-full flex-1">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+            {BRANDS.map((x, i) => {
+              const shown = i < n;
+              const active = sel === i;
+              return (
+                <button
+                  key={x.id}
+                  onClick={() => {
+                    setSel(i);
+                    playLogoReveal(i);
+                  }}
+                  aria-pressed={active}
+                  className={`touch-manipulation relative flex flex-col justify-between rounded-2xl border bg-white p-3 text-left transition-all duration-300 sm:p-3.5 ${
+                    active
+                      ? "border-[#1D5BD6] ring-2 ring-[#1D5BD6]/25 shadow-[0_10px_24px_-12px_rgba(29,91,214,0.4)]"
+                      : "border-[#CBD5E1] hover:border-[#1D5BD6]"
+                  }`}
+                  style={{
+                    opacity: shown ? 1 : 0,
+                    transform: shown ? "translateX(0) scale(1)" : "translateX(-18px) scale(0.95)",
+                    pointerEvents: shown ? "auto" : "none",
+                    transition: "opacity 500ms ease, transform 600ms cubic-bezier(.22,1.25,.36,1), border-color 250ms, box-shadow 250ms",
+                  }}
+                >
+                  <Logo b={x} />
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#1E293B]">{x.role}</span>
+                    {x.primary && (
+                      <span className="shrink-0 rounded-full bg-[#6E143B] px-2 py-0.5 text-[10px] font-bold text-white">
+                        Clinical Wing
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div key={b.id} className="wave-card-enter mt-3.5 flex flex-col justify-between gap-2 rounded-2xl bg-[#0B2249] px-4 py-3.5 text-white sm:mt-4 sm:flex-row sm:items-center sm:px-5 sm:py-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-sm font-extrabold tracking-wide text-white sm:text-base">{b.name}</h3>
+                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200">{b.role}</span>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-slate-100 sm:text-sm">{b.desc}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  ECOSYSTEM — RADIAL ORBIT + DETAIL CARD                             */
-/* ------------------------------------------------------------------ */
-
-function Ecosystem({ sound, openHub }) {
-  const [active, setActive] = useState(0);
-  const R = 36;
-  const positions = PILLARS.map((_, i) => {
-    const a = (-90 + i * 72) * (Math.PI / 180);
-    return { x: 50 + R * Math.cos(a), y: 50 + R * Math.sin(a) };
-  });
-
-  const select = (i) => {
-    setActive(i);
-    sound.playEcosystemPulse(i);
-  };
-
-  const p = PILLARS[active];
-  const ActiveIcon = p.icon;
+function Medtrust({ onCare, playSectionTransition, playTap }) {
+  const ref = useRef(null);
+  useInView(ref, 0.16, () => playSectionTransition(1));
+  const [open, setOpen] = useState(false);
 
   return (
-    <section id="ecosystem" className="relative scroll-mt-16 px-4 sm:px-6 py-10 sm:py-14">
-      <div className="mx-auto max-w-5xl">
-        <SectionHeading
-          eyebrow="SQUARE MEDTECH ECOSYSTEM"
-          title="Providing a Multidisciplinary Global Medical Ecosystem"
-          subtitle="Tap any pillar to explore our integrated medical capabilities."
-        />
+    <section ref={ref} className="px-4 py-9 sm:px-10 sm:py-11">
+      <div className="mx-auto max-w-4xl">
+        <div className="flex flex-col items-center text-center">
+          <img
+            src="/logos/square-medtrust.png"
+            alt="SQUARE MEDTRUST — Precision in every step of care"
+            className="w-44 sm:w-56 object-contain"
+          />
+          <p className="mt-3.5 max-w-xl text-[15px] font-extrabold leading-snug text-[#0B2249] sm:text-lg">
+            SQUARE MEDTRUST — A Patients &amp; Doctors Centric Dedicated Subsidiary Of SQUARE MEDTECH For:
+          </p>
+        </div>
 
-        <div className="mt-4 grid md:grid-cols-2 md:items-center gap-3 md:gap-8">
-          <Reveal delay={100}>
-            <div className="relative mx-auto w-full max-w-[360px] px-1 py-2">
-              <div className="relative aspect-square w-full">
-                <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="smqCoreGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#00D2FF" stopOpacity=".35" />
-                      <stop offset="100%" stopColor="#00D2FF" stopOpacity="0" />
-                    </radialGradient>
-                    <filter id="smqBlur" x="-50%" y="-50%" width="200%" height="200%">
-                      <feGaussianBlur stdDeviation="0.8" />
-                    </filter>
-                  </defs>
-                  <circle cx="50" cy="50" r="24" fill="url(#smqCoreGlow)" />
-                  <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(56,189,248,.12)" strokeWidth=".3" strokeDasharray=".6 1.4" />
-                  {positions.map((pos, i) => {
-                    const on = i === active;
-                    const color = PILLARS[i].primary ? C.emerald : C.cyan;
-                    return (
-                      <g key={i}>
-                        <line x1="50" y1="50" x2={pos.x} y2={pos.y} stroke="rgba(56,189,248,.16)" strokeWidth=".35" />
-                        {on && <line x1="50" y1="50" x2={pos.x} y2={pos.y} stroke={color} strokeWidth="1.4" opacity=".55" filter="url(#smqBlur)" />}
-                        <line
-                          x1="50"
-                          y1="50"
-                          x2={pos.x}
-                          y2={pos.y}
-                          className="smq-beam"
-                          stroke={on ? color : "rgba(0,210,255,.35)"}
-                          strokeWidth={on ? 0.7 : 0.35}
-                          strokeLinecap="round"
-                          style={{ transition: "stroke .4s, stroke-width .4s" }}
-                        />
-                      </g>
-                    );
-                  })}
-                </svg>
+        <div className="mt-6 grid gap-4 sm:mt-7 md:grid-cols-2">
+          {/* Card 01: International Patients Care */}
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2249] via-[#102E63] to-[#1D5BD6] p-5 text-white shadow-[0_18px_38px_-16px_rgba(11,34,73,0.45)] transition-transform duration-300 hover:-translate-y-1 sm:p-7">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-sky-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#25D366] animate-ping" />
+                01 • Primary Clinical Focus
+              </span>
+              <h3 className="mt-2.5 text-lg font-extrabold sm:mt-3 sm:text-2xl">International Patients Care</h3>
 
-                {/* Core */}
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <div className="relative h-[82px] w-[82px] sm:h-[96px] sm:w-[96px]">
-                    <span className="smq-ring" />
-                    <span className="smq-ring d2" />
-                    <div
-                      className="smq-core relative h-full w-full rounded-full grid place-items-center text-center"
-                      style={{
-                        background: "radial-gradient(circle at 35% 30%, rgba(0,210,255,.35), rgba(13,30,64,.95) 70%)",
-                        border: "1px solid rgba(0,210,255,.55)",
-                      }}
-                    >
-                      <div>
-                        <Activity className="mx-auto h-4 w-4 sm:h-5 sm:w-5 text-cyan-300" />
-                        <p className="mt-0.5 text-[8.5px] sm:text-[10px] font-bold tracking-[0.12em] text-white leading-tight">
-                          SQUARE
-                          <br />
-                          MEDTECH
-                        </p>
-                        <p className="text-[7px] sm:text-[8px] tracking-[0.16em] text-cyan-300/80">SHENZHEN HQ</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Nodes */}
-                {PILLARS.map((pl, i) => {
-                  const Icon = pl.icon;
-                  const on = i === active;
-                  const pos = positions[i];
-                  return (
-                    <button
-                      key={pl.id}
-                      type="button"
-                      onClick={() => select(i)}
-                      aria-pressed={on}
-                      aria-label={pl.title}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus:outline-none group"
-                      style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-                    >
-                      {pl.primary && (
-                        <span className="absolute -top-5 whitespace-nowrap rounded-full bg-emerald-500/15 border border-emerald-400/50 px-1.5 py-px text-[7.5px] font-bold tracking-[0.14em] text-emerald-300">
-                          PRIMARY FOCUS
-                        </span>
-                      )}
-                      <span
-                        className={`relative grid place-items-center h-11 w-11 sm:h-12 sm:w-12 rounded-2xl transition-all duration-500 ${
-                          on ? "scale-110" : "group-hover:scale-105"
-                        }`}
-                        style={{
-                          background: on
-                            ? pl.primary
-                              ? "linear-gradient(145deg, rgba(16,185,129,.35), rgba(13,30,64,.9))"
-                              : "linear-gradient(145deg, rgba(0,210,255,.3), rgba(13,30,64,.9))"
-                            : "rgba(13,30,64,.8)",
-                          border: `1px solid ${pl.primary ? "rgba(16,185,129,.75)" : on ? "rgba(0,210,255,.8)" : "rgba(56,189,248,.3)"}`,
-                          boxShadow: on
-                            ? `0 0 24px -2px ${pl.primary ? "rgba(16,185,129,.75)" : "rgba(0,210,255,.7)"}`
-                            : pl.primary
-                            ? "0 0 14px -4px rgba(16,185,129,.6)"
-                            : "none",
-                          backdropFilter: "blur(10px)",
-                          WebkitBackdropFilter: "blur(10px)",
-                        }}
-                      >
-                        <Icon className={`h-5 w-5 ${pl.primary ? "text-emerald-300" : "text-cyan-300"}`} />
-                        {pl.primary && (
-                          <span className="smq-dot absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-emerald-400 border border-[#06142E]" />
-                        )}
-                      </span>
-                      <span
-                        className={`absolute top-full mt-1 w-[84px] sm:w-[100px] text-center text-[9.5px] sm:text-[10.5px] font-medium leading-tight transition-colors ${
-                          on ? "text-white" : "text-slate-400"
-                        }`}
-                      >
-                        {pl.short}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="mt-2.5 flex flex-col items-center justify-between gap-3 sm:mt-3 sm:flex-row">
+                <p className="text-xs leading-relaxed text-slate-100 sm:text-sm">
+                  Thirteen integrated medical services guiding patients seamlessly from initial second opinion to hospital treatment and recovery in China.
+                </p>
+                <CrossBorderCareGraphic />
               </div>
             </div>
-          </Reveal>
 
-          {/* Detail card with quick-tap pillar pills */}
-          <Reveal delay={200}>
-            <div
-              className="smq-glass rounded-3xl p-3 sm:p-4"
-              style={p.primary ? { borderColor: "rgba(16,185,129,.5)", boxShadow: "inset 0 0 30px rgba(16,185,129,.08)" } : undefined}
+            <div className="mt-4 flex items-center justify-between gap-3 pt-1 sm:mt-5 sm:pt-2">
+              <button
+                onClick={() => {
+                  playTap(2);
+                  onCare();
+                }}
+                className="touch-manipulation inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-[#0B2249] shadow-md transition hover:bg-sky-50 sm:w-auto sm:text-sm"
+              >
+                Explore 13 Care Services
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Card 02: International Doctors Training */}
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#4A0D27] via-[#6E143B] to-[#8F1D4E] p-5 text-white shadow-[0_18px_38px_-16px_rgba(110,20,59,0.45)] transition-transform duration-300 hover:-translate-y-1 sm:p-7">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="flex-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
+                  02 • Clinical Fellowship
+                </span>
+                <h3 className="mt-2.5 text-lg font-extrabold sm:mt-3 sm:text-2xl">International Doctors Training</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-100 sm:mt-2 sm:text-sm">
+                  Hands-on hospital observerships &amp; specialty fellowships in China for physicians.
+                </p>
+              </div>
+              <div className="shrink-0 self-center">
+                <FellowshipCrestGraphic />
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <button
+                onClick={() => {
+                  playTap(1);
+                  setOpen(!open);
+                }}
+                aria-expanded={open}
+                className="touch-manipulation inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-white/15 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-white hover:text-[#6E143B] sm:w-auto"
+              >
+                {open ? "Hide program overview" : "View program overview"}
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 300ms" }}
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+
+              <div className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
+                <div className="overflow-hidden">
+                  <p className="mt-3 border-t border-white/20 pt-2.5 text-xs leading-relaxed text-white sm:mt-3.5 sm:pt-3 sm:text-sm">
+                    Structured short-term observerships (7–14 days) and advanced specialist fellowships (1 month to 1+ year) at leading Chinese hospitals, complete with official clinical certification for home-country practice.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CareShowcase({ innerRef, playSectionTransition, playTap }) {
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, 0.1, () => playSectionTransition(2));
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+
+  useEffect(() => {
+    if (!inView || !autoPlay) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % SERVICES.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [inView, autoPlay]);
+
+  const currentService = SERVICES[activeIdx];
+  const currentPhaseIdx = currentService.phase;
+  const activeTheme = PHASES[currentPhaseIdx];
+
+  const handleSelectService = (idx) => {
+    setActiveIdx(idx);
+    setAutoPlay(false);
+    playTap(SERVICES[idx].phase);
+  };
+
+  const handleSelectPhase = (pIdx) => {
+    const firstInPhase = SERVICES.findIndex((s) => s.phase === pIdx);
+    if (firstInPhase !== -1) {
+      setActiveIdx(firstInPhase);
+      setAutoPlay(false);
+      playTap(pIdx);
+    }
+  };
+
+  return (
+    <section
+      ref={(el) => {
+        sectionRef.current = el;
+        if (innerRef) innerRef.current = el;
+      }}
+      className="relative border-t border-[#CBD5E1]/70 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F1F5F9] px-3.5 py-6 sm:px-8 sm:py-7"
+      style={{ scrollMarginTop: 8 }}
+    >
+      <div className="mx-auto max-w-5xl">
+        {/* Compact Flagship Section Header */}
+        <div className="flex flex-col items-center text-center">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B2249]/15 bg-white px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-[#0B2249] shadow-2xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D5BD6]" />
+              Core Clinical Pathway • 13 Specialized Services
+            </span>
+            <button
+              onClick={() => {
+                setAutoPlay(!autoPlay);
+                playTap(1);
+              }}
+              className="touch-manipulation inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#0B2249] shadow-2xs transition hover:border-[#1D5BD6]"
             >
-              <div className="-mx-3 sm:-mx-4 overflow-x-auto smq-noscroll">
-                <div className="flex gap-1.5 px-3 sm:px-4 w-max" role="tablist" aria-label="Ecosystem pillars">
-                  {PILLARS.map((pl, i) => {
-                    const on = i === active;
-                    const Icon = pl.icon;
+              <span className={`h-1.5 w-1.5 rounded-full ${autoPlay ? "bg-[#25D366] animate-pulse" : "bg-slate-400"}`} />
+              {autoPlay ? "Auto-Flow Active" : "Resume Auto-Flow"}
+            </button>
+          </div>
+
+          <h2 className="mt-1.5 bg-gradient-to-r from-[#0B2249] via-[#1D5BD6] to-[#0D9488] bg-clip-text text-xl font-extrabold tracking-tight text-transparent sm:text-3xl">
+            International Patients Care
+          </h2>
+
+          <div className="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-1 w-7 rounded-full bg-[#1D5BD6]" />
+            <span className="h-1 w-7 rounded-full bg-[#6D28D9]" />
+            <span className="h-1 w-7 rounded-full bg-[#0D9488]" />
+          </div>
+        </div>
+
+        {/* Ultra-Slim Sticky Spotlight Card */}
+        <div
+          style={{ borderColor: activeTheme.borderTint }}
+          className="sticky top-2 z-20 mt-3.5 overflow-hidden rounded-2xl border-2 bg-white/98 shadow-[0_12px_28px_-14px_rgba(11,34,73,0.22)] backdrop-blur-md lg:static"
+        >
+          <div
+            style={{ backgroundColor: activeTheme.hex }}
+            className="absolute inset-y-0 left-0 w-1.5 transition-colors duration-400"
+          />
+
+          <div
+            key={currentService.name}
+            className="relative flex flex-col justify-between gap-2.5 px-3.5 py-2.5 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-3"
+          >
+            <div className="flex items-start gap-3 sm:items-center">
+              <div
+                style={{ backgroundColor: activeTheme.hex }}
+                className="wave-step-1 relative mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white shadow-sm sm:mt-0 sm:h-10 sm:w-10"
+              >
+                <span className="water-ripple-ring" style={{ borderColor: activeTheme.hex }} />
+                <Icon d={currentService.icon} size={18} />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <div className="wave-step-1 flex flex-wrap items-center gap-1.5">
+                  <span
+                    style={{
+                      backgroundColor: activeTheme.lightHex,
+                      color: activeTheme.hex,
+                      borderColor: activeTheme.borderTint,
+                    }}
+                    className="rounded-md border px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide"
+                  >
+                    Stage 0{currentPhaseIdx + 1} • {activeTheme.title}
+                  </span>
+                  <span className="text-[11px] font-extrabold text-[#334155]">
+                    {String(activeIdx + 1).padStart(2, "0")}/13
+                  </span>
+                </div>
+
+                <h3 className="wave-step-2 mt-0.5 text-sm font-extrabold leading-snug text-[#0B2249] sm:text-[15px]">
+                  {currentService.name}
+                </h3>
+
+                <p className="wave-step-3 mt-0.5 line-clamp-2 text-xs font-medium leading-snug text-[#1E293B] sm:line-clamp-none">
+                  {currentService.benefit}
+                </p>
+              </div>
+            </div>
+
+            <div className="wave-step-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-2 sm:border-none sm:pt-0">
+              <div className="flex items-center gap-1 lg:hidden">
+                {PHASES.map((p, idx) => (
+                  <button
+                    key={p.title}
+                    onClick={() => handleSelectPhase(idx)}
+                    style={
+                      currentPhaseIdx === idx
+                        ? { backgroundColor: p.hex, color: "#FFFFFF" }
+                        : { backgroundColor: p.lightHex, color: p.hex }
+                    }
+                    className="touch-manipulation rounded-full px-2 py-0.5 text-[10px] font-extrabold transition"
+                  >
+                    S0{idx + 1}
+                  </button>
+                ))}
+              </div>
+
+              <a
+                href={wa(`Hello SQUARE MEDTRUST, I would like to inquire about: ${currentService.name}.`)}
+                target="_blank"
+                rel="noreferrer"
+                style={{ backgroundColor: activeTheme.hex }}
+                className="touch-manipulation ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-110"
+              >
+                Inquire
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div className="relative h-1.5 w-full overflow-hidden bg-[#F8FAFC]" aria-hidden="true">
+            <svg viewBox="0 0 1200 24" preserveAspectRatio="none" className="h-full w-full">
+              <path
+                d="M0,12 C300,24 600,0 900,14 C1050,20 1140,10 1200,8 L1200,24 L0,24 Z"
+                fill={activeTheme.hex}
+                fillOpacity="0.3"
+                className="wave-layer-1"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* 3 Stage Columns */}
+        <div className="mt-3.5 grid grid-cols-1 gap-3 lg:grid-cols-3">
+          {PHASES.map((phase, pIdx) => {
+            const isStageActive = currentPhaseIdx === pIdx;
+            const stageServices = SERVICES.map((s, globalIdx) => ({ ...s, globalIdx })).filter(
+              (s) => s.phase === pIdx
+            );
+
+            return (
+              <div
+                key={phase.title}
+                style={{
+                  borderColor: isStageActive ? phase.hex : phase.borderTint,
+                  backgroundColor: isStageActive ? phase.lightHex : "#FFFFFF",
+                }}
+                className={`flex flex-col rounded-2xl border p-2.5 transition-all duration-500 ${
+                  isStageActive ? "shadow-[0_10px_24px_-14px_rgba(11,34,73,0.2)]" : ""
+                }`}
+              >
+                <button
+                  onClick={() => handleSelectPhase(pIdx)}
+                  style={
+                    isStageActive
+                      ? { backgroundColor: phase.hex, borderColor: phase.hex }
+                      : { backgroundColor: phase.lightHex, borderColor: phase.borderTint }
+                  }
+                  className={`touch-manipulation w-full rounded-xl border px-3 py-2 text-left transition-all duration-400 ${
+                    isStageActive ? "text-white shadow-xs" : "text-[#0B2249] hover:brightness-97"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider">
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: isStageActive ? "#FFFFFF" : phase.hex }}
+                      />
+                      <span style={{ color: isStageActive ? "#FFFFFF" : phase.hex }}>
+                        Stage 0{pIdx + 1}
+                      </span>
+                    </span>
+                    {isStageActive && <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" />}
+                  </div>
+                  <div className="mt-0.5 text-[13px] font-extrabold leading-tight sm:text-sm">{phase.title}</div>
+                  <div className={`text-[11px] font-medium leading-tight ${isStageActive ? "text-white/95" : "text-[#334155]"}`}>
+                    {phase.subtitle}
+                  </div>
+                </button>
+
+                <div className="mt-2 flex flex-col gap-1.5">
+                  {stageServices.map((srv, localIdx) => {
+                    const isSelected = activeIdx === srv.globalIdx;
+                    const dropletDelay = pIdx * 120 + localIdx * 95;
+
                     return (
                       <button
-                        key={pl.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={on}
-                        onClick={() => select(i)}
-                        className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all duration-300 ${
-                          on ? "text-white" : "text-slate-400 border border-white/10 bg-white/[0.03]"
-                        }`}
-                        style={
-                          on
+                        key={srv.name}
+                        onClick={() => handleSelectService(srv.globalIdx)}
+                        style={{
+                          animationDelay: inView ? `${dropletDelay}ms` : "0ms",
+                          ...(isSelected
                             ? {
-                                background: pl.primary
-                                  ? `linear-gradient(120deg, ${C.emerald}, #059669)`
-                                  : `linear-gradient(120deg, ${C.cobalt}, ${C.cyan})`,
+                                backgroundColor: phase.hex,
+                                borderColor: phase.hex,
+                                boxShadow: `0 6px 14px -6px ${phase.hex}AA`,
                               }
-                            : undefined
-                        }
+                            : { borderColor: "#CBD5E1" }),
+                        }}
+                        className={`${inView ? "droplet-cascade" : "opacity-0"} touch-manipulation group relative flex min-h-[42px] items-center gap-2.5 overflow-hidden rounded-xl border bg-white px-2.5 py-1.5 text-left transition-all duration-300 ${
+                          isSelected
+                            ? "text-white"
+                            : "text-[#0B2249] hover:border-[#0B2249]/40 hover:shadow-2xs"
+                        }`}
                       >
-                        <Icon className="h-3 w-3" /> {pl.short}
+                        <span
+                          style={
+                            isSelected
+                              ? { backgroundColor: "rgba(255,255,255,0.22)", color: "#FFFFFF" }
+                              : { backgroundColor: phase.lightHex, color: phase.hex }
+                          }
+                          className="relative grid h-7 w-7 shrink-0 place-items-center rounded-lg transition-colors"
+                        >
+                          <Icon d={srv.icon} size={15} />
+                        </span>
+                        <span
+                          className={`text-xs font-extrabold leading-snug ${
+                            isSelected ? "text-white" : "text-[#0B2249]"
+                          }`}
+                        >
+                          {srv.name}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
               </div>
-
-              <div key={p.id} className="smq-swap mt-3 flex items-start gap-3 px-0.5" aria-live="polite">
-                <div
-                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
-                    p.primary ? "bg-emerald-500/15 text-emerald-300" : "bg-cyan-400/10 text-cyan-300"
-                  }`}
-                >
-                  <ActiveIcon className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[9.5px] font-semibold tracking-[0.2em] text-slate-500">
-                    PILLAR {String(active + 1).padStart(2, "0")} / 05
-                  </p>
-                  <h3 className="mt-0.5 text-[15px] sm:text-base font-semibold leading-snug text-slate-50">{p.title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-slate-400">{p.summary}</p>
-                  {p.primary && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sound.playClinicalChime(0);
-                        openHub("care");
-                      }}
-                      className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/50 px-3 py-1.5 text-[12px] font-semibold text-emerald-200 hover:bg-emerald-500/25 transition"
-                    >
-                      Explore SQUARE MEDTRUST Care <ChevronDown className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  SQUARE MEDTRUST — UNIFIED HUB WITH 3 SUB-TABS                      */
-/* ------------------------------------------------------------------ */
-
-function MedTrustHub({ sound, tab, setTab }) {
-  const pickTab = (id, i) => {
-    setTab(id);
-    if (id === "train") sound.playAcademicTone();
-    else sound.playClinicalChime(i);
-  };
-
+function WaGlyph({ size = 24 }) {
   return (
-    <section id="medtrust" className="relative scroll-mt-16 px-4 sm:px-6 py-10 sm:py-14">
-      <div className="mx-auto max-w-5xl">
-        <Reveal className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-0.5 text-[9px] sm:text-[10.5px] font-semibold tracking-[0.16em] text-emerald-300">
-            <HeartPulse className="h-3 w-3" />
-            DEDICATED PATIENT & DOCTOR-CENTRIC SUBSIDIARY
-          </span>
-          <h2 className="mt-3 text-[34px] leading-none min-[400px]:text-[40px] sm:text-5xl font-extrabold tracking-tight smq-grad-emerald">
-            SQUARE MEDTRUST
-            <span
-              aria-hidden="true"
-              className="inline-block rounded-full align-top ml-1 h-2 w-2 sm:h-2.5 sm:w-2.5"
-              style={{ marginTop: "0.12em", background: C.crimson, boxShadow: `0 0 10px ${C.crimson}` }}
-            />
-          </h2>
-          <p className="mt-2 text-[10px] sm:text-xs font-semibold tracking-[0.28em] text-cyan-300/90">PRECISION IN EVERY STEP OF CARE</p>
-          <p className="mx-auto mt-3 inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/[0.07] px-3 py-2 text-[12.5px] sm:text-sm font-semibold leading-snug text-slate-100">
-            <Award className="h-4 w-4 shrink-0 text-emerald-300" />
-            <span>
-              “Guided by Medical Scientists & Specialists — <span className="text-emerald-300">Not Travel Agents.</span>”
-            </span>
-          </p>
-        </Reveal>
-
-        <Reveal delay={120} className="mt-5">
-          <div className="smq-glass rounded-3xl p-2 sm:p-3">
-            {/* Sub-tabs (also act as summary badges) */}
-            <div className="grid grid-cols-3 gap-1 rounded-2xl bg-black/25 p-1" role="tablist" aria-label="SQUARE MEDTRUST services">
-              {HUB_TABS.map((t, i) => {
-                const on = t.id === tab;
-                const Icon = t.icon;
-                const academic = t.id === "train";
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    onClick={() => pickTab(t.id, i)}
-                    className={`rounded-xl px-1.5 py-2 sm:py-2.5 text-center transition-all duration-300 ${on ? "text-white" : "text-slate-400 hover:text-slate-200"}`}
-                    style={
-                      on
-                        ? {
-                            background: academic
-                              ? `linear-gradient(140deg, rgba(37,99,235,.55), rgba(0,210,255,.25))`
-                              : `linear-gradient(140deg, rgba(16,185,129,.45), rgba(0,210,255,.2))`,
-                            boxShadow: `inset 0 0 0 1px ${academic ? "rgba(37,99,235,.7)" : "rgba(16,185,129,.6)"}`,
-                          }
-                        : undefined
-                    }
-                  >
-                    <Icon className={`mx-auto h-4 w-4 ${on ? (academic ? "text-sky-300" : "text-emerald-300") : "text-slate-500"}`} />
-                    <span className="mt-1 block text-[11px] sm:text-[13px] font-semibold leading-tight">{t.label}</span>
-                    <span className="block text-[9px] sm:text-[10.5px] text-slate-400 leading-tight">{t.sub}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div key={tab} className="smq-swap p-1.5 pt-3 sm:p-2 sm:pt-4">
-              {tab === "care" && <CarePanel sound={sound} />}
-              {tab === "spec" && <SpecialtiesPanel sound={sound} />}
-              {tab === "train" && <TrainingPanel sound={sound} />}
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" />
+    </svg>
   );
 }
 
-function CarePanel({ sound }) {
-  const [sel, setSel] = useState(0);
-  const s = SERVICES[sel];
-  const SelIcon = s.icon;
+function Footer({ playSectionTransition }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, 0.12, () => playSectionTransition(3));
+
   return (
-    <div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-        {SERVICES.map((svc, i) => {
-          const Icon = svc.icon;
-          const on = i === sel;
-          return (
-            <button
-              key={svc.title}
-              type="button"
-              onClick={() => {
-                setSel(i);
-                sound.playClinicalChime(i);
-              }}
-              aria-pressed={on}
-              className="smq-glass-hover rounded-2xl p-3 text-left transition-all duration-300"
-              style={{
-                background: on ? "rgba(16,185,129,.12)" : "rgba(4,13,33,.5)",
-                border: `1px solid ${on ? "rgba(16,185,129,.7)" : "rgba(56,189,248,.18)"}`,
-                boxShadow: on ? "0 0 22px -8px rgba(16,185,129,.8)" : undefined,
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <span className={`grid h-8 w-8 place-items-center rounded-lg ${on ? "bg-emerald-500/20 text-emerald-300" : "bg-white/5 text-cyan-300/80"}`}>
-                  <Icon className="h-4 w-4" />
-                </span>
-                <span className="text-[9.5px] font-semibold tracking-[0.18em] text-slate-600">{String(i + 1).padStart(2, "0")}</span>
-              </div>
-              <p className="mt-2 text-[12.5px] sm:text-sm font-semibold leading-tight text-slate-50">{svc.title}</p>
-              <p className="mt-1 text-[10.5px] leading-snug text-slate-500">{svc.tags[0]}</p>
-            </button>
-          );
-        })}
-      </div>
-      <div
-        key={sel}
-        className="smq-swap mt-2 rounded-2xl p-3 sm:p-4"
-        style={{ background: "rgba(16,185,129,.07)", border: "1px solid rgba(16,185,129,.3)" }}
-        aria-live="polite"
+    <footer ref={ref} className="relative overflow-hidden bg-[#0B2249] px-5 pb-20 pt-10 text-white sm:px-10 sm:py-11">
+      <svg
+        viewBox="0 0 1200 320"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-15"
+        aria-hidden="true"
       >
-        <div className="flex items-center gap-2">
-          <SelIcon className="h-4 w-4 text-emerald-300" />
-          <h4 className="text-[14px] font-semibold text-slate-50">{s.title}</h4>
-        </div>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">{s.desc}</p>
-        <div className="mt-2 flex flex-wrap gap-1">
-          {s.tags.map((t) => (
-            <span key={t} className="rounded-md bg-white/5 px-1.5 py-0.5 text-[10.5px] text-cyan-200">
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+        <path d="M0,160 C320,260 580,40 1200,180 L1200,320 L0,320 Z" fill="#1D5BD6" />
+        <path d="M0,220 C420,100 780,290 1200,140 L1200,320 L0,320 Z" fill="#38BDF8" opacity="0.5" />
+      </svg>
 
-function SpecialtiesPanel({ sound }) {
-  const [filter, setFilter] = useState("all");
-  const [selected, setSelected] = useState(null);
-  const list = filter === "all" ? SPECIALTIES : SPECIALTIES.filter((s) => s.cats.includes(filter));
-  const sel = selected != null ? SPECIALTIES[selected] : null;
-  const SelIcon = sel?.icon;
-
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-2">
-        <div className="-ml-1.5 sm:ml-0 overflow-x-auto smq-noscroll">
-          <div className="flex gap-1.5 px-1.5 sm:px-0 w-max" role="tablist" aria-label="Filter specialties">
-            {SPECIALTY_FILTERS.map((f, i) => {
-              const on = f.id === filter;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  onClick={() => {
-                    setFilter(f.id);
-                    setSelected(null);
-                    sound.playClinicalChime(i);
-                  }}
-                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all duration-300 ${
-                    on ? "text-white" : "text-slate-400 border border-white/10 bg-white/[0.03] hover:text-slate-200"
-                  }`}
-                  style={on ? { background: `linear-gradient(120deg, ${C.cobalt}, ${C.cyan})`, boxShadow: "0 6px 18px -8px rgba(0,210,255,.8)" } : undefined}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
+      <div className="relative mx-auto max-w-5xl">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-[1fr_1.1fr_1.1fr]">
+          <div className={seen ? "wave-up" : "opacity-0"} style={{ animationDelay: "0ms" }}>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+              SQUARE MEDICAL TECHNOLOGY (SHENZHEN) CO., LTD
+            </p>
+            <p className="mt-2 text-xs font-medium leading-relaxed text-slate-100 sm:mt-2.5 sm:text-sm">
+              Bridging global medical innovation, clinical research, and personalized international patient care between China and Bangladesh.
+            </p>
           </div>
+
+          <address
+            className={`not-italic ${seen ? "wave-up" : "opacity-0"}`}
+            style={{ animationDelay: "140ms" }}
+          >
+            <h3 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-300">
+              <span className="h-2 w-2 rounded-full bg-[#25D366]" />
+              China Headquarters
+            </h3>
+            <p className="mt-2 text-xs font-medium leading-relaxed text-white sm:mt-2.5 sm:text-sm">
+              436, Building D, No. 48 Gaofu Center, Gonghe Industrial Road, Bao'an, Shenzhen, Guangdong, China. ZIP Code: 518000.
+            </p>
+          </address>
+
+          <address
+            className={`not-italic ${seen ? "wave-up" : "opacity-0"}`}
+            style={{ animationDelay: "280ms" }}
+          >
+            <h3 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-300">
+              <span className="h-2 w-2 rounded-full bg-[#25D366]" />
+              Dhaka Office
+            </h3>
+            <p className="mt-2 text-xs font-medium leading-relaxed text-white sm:mt-2.5 sm:text-sm">
+              Room No: 4, Level 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Postal Code: 1213.
+            </p>
+          </address>
         </div>
-        <span className="hidden sm:block shrink-0 text-[11px] text-slate-500 tabular-nums">{list.length} shown</span>
-      </div>
 
-      <div key={filter} className="mt-3 flex flex-wrap gap-1.5">
-        {list.map((s, i) => {
-          const idx = SPECIALTIES.indexOf(s);
-          const on = idx === selected;
-          const Icon = s.icon;
-          return (
-            <button
-              key={s.name}
-              type="button"
-              onClick={() => {
-                setSelected(on ? null : idx);
-                sound.playClinicalChime(idx);
-              }}
-              aria-pressed={on}
-              className="smq-pill flex items-center gap-1 rounded-full px-2.5 py-1.5 text-left text-[11.5px] sm:text-[12.5px] font-medium leading-tight transition-all duration-300"
-              style={{
-                animationDelay: `${i * 25}ms`,
-                color: on ? "#fff" : "#CBD5E1",
-                background: on ? "rgba(16,185,129,.18)" : "rgba(4,13,33,.55)",
-                border: `1px solid ${on ? "rgba(16,185,129,.8)" : "rgba(56,189,248,.22)"}`,
-                boxShadow: on ? "0 0 16px -4px rgba(16,185,129,.8)" : "0 0 10px -7px rgba(0,210,255,.6)",
-              }}
-            >
-              <Icon className={`h-3 w-3 shrink-0 ${on ? "text-emerald-300" : "text-cyan-300/80"}`} />
-              {s.name}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Persistent inline preview (no layout jump) */}
-      <div
-        className="mt-3 min-h-[64px] rounded-2xl px-3 py-2.5 sm:px-4"
-        style={{
-          background: sel ? "rgba(16,185,129,.08)" : "rgba(255,255,255,.02)",
-          border: `1px ${sel ? "solid rgba(16,185,129,.4)" : "dashed rgba(148,163,184,.2)"}`,
-        }}
-        aria-live="polite"
-      >
-        {sel ? (
-          <div key={sel.name} className="smq-swap flex items-start gap-2.5">
-            <SelIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-            <div className="min-w-0 flex-1">
-              <p className="text-[13.5px] font-semibold leading-snug text-slate-50">{sel.name}</p>
-              <div className="mt-1.5 flex flex-wrap gap-1">
-                {sel.detail.split(" · ").map((d) => (
-                  <span key={d} className="rounded-md bg-white/5 px-1.5 py-0.5 text-[11px] text-cyan-200">
-                    {d}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={waLink(
-                  `Hello SQUARE MEDTRUST Specialist Desk,\n\nI would like to ask about treatment in China for: ${sel.name}.\n\nI scanned your digital profile.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sound.playSuccessChord()}
-                className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-300 hover:text-emerald-200"
-              >
-                <MessageCircle className="h-3.5 w-3.5" /> Ask a specialist about this <ArrowRight className="h-3 w-3" />
-              </a>
-            </div>
-          </div>
-        ) : (
-          <p className="flex h-full min-h-[44px] items-center gap-2 text-[12px] text-slate-500">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-300/60" /> Tap any department to preview key treatments.
-          </p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function TrainingPanel({ sound }) {
-  return (
-    <div>
-      <div className="flex items-start gap-2.5">
-        <span className="rounded-full border border-blue-500/50 bg-blue-600/15 px-2 py-0.5 text-[9px] font-bold tracking-[0.16em] text-sky-300 whitespace-nowrap">
-          PHYSICIAN & ACADEMIC WING
-        </span>
-      </div>
-      <p className="mt-2 text-[13px] leading-relaxed text-slate-300">
-        Structured clinical training in China for Bangladeshi physicians—from short observerships to advanced specialist programs.
-      </p>
-
-      <ol className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-2">
-        {TRAINING_TRACKS.map((t, i) => (
-          <li key={t.title}>
-            <button
-              type="button"
-              onClick={() => sound.playAcademicTone()}
-              className="relative h-full w-full rounded-2xl p-3 text-left transition-all duration-300 hover:-translate-y-0.5 active:scale-[.98]"
-              style={{ background: "rgba(4,13,33,.55)", border: "1px solid rgba(37,99,235,.45)" }}
-            >
-              <span className="absolute right-2.5 top-2.5 text-[8.5px] font-bold tracking-[0.14em] text-slate-600">L{i + 1}</span>
-              <p className="text-[15px] sm:text-base font-bold text-white">{t.duration}</p>
-              <p className="mt-0.5 text-[11.5px] leading-snug text-sky-200/85">{t.title}</p>
-              <div className="mt-2 h-1 rounded-full bg-white/5 overflow-hidden">
-                <div className="h-full rounded-full" style={{ width: `${(i + 1) * 25}%`, background: `linear-gradient(90deg, ${C.cobalt}, ${C.cyan})` }} />
-              </div>
-            </button>
-          </li>
-        ))}
-      </ol>
-
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <p className="flex items-start gap-1.5 text-[11.5px] leading-snug text-slate-400">
-          <Award className="mt-px h-3.5 w-3.5 shrink-0 text-amber-300/80" />
-          Official completion certificate & clinical documentation for local practice.
-        </p>
-        <a
-          href={waLink(
-            "Hello SQUARE MEDTRUST Specialist Desk,\n\nI am a physician interested in the International Doctors Training program in China. Please share the available tracks and next intake.\n\nI scanned your digital profile."
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => sound.playSuccessChord()}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-semibold text-white transition hover:brightness-110"
-          style={{ background: C.cobalt, boxShadow: "0 8px 24px -10px rgba(37,99,235,.9)" }}
+        <div
+          className={`mt-7 flex flex-col justify-between gap-3.5 border-t border-white/20 pt-5 text-xs text-white sm:mt-8 sm:flex-row sm:items-center sm:gap-4 sm:pt-6 ${
+            seen ? "wave-up" : "opacity-0"
+          }`}
+          style={{ animationDelay: "400ms" }}
         >
-          <MessageCircle className="h-3.5 w-3.5" /> Enquire on WhatsApp <ArrowRight className="h-3.5 w-3.5" />
-        </a>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  4-STEP JOURNEY — COMPACT STEPPER                                   */
-/* ------------------------------------------------------------------ */
-
-function Journey({ sound }) {
-  return (
-    <section id="journey" className="relative scroll-mt-16 px-4 sm:px-6 py-10 sm:py-14">
-      <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="PATIENT JOURNEY" title="Your Seamless Medical Journey in 4 Steps" />
-
-        <ol className="relative mt-5 grid gap-3 lg:grid-cols-4">
-          {/* connector: vertical on mobile, horizontal on desktop */}
-          <span
-            className="lg:hidden absolute left-[19px] top-5 bottom-5 w-px"
-            style={{ background: `linear-gradient(to bottom, ${C.cyan}, ${C.emerald})`, boxShadow: "0 0 8px rgba(0,210,255,.5)" }}
-            aria-hidden="true"
-          />
-          <span
-            className="hidden lg:block absolute top-5 left-[12%] right-[12%] h-px"
-            style={{ background: `linear-gradient(90deg, ${C.cyan}, ${C.emerald})`, boxShadow: "0 0 8px rgba(0,210,255,.5)" }}
-            aria-hidden="true"
-          />
-          {STEPS.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <Reveal as="li" key={s.n} delay={i * 100} className="relative flex lg:flex-col lg:items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => sound.playClinicalChime(i)}
-                  aria-label={`Step ${s.n}`}
-                  className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full text-[13px] font-bold text-white tabular-nums"
-                  style={{
-                    background: `linear-gradient(145deg, ${C.navyDeep}, ${C.navy})`,
-                    border: "1px solid rgba(0,210,255,.75)",
-                    boxShadow: "0 0 18px -4px rgba(0,210,255,.75)",
-                  }}
-                >
-                  {s.n}
-                </button>
-                <div className="smq-glass smq-glass-hover flex-1 w-full rounded-2xl p-3 sm:p-3.5">
-                  <div className="flex items-center gap-2">
-                    <Icon className="h-4 w-4 shrink-0 text-emerald-300" />
-                    <h3 className="text-[13.5px] sm:text-sm font-semibold leading-snug text-slate-50">{s.title}</h3>
-                  </div>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-slate-400">{s.desc}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  PRIVILEGE + WHATSAPP LEAD GENERATOR                                */
-/* ------------------------------------------------------------------ */
-
-function Privilege({ sound }) {
-  const [name, setName] = useState("");
-  const [service, setService] = useState(SERVICE_OPTIONS[0]);
-  const [sent, setSent] = useState(false);
-
-  const submit = (e) => {
-    e.preventDefault();
-    const who = name.trim().replace(/\s+/g, " ").slice(0, 80) || "a guest";
-    const msg =
-      `Hello SQUARE MEDTRUST Specialist Desk,\n\n` +
-      `I am ${who}, interested in: ${service}.\n\n` +
-      `I scanned your digital profile and would like to consult.`;
-    sound.playSuccessChord();
-    setSent(true);
-    window.open(waLink(msg), "_blank", "noopener,noreferrer");
-    setTimeout(() => setSent(false), 3200);
-  };
-
-  return (
-    <section id="privilege" className="relative scroll-mt-16 px-4 sm:px-6 py-10 sm:py-14">
-      <div className="mx-auto max-w-2xl">
-        <Reveal>
-          <div className="smq-gold-frame shadow-[0_30px_80px_-30px_rgba(245,158,11,.45)]">
-            <div className="smq-gold-inner p-4 sm:p-7">
-              <div
-                className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full blur-3xl opacity-30"
-                style={{ background: "radial-gradient(circle, #F59E0B, transparent 70%)" }}
-                aria-hidden="true"
-              />
-              <span className="relative inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/10 px-2.5 py-0.5 text-[9px] sm:text-[10.5px] font-bold tracking-[0.16em] text-amber-300">
-                <Crown className="h-3 w-3" />
-                EXCLUSIVE CORPORATE & EVENT PRIVILEGE
-              </span>
-              <h2 className="relative mt-3 text-[21px] sm:text-3xl font-bold leading-tight text-slate-50">
-                Complimentary / Discounted{" "}
-                <span className="bg-gradient-to-r from-amber-300 via-amber-200 to-emerald-300 bg-clip-text text-transparent">
-                  Second Medical Opinion
-                </span>
-              </h2>
-              <p className="relative mt-2 text-[13px] sm:text-[15px] leading-relaxed text-slate-400">
-                Receive a comprehensive clinical history analysis & specialist evaluation from our Chinese medical panel—available for
-                corporate executives, event guests, and their family members.
-              </p>
-
-              <form onSubmit={submit} className="relative mt-4 space-y-2.5">
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  <label className="block">
-                    <span className="mb-1 block text-[10px] font-semibold tracking-[0.12em] text-slate-400">YOUR NAME / ORGANIZATION</span>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Dr. Rahman / ABC Group"
-                      autoComplete="name"
-                      maxLength={80}
-                      className="smq-input w-full rounded-xl px-3.5 py-3 text-[15px] text-slate-50 placeholder:text-slate-600"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1 block text-[10px] font-semibold tracking-[0.12em] text-slate-400">SELECT SERVICE INTEREST</span>
-                    <div className="relative">
-                      <select
-                        value={service}
-                        onChange={(e) => {
-                          setService(e.target.value);
-                          sound.playClinicalChime(SERVICE_OPTIONS.indexOf(e.target.value));
-                        }}
-                        className="smq-input w-full appearance-none rounded-xl px-3.5 py-3 pr-9 text-[15px] text-slate-50"
-                      >
-                        {SERVICE_OPTIONS.map((o) => (
-                          <option key={o} value={o}>
-                            {o}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                    </div>
-                  </label>
-                </div>
-                <button
-                  type="submit"
-                  className="smq-cta flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 px-4 py-3.5 text-[14px] sm:text-base font-semibold text-white hover:from-emerald-400 hover:to-emerald-300 active:scale-[.98] transition"
-                >
-                  {sent ? (
-                    <>
-                      <Check className="h-5 w-5" /> Opening WhatsApp…
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-[17px] w-[17px]" /> Connect with Specialist Desk on WhatsApp
-                      <ArrowRight className="h-[17px] w-[17px]" />
-                    </>
-                  )}
-                </button>
-                <p className="flex items-center justify-center gap-1.5 text-center text-[10.5px] text-slate-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400/70" />
-                  Confidential · Reply from a medical specialist, not a sales agent
-                </p>
-              </form>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  CREDIBILITY + FOOTER                                               */
-/* ------------------------------------------------------------------ */
-
-function Credibility({ sound }) {
-  const contacts = [
-    {
-      href: waLink("Hello SQUARE MEDTRUST, I scanned your digital profile and would like to consult."),
-      icon: MessageCircle,
-      label: "WhatsApp",
-      value: WHATSAPP_DISPLAY,
-      ext: true,
-      accent: "text-emerald-300",
-      cta: true,
-    },
-    { href: `tel:+${WHATSAPP_NUMBER}`, icon: Phone, label: "Hotline", value: WHATSAPP_DISPLAY, accent: "text-cyan-300" },
-    { href: `mailto:${EMAIL}`, icon: Mail, label: "Email", value: EMAIL, accent: "text-cyan-300" },
-    ...SITES.map((s) => ({ href: s.url, icon: Globe, label: "Website", value: s.label, ext: true, accent: "text-sky-300" })),
-  ];
-
-  return (
-    <footer id="credibility" className="relative scroll-mt-16 px-4 sm:px-6 pt-10 sm:pt-14 pb-8">
-      <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="TRUSTED BY INSTITUTIONS" title="Proven Track Record & Institutional Collaborations" />
-
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          {COLLABS.map((c, i) => {
-            const Icon = c.icon;
-            return (
-              <Reveal key={c.name} delay={(i + 1) * 100}>
-                <div
-                  onClick={() => sound.playAcademicTone()}
-                  className="smq-glass smq-glass-hover h-full rounded-2xl p-3.5 flex items-start gap-3 cursor-pointer"
-                >
-                  <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-300">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-[14px] font-semibold leading-tight text-slate-50">{c.name}</h3>
-                    <p className="text-[10px] font-medium tracking-wide text-cyan-300/70">{c.sub}</p>
-                    <p className="mt-1 text-[12.5px] leading-snug text-slate-400">{c.desc}</p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <Reveal delay={100}>
-            <div className="smq-glass rounded-2xl p-4 h-full">
-              <div className="flex items-center gap-2 text-cyan-300">
-                <Building2 className="h-4 w-4" />
-                <p className="text-[10px] font-bold tracking-[0.2em]">CHINA HEADQUARTERS</p>
-              </div>
-              <p className="mt-1 text-[10.5px] font-semibold tracking-wide text-slate-400">{LEGAL_NAME}</p>
-              <a
-                href={`https://maps.google.com/?q=${encodeURIComponent(`${HQ_ADDRESS} ${HQ_ZIP}`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sound.playClinicalChime(1)}
-                className="mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-slate-200 hover:text-cyan-200 transition"
-              >
-                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-500" />
-                <span>
-                  {HQ_ADDRESS}. <span className="whitespace-nowrap text-slate-400">Zip Code: {HQ_ZIP}</span>
-                </span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span>
+              Phone:{" "}
+              <a href="tel:+8619811976744" className="font-extrabold text-white hover:text-sky-300">
+                +86 19811976744
               </a>
-            </div>
-          </Reveal>
-          <Reveal delay={200}>
-            <div className="smq-glass rounded-2xl p-4 h-full" style={{ borderColor: "rgba(16,185,129,.35)" }}>
-              <div className="flex items-center gap-2 text-emerald-300">
-                <Building2 className="h-4 w-4" />
-                <p className="text-[10px] font-bold tracking-[0.2em]">BANGLADESH OFFICE</p>
-              </div>
-              <p className="mt-1 text-[10.5px] font-semibold tracking-wide text-slate-400">SQUARE MEDTRUST — Patient & Doctor Desk</p>
-              <p className="mt-2 flex items-start gap-2 text-[13px] text-slate-200">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
-                Dhaka, Bangladesh
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Contact rail */}
-        <Reveal delay={150} className="mt-2.5">
-          <div className="smq-glass rounded-2xl p-1.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0.5">
-            {contacts.map((c, i) => {
-              const Icon = c.icon;
-              return (
-                <a
-                  key={c.value + c.label}
-                  href={c.href}
-                  {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  onClick={() => (c.cta ? sound.playSuccessChord() : sound.playClinicalChime(i))}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-white/[0.04] transition"
-                >
-                  <Icon className={`h-[17px] w-[17px] shrink-0 ${c.accent}`} />
-                  <span className="min-w-0">
-                    <span className="block text-[9px] font-semibold tracking-[0.18em] text-slate-500 uppercase">{c.label}</span>
-                    <span className="block truncate text-[13.5px] font-medium text-slate-100 tabular-nums">{c.value}</span>
-                  </span>
-                </a>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        <div className="mt-8 flex flex-col items-center gap-2.5 border-t border-white/5 pt-6 text-center">
-          <div className="flex items-center gap-2.5">
-            <BrandMark size={26} />
-            <span className="flex items-center gap-2 text-[11px] sm:text-[12px] font-bold tracking-[0.14em] text-slate-300">
-              <Wordmark dotSize={4} /> <span className="text-slate-600">×</span> <Wordmark name="SQUARE MEDTRUST" dotSize={4} />
+            </span>
+            <span>
+              E-mail:{" "}
+              <a href="mailto:product@squaremedtech.com" className="font-extrabold text-white hover:text-sky-300">
+                product@squaremedtech.com
+              </a>
             </span>
           </div>
-          <p className="max-w-md text-[10.5px] leading-relaxed text-slate-600">
-            © 2026 {LEGAL_NAME}. SQUARE MEDTECH & SQUARE MEDTRUST. All Rights Reserved.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:gap-x-3">
+            {[
+              ["www.squaremedtech.com", "https://www.squaremedtech.com"],
+              ["www.squaremedtrust.com", "https://www.squaremedtrust.com"],
+              ["www.jnlsmt.org", "https://www.jnlsmt.org"],
+            ].map(([label, href], i) => (
+              <span key={label} className="flex items-center gap-2.5 sm:gap-3">
+                {i > 0 && <span className="text-white/35">|</span>}
+                <a href={href} target="_blank" rel="noreferrer" className="font-bold text-sky-200 hover:text-white hover:underline">
+                  {label}
+                </a>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  ROOT                                                               */
-/* ------------------------------------------------------------------ */
-
+/* ---------- main leaflet ---------- */
 export default function SquareMedtrustQR() {
-  const sound = useSoundEngine();
-  const soundRef = useRef(sound);
-  soundRef.current = sound;
-  const [entered, setEntered] = useState(false);
-  const [hubTab, setHubTab] = useState("care");
-
-  // Hero entrance plays immediately on mount (no gate)
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setEntered(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
-  // Silent-first audio: unlock + fade in the pad on the first natural interaction.
-  // (Browsers only allow audio after a real tap/click/key; scrolling alone can't unlock it.)
-  useEffect(() => {
-    const events = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
-    let done = false;
-    const remove = () => events.forEach((e) => window.removeEventListener(e, handler, true));
-    function handler() {
-      if (done) return;
-      soundRef.current.unlock().then(() => {
-        if (done || !soundRef.current.isRunning()) return; // retry on the next gesture
-        done = true;
-        soundRef.current.startAmbient();
-        remove();
-      });
-    }
-    events.forEach((e) => window.addEventListener(e, handler, { capture: true, passive: true }));
-    return () => {
-      done = true;
-      remove();
-    };
-  }, []);
-
-  const openHub = useCallback((tab) => {
-    setHubTab(tab);
-    scrollToId("medtrust");
-  }, []);
+  const {
+    soundOn,
+    toggleSound,
+    playCardLand,
+    playLogoReveal,
+    playSectionTransition,
+    playTap,
+  } = useSoundEngine();
+  const careRef = useRef(null);
 
   return (
     <div
-      className={`smq-root relative min-h-screen text-slate-400 ${entered ? "smq-entered" : ""}`}
-      style={{ backgroundColor: C.void, overflowX: "clip" }}
+      className="min-h-screen overflow-x-hidden bg-[#EEF3F9] px-0 py-0 text-[#0B2249] sm:px-5 sm:py-8"
+      style={{ fontFamily: "'Manrope', system-ui, sans-serif" }}
     >
-      <style>{STYLES}</style>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+        
+        /* Tactile Card-Landing Drop on First Page */
+        @keyframes cardLandDrop {
+          0% {
+            opacity: 0;
+            transform: translateY(-22px) scale(1.04);
+          }
+          65% {
+            opacity: 1;
+            transform: translateY(3px) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        .card-land-drop {
+          opacity: 0;
+          animation: cardLandDrop 580ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+        }
 
-      {/* Background layers */}
-      <div
-        className="fixed inset-0 z-0 pointer-events-none"
-        style={{ background: `radial-gradient(ellipse 120% 80% at 50% 0%, ${C.navy} 0%, ${C.navyDeep} 45%, ${C.void} 80%)` }}
-        aria-hidden="true"
-      />
-      <NeuralCanvas />
-      <div
-        className="fixed inset-x-0 bottom-0 h-1/2 z-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 80% 60% at 50% 100%, rgba(16,185,129,.07), transparent 70%)" }}
-        aria-hidden="true"
-      />
+        @keyframes dropletCascade {
+          0% {
+            opacity: 0;
+            transform: translateY(-18px) scale(0.9, 1.08);
+          }
+          55% {
+            opacity: 1;
+            transform: translateY(3px) scale(1.02, 0.98);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1, 1);
+          }
+        }
+        .droplet-cascade {
+          opacity: 0;
+          animation: dropletCascade 680ms cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+        }
 
-      <NavBar sound={sound} />
+        @keyframes rollingWaveItem {
+          0% {
+            opacity: 0;
+            transform: translateY(12px) translateX(-6px);
+          }
+          65% {
+            opacity: 1;
+            transform: translateY(-1px) translateX(1px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) translateX(0);
+          }
+        }
+        .wave-step-1 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 0ms forwards; }
+        .wave-step-2 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 65ms forwards; }
+        .wave-step-3 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 130ms forwards; }
+        .wave-step-4 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 195ms forwards; }
 
-      <main className="relative z-10">
-        <Hero />
-        <Divider />
-        <Ecosystem sound={sound} openHub={openHub} />
-        <Divider />
-        <MedTrustHub sound={sound} tab={hubTab} setTab={setHubTab} />
-        <Divider />
-        <Journey sound={sound} />
-        <Divider />
-        <Privilege sound={sound} />
-        <Divider />
-        <Credibility sound={sound} />
+        @keyframes waveLayerFlow {
+          0%, 100% { transform: translateX(0px) scaleY(1); }
+          50% { transform: translateX(-16px) scaleY(1.12); }
+        }
+        .wave-layer-1 { animation: waveLayerFlow 4.5s ease-in-out infinite; }
+
+        @keyframes rippleExpand {
+          0% { transform: scale(0.9); opacity: 0.65; }
+          100% { transform: scale(1.65); opacity: 0; }
+        }
+        .water-ripple-ring {
+          position: absolute;
+          inset: 0;
+          border-radius: 0.75rem;
+          border: 2px solid #1D5BD6;
+          animation: rippleExpand 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        @keyframes ecgDivider {
+          0% { stroke-dashoffset: 1000; }
+          100% { stroke-dashoffset: 0; }
+        }
+        .ecg-divider-pulse {
+          stroke-dasharray: 180 820;
+          animation: ecgDivider 3.5s linear infinite;
+        }
+
+        @keyframes routeArcFlow {
+          0% { stroke-dashoffset: 180; }
+          100% { stroke-dashoffset: 0; }
+        }
+        .route-arc {
+          stroke-dasharray: 180;
+          animation: routeArcFlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes waveUp {
+          0% { opacity: 0; transform: translateY(20px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        .wave-up {
+          opacity: 0;
+          animation: waveUp 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes waveCardEnter {
+          from { opacity: 0; transform: translateX(-12px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        .wave-card-enter {
+          animation: waveCardEnter 420ms cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+        }
+
+        @keyframes spinCrest { to { transform: rotate(360deg); } }
+        .spin-crest { transform-origin: 90px 70px; animation: spinCrest 26s linear infinite; }
+
+        @keyframes spinCenter { to { transform: rotate(360deg); } }
+        .spin-center { transform-origin: center; animation: spinCenter 14s linear infinite; }
+
+        @keyframes floatGentle {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-4px); }
+        }
+        .float-gentle { animation: floatGentle 3.4s ease-in-out infinite; }
+        .float-gentle-delay { animation: floatGentle 3.4s ease-in-out 1.4s infinite; }
+      `}</style>
+
+      {/* Mobile-Safe Sound Toggle Pill */}
+      <button
+        onClick={toggleSound}
+        aria-pressed={soundOn}
+        className="touch-manipulation fixed right-3 top-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white/95 px-3 py-1.5 text-[11px] font-extrabold text-[#0B2249] shadow-md backdrop-blur transition hover:border-[#1D5BD6] sm:right-5 sm:top-5 sm:px-3.5 sm:text-xs"
+      >
+        <span className={`h-2 w-2 rounded-full ${soundOn ? "bg-[#25D366] animate-pulse" : "bg-slate-400"}`} />
+        Sound {soundOn ? "ON" : "OFF"}
+      </button>
+
+      <main className="mx-auto max-w-5xl bg-white sm:overflow-hidden sm:rounded-3xl sm:shadow-[0_28px_60px_-28px_rgba(11,34,73,0.3)]">
+        <Masthead playCardLand={playCardLand} />
+        <SectionPulseDivider />
+        <MedicalEcosystem
+          playLogoReveal={playLogoReveal}
+          playSectionTransition={playSectionTransition}
+          playTap={playTap}
+        />
+        <Medtrust
+          onCare={() => careRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          playSectionTransition={playSectionTransition}
+          playTap={playTap}
+        />
+        <CareShowcase
+          innerRef={careRef}
+          playSectionTransition={playSectionTransition}
+          playTap={playTap}
+        />
+        <Footer playSectionTransition={playSectionTransition} />
       </main>
+
+      <a
+        href={WA}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="touch-manipulation fixed bottom-4 right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_25px_-5px_rgba(37,211,102,0.65)] transition hover:scale-105 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14"
+      >
+        <WaGlyph />
+      </a>
     </div>
   );
 }
