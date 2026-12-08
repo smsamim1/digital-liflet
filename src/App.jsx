@@ -1,419 +1,286 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const C = { navy: "#0B2249", cobalt: "#1D5BD6", burg: "#6E143B", wa: "#25D366" };
 const WA = "https://wa.me/8619811976744";
 const wa = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 
-/* ---------- official data ---------- */
-const TEAM = [
-  {
-    name: "Cardiovascular Medicine",
-    sub: "Cath-Lab specialty",
-    accent: "#1D5BD6",
-    soft: "#EFF6FF",
-    type: "pulse",
-    d: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM6 12h3l1.5-2.5 3 5 1.5-2.5h3",
-  },
-  {
-    name: "Ultra-sonography",
-    sub: "Diagnostic imaging",
-    accent: "#0D9488",
-    soft: "#F0FDFA",
-    type: "radar",
-    d: "M4 9a8 8 0 0 1 16 0M7 12a5 5 0 0 1 10 0M10 15a2 2 0 0 1 4 0M12 18v3",
-  },
-  {
-    name: "Dentistry",
-    sub: "Oral & dental care",
-    accent: "#6D28D9",
-    soft: "#F5F3FF",
-    type: "float",
-    d: "M8 3C5.5 3 4 5 4 7.5c0 3 1.5 4 2 7 .4 2.5 1 6 2.5 6 1.4 0 1-4 3.5-4s2.1 4 3.5 4c1.5 0 2.1-3.5 2.5-6 .5-3 2-4 2-7C20 5 18.5 3 16 3c-1.6 0-2.5 1-4 1S9.6 3 8 3z",
-  },
-  {
-    name: "Orthopedic Surgery",
-    sub: "Bone & joint",
-    accent: "#6E143B",
-    soft: "#FDF2F8",
-    type: "pulse",
-    d: "M6.5 17.5l11-11M4.5 16a2 2 0 1 0 3.5 3.5M16 4.5a2 2 0 1 1 3.5 3.5M4.5 16A2 2 0 1 1 8 19.5M16 4.5A2 2 0 1 1 19.5 8",
-  },
-  {
-    name: "General Practitioners",
-    sub: "First-line care",
-    accent: "#1D5BD6",
-    soft: "#EFF6FF",
-    type: "float",
-    d: "M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2M20 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z",
-  },
-  {
-    name: "Engineering professionals",
-    sub: "Device & systems",
-    accent: "#0B2249",
-    soft: "#F1F5F9",
-    type: "orbit",
-    d: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1",
-  },
+/* ---------- Multi-Language UI Copy (EN, BN, ZH, ID, HI) ---------- */
+const LANGUAGES = [
+  { code: "EN", label: "English", short: "EN" },
+  { code: "BN", label: "বাংলা", short: "বাংলা" },
+  { code: "ZH", label: "中文 (简体)", short: "中文" },
+  { code: "ID", label: "Indonesia", short: "ID" },
+  { code: "HI", label: "हिन्दी", short: "हिन्दी" },
 ];
 
-const BRANDS = [
-  { id: "medtech", src: "/logos/square-medtech.png", name: "SQUARE MEDTECH", role: "Core MedTech & R&D Hub", desc: "Parent organization uniting clinicians, researchers, and biomedical engineers to drive medical technology and clinical innovation." },
-  { id: "medtrust", src: "/logos/square-medtrust.png", name: "SQUARE MEDTRUST", role: "International Patients & Doctors Care", desc: "Dedicated clinical subsidiary connecting international patients to premier hospitals in China and training visiting doctors.", primary: true },
-  { id: "advisory", src: "/logos/square-advisory.png", name: "SQUARE ADVISORY", role: "Professional R & D Advisory", desc: "Specialized scientific guidance for clinical study protocols, regulatory compliance, and medical data management.", crop: true },
-  { id: "jismt", src: "/logos/jismt.png", name: "JOURNAL OF INTERNATIONAL SQUARE MEDTECH", role: "International Multidisciplinary Journal", desc: "Peer-reviewed multidisciplinary journal advancing medical technology and clinical discoveries globally (www.jnlsmt.org)." },
-  { id: "great", src: "/logos/great-square.png", name: "GREAT SQUARE", role: "Medical Product Sourcing", desc: "Reliable sourcing and branding of certified medical devices, diagnostic equipment, and hospital technologies." },
-  { id: "edu", src: "/logos/square-edutrust.png", name: "SQUARE EDUTRUST", role: "International Education Consultation", desc: "Academic advisory and international education pathways for medical students and healthcare professionals.", crop: true },
+const UI_COPY = {
+  EN: {
+    heroTitle: "Advancing Medical Innovation & Global Healthcare Excellence",
+    heroSub:
+      "Uniting multidisciplinary clinicians, biomedical engineers, and premier clinical institutions to deliver trusted patient care and medical research.",
+    teamBadge: "OUR MULTIDISCIPLINARY TEAM",
+    teamTitle: "Clinical & Engineering Foundation",
+    ecoBadge: "MEDICAL ECOSYSTEM",
+    ecoTitle: "Multidisciplinary Medical Ecosystem",
+    wingsBadge: "DEDICATED CLINICAL SUBSIDIARY OF SQUARE MEDTECH",
+    wingsTitle: "Two Specialized Wings for Patients & Physicians",
+    careBadge: "13 SPECIALIZED PATIENT SERVICES",
+    careTitle: "International Patients Care Services",
+    careSub:
+      "Comprehensive clinical guidance, specialist consultations, and end-to-end hospital coordination tailored for international patients.",
+  },
+  BN: {
+    heroTitle: "আধুনিক মেডিকেল উদ্ভাবন ও বিশ্বমানের চিকিৎসাসেবায় আস্থার প্রতীক",
+    heroSub:
+      "অভিজ্ঞ চিকিৎসক, বায়োমেডিকেল ইঞ্জিনিয়ার এবং শীর্ষস্থানীয় হাসপাতালের সমন্বয়ে নির্ভরযোগ্য চিকিৎসাসেবা ও ক্লিনিক্যাল গবেষণা।",
+    teamBadge: "আমাদের মাল্টিডিসিপ্লিনারি টিম",
+    teamTitle: "ক্লিনিক্যাল ও ইঞ্জিনিয়ারিং ফাউন্ডেশন",
+    ecoBadge: "মেডিকেল ইকোসিস্টেম",
+    ecoTitle: "মাল্টিডিসিপ্লিনারি মেডিকেল ইকোসিস্টেম",
+    wingsBadge: "স্কয়ার মেডটেকের বিশেষায়িত ক্লিনিক্যাল শাখা",
+    wingsTitle: "রোগী ও চিকিৎসকদের জন্য দুটি বিশেষায়িত উইং",
+    careBadge: "১৩টি বিশেষায়িত রোগী সেবা",
+    careTitle: "ইন্টারন্যাশনাল পেশেন্টস কেয়ার সার্ভিসেস",
+    careSub:
+      "আন্তর্জাতিক রোগীদের জন্য বিশেষজ্ঞ চিকিৎসকের পরামর্শ, রিপোর্ট মূল্যায়ন এবং সম্পূর্ণ হাসপাতাল সমন্বয় সেবা।",
+  },
+  ZH: {
+    heroTitle: "推动医疗科技创新，赋能全球卓越临床诊疗",
+    heroSub:
+      "汇聚多学科临床专家、生物医学工程师与顶尖医疗机构，提供值得信赖的国际患者诊疗与医学研究服务。",
+    teamBadge: "多学科专业团队",
+    teamTitle: "临床医学与工程研发基石",
+    ecoBadge: "医疗生态系统",
+    ecoTitle: "多学科综合医疗生态系统",
+    wingsBadge: "SQUARE MEDTECH 旗下核心临床机构",
+    wingsTitle: "面向国际患者与医生的两大核心板块",
+    careBadge: "13项国际患者专属医疗服务",
+    careTitle: "国际患者医疗护理服务",
+    careSub:
+      "为国际患者量身定制的专家会诊、远程医疗咨询及全流程医院转诊协调服务。",
+  },
+  ID: {
+    heroTitle: "Memajukan Inovasi Medis & Keunggulan Layanan Kesehatan Global",
+    heroSub:
+      "Menyatukan dokter spesialis multidisiplin, insinyur biomedis, dan rumah sakit terkemuka untuk perawatan pasien yang terpercaya.",
+    teamBadge: "TIM MULTIDISIPLIN KAMI",
+    teamTitle: "Fondasi Klinis & Rekayasa Medis",
+    ecoBadge: "EKOSISTEM MEDIS",
+    ecoTitle: "Ekosistem Medis Multidisiplin",
+    wingsBadge: "ANAK PERUSAHAAN KLINIS SQUARE MEDTECH",
+    wingsTitle: "Dua Pilar Khusus untuk Pasien & Dokter",
+    careBadge: "13 LAYANAN KHUSUS PASIEN INTERNASIONAL",
+    careTitle: "Layanan Perawatan Pasien Internasional",
+    careSub:
+      "Panduan klinis komprehensif, konsultasi dokter spesialis, dan koordinasi rumah sakit menyeluruh bagi pasien internasional.",
+  },
+  HI: {
+    heroTitle: "चिकित्सा नवाचार और वैश्विक स्वास्थ्य सेवा उत्कृष्टता को आगे बढ़ाना",
+    heroSub:
+      "विश्वसनीय रोगी देखभाल और नैदानिक अनुसंधान प्रदान करने के लिए बहु-विषयक डॉक्टरों, इंजीनियरों और प्रमुख अस्पतालों का संगम।",
+    teamBadge: "हमारी बहु-विषयक टीम",
+    teamTitle: "क्लिनिकल और इंजीनियरिंग फाउंडेशन",
+    ecoBadge: "मेडिकल इकोसिस्टम",
+    ecoTitle: "बहु-विषयक चिकित्सा पारिस्थितिकी तंत्र",
+    wingsBadge: "SQUARE MEDTECH की समर्पित क्लिनिकल शाखा",
+    wingsTitle: "रोगियों और चिकित्सकों के लिए दो विशेष विंग",
+    careBadge: "13 विशेष रोगी सेवाएं",
+    careTitle: "अंतर्राष्ट्रीय रोगी देखभाल सेवाएं",
+    careSub:
+      "अंतर्राष्ट्रीय रोगियों के लिए व्यापक नैदानिक मार्गदर्शन, विशेषज्ञ परामर्श और संपूर्ण अस्पताल समन्वय सेवाएं।",
+  },
+};
+
+/* ---------- Official Data ---------- */
+/* 2 Columns × 3 Specialties Each */
+const SPECIALTY_GROUPS = [
+  [
+    "Cardiovascular Medicine",
+    "Ultra-sonography",
+    "Dentistry",
+  ],
+  [
+    "Orthopedic Surgery",
+    "General Practitioners",
+    "Engineering Professionals",
+  ],
 ];
 
-const PHASES = [
+const SUBSIDIARIES = [
   {
-    title: "Clinical Evaluation",
-    subtitle: "Expert case assessment before travel",
-    hex: "#1D5BD6",
-    lightHex: "#EFF6FF",
-    borderTint: "#BFDBFE",
+    num: "01",
+    id: "medtrust",
+    logo: "/logos/square-medtrust.png",
+    name: "SQUARE MEDTRUST",
+    desc: "International Patients Care & Doctors Training",
+    color: "#8B1E9B",
+    badgeBg: "#F3E1F7",
+    cardBg: "linear-gradient(90deg, #FFFFFF 0%, #FAF0FC 62%, #F3D9F9 100%)",
+    borderColor: "#D89CE6",
   },
   {
-    title: "Treatment & Logistics Plan",
-    subtitle: "Tailored protocols & coordination",
-    hex: "#6D28D9",
-    lightHex: "#F5F3FF",
-    borderTint: "#DDD6FE",
+    num: "02",
+    id: "advisory",
+    logo: "/logos/square-advisory.png",
+    name: "SQUARE ADVISORY",
+    desc: "Professional R&D & Regulatory Advisory",
+    color: "#5246D8",
+    badgeBg: "#E9E7FC",
+    cardBg: "linear-gradient(90deg, #FFFFFF 0%, #F1F0FE 62%, #E2DFFD 100%)",
+    borderColor: "#B3ACF2",
+    crop: true,
   },
   {
-    title: "Travel & On-Ground Care",
-    subtitle: "Hospital & translation support in China",
-    hex: "#0D9488",
-    lightHex: "#F0FDFA",
-    borderTint: "#99F6E4",
-  },
-];
-
-const SERVICES = [
-  // Stage 0: Clinical Evaluation (4)
-  {
-    phase: 0,
-    name: "Second Medical Opinion",
-    benefit: "Independent specialist review of your diagnosis and treatment options before making critical decisions.",
-    icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4",
+    num: "03",
+    id: "jismt",
+    logo: "/logos/jismt.png",
+    name: "JOURNAL OF INTERNATIONAL SQUARE MEDTECH",
+    desc: "International Peer-Reviewed Journal (jnlsmt.org)",
+    color: "#0A84C6",
+    badgeBg: "#E1F2FB",
+    cardBg: "linear-gradient(90deg, #FFFFFF 0%, #ECF7FD 62%, #D7EEFA 100%)",
+    borderColor: "#8CCDF0",
   },
   {
-    phase: 0,
-    name: "Multidisciplinary Team (MDT) Coordination",
-    benefit: "Cross-specialty Chinese medical boards collaborate to design one unified, comprehensive care strategy.",
-    icon: "M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zm14 14v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75",
+    num: "04",
+    id: "great",
+    logo: "/logos/great-square.png",
+    name: "GREAT SQUARE",
+    desc: "Medical Product Sourcing & Equipment",
+    color: "#D9820B",
+    badgeBg: "#FDF1DF",
+    cardBg: "linear-gradient(90deg, #FFFFFF 0%, #FEF7EC 62%, #FBE9CE 100%)",
+    borderColor: "#F2C685",
   },
   {
-    phase: 0,
-    name: "International Physician Online Consultation",
-    benefit: "Direct video consultation with leading Chinese consultants from the comfort of your home.",
-    icon: "M23 7l-7 5 7 5V7zM14 5H3a2 2 0 00-2 2v10a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2z",
-  },
-  {
-    phase: 0,
-    name: "MedTrust Team Quick Evaluation",
-    benefit: "Rapid 48-hour preliminary clinical screening of your medical reports by our Shenzhen medical team.",
-    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
-  },
-
-  // Stage 1: Treatment & Logistics Plan (5)
-  {
-    phase: 1,
-    name: "Treatment Customization",
-    benefit: "Personalized clinical pathways tailored precisely to your medical history, condition, and recovery goals.",
-    icon: "M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6",
-  },
-  {
-    phase: 1,
-    name: "Exclusive Treatment",
-    benefit: "Priority access to advanced therapies, minimally invasive procedures, and specialized clinical centers.",
-    icon: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z",
-  },
-  {
-    phase: 1,
-    name: "Hospital Referral & Treatment Coordination",
-    benefit: "Direct placement with top-tier accredited hospitals and seamless admission scheduling.",
-    icon: "M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01",
-  },
-  {
-    phase: 1,
-    name: "International Doctors Training Program",
-    benefit: "Structured clinical observerships and specialist fellowships in China for your local treating physicians.",
-    icon: "M22 10v6M2 10l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5",
-  },
-  {
-    phase: 1,
-    name: "Medical Documentation & Administrative",
-    benefit: "Complete handling of medical dossiers, hospital invitation letters, and clinical record organization.",
-    icon: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8",
-  },
-
-  // Stage 2: Travel & On-Ground Care (4)
-  {
-    phase: 2,
-    name: "International Medical Tourism",
-    benefit: "Coordinated medical travel, accommodation, and hospital transfers designed around patient comfort.",
-    icon: "M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z",
-  },
-  {
-    phase: 2,
-    name: "Patient Care Coordination In China",
-    benefit: "Dedicated bilingual on-site coordinators accompanying you through diagnostics, procedures, and discharge.",
-    icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z",
-  },
-  {
-    phase: 2,
-    name: "Emergency Medical Assistance",
-    benefit: "24/7 rapid-response clinical support and urgent hospital escalation during your stay in China.",
-    icon: "M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01",
-  },
-  {
-    phase: 2,
-    name: "Medical Language Translation Services",
-    benefit: "Certified medical interpreters ensuring crystal-clear communication between you and your specialists.",
-    icon: "M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2zM8 9h8M8 13h5",
+    num: "05",
+    id: "edutrust",
+    logo: "/logos/square-edutrust.png",
+    name: "SQUARE EDUTRUST",
+    desc: "International Education Consultation",
+    color: "#62A614",
+    badgeBg: "#ECF7DF",
+    cardBg: "linear-gradient(90deg, #FFFFFF 0%, #F4FAEC 62%, #E5F4D4 100%)",
+    borderColor: "#B2DC82",
+    crop: true,
   },
 ];
-
-/* ---------- Procedural Acoustic Sound Engine (No Ocean Waves — Tactile Card Drops, Kalimba Bells & Harp Intervals) ---------- */
-function useSoundEngine() {
-  const [on, setOn] = useState(true);
-  const ctxRef = useRef(null);
-  const onRef = useRef(true);
-  const heroPlayedRef = useRef(false);
-  onRef.current = on;
-
-  const ensureCtx = useCallback(() => {
-    if (!ctxRef.current) {
-      try {
-        ctxRef.current = new (window.AudioContext || window.webkitAudioContext)();
-      } catch {
-        return null;
-      }
-    }
-    if (ctxRef.current.state === "suspended") {
-      ctxRef.current.resume().catch(() => {});
-    }
-    return ctxRef.current;
-  }, []);
-
-  /* 1. Mild Tactile Card-Landing Sound (Soft Paper Thud + Warm Marimba Note) */
-  const playCardLand = useCallback(
-    (idx = 0) => {
-      if (!onRef.current) return;
-      const c = ensureCtx();
-      if (!c || c.state !== "running") return;
-
-      const t = c.currentTime;
-      const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]; // C5 Major Pentatonic
-      const freq = notes[idx % notes.length];
-
-      // Soft tactile card-on-surface thud
-      const thud = c.createOscillator();
-      const thudGain = c.createGain();
-      thud.type = "sine";
-      thud.frequency.setValueAtTime(175, t);
-      thud.frequency.exponentialRampToValueAtTime(72, t + 0.055);
-      thudGain.gain.setValueAtTime(0.0001, t);
-      thudGain.gain.exponentialRampToValueAtTime(0.036, t + 0.008);
-      thudGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
-      thud.connect(thudGain).connect(c.destination);
-      thud.start(t);
-      thud.stop(t + 0.085);
-
-      // Warm marimba harmonic pluck
-      const tone = c.createOscillator();
-      const toneGain = c.createGain();
-      tone.type = "triangle";
-      tone.frequency.setValueAtTime(freq, t + 0.01);
-      toneGain.gain.setValueAtTime(0.0001, t + 0.01);
-      toneGain.gain.exponentialRampToValueAtTime(0.026, t + 0.022);
-      toneGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.21);
-      tone.connect(toneGain).connect(c.destination);
-      tone.start(t + 0.01);
-      tone.stop(t + 0.23);
+/* Balanced 3-Column Distribution: Col 1 (5 items), Col 2 (4 items + card), Col 3 (4 items + card) */
+const SERVICE_COLUMNS = [
+  [
+    {
+      code: "A",
+      name: "Second Medical Opinion",
+      bullets: [
+        "Independent specialist review of your diagnosis and reports within 7 days before surgery.",
+        "Compare multiple expert opinions so you can choose the safest treatment path.",
+      ],
     },
-    [ensureCtx]
-  );
-
-  /* 2. Ascending Crystalline Bell Chime for 6 Subsidiary Logos */
-  const playLogoReveal = useCallback(
-    (idx = 0) => {
-      if (!onRef.current) return;
-      const c = ensureCtx();
-      if (!c || c.state !== "running") return;
-
-      const t = c.currentTime;
-      const scale = [659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51]; // E5 Major Pentatonic
-      const f = scale[idx % scale.length];
-
-      const osc1 = c.createOscillator();
-      const osc2 = c.createOscillator();
-      const g = c.createGain();
-
-      osc1.type = "sine";
-      osc1.frequency.setValueAtTime(f, t);
-
-      osc2.type = "sine";
-      osc2.frequency.setValueAtTime(f * 2, t); // Gentle octave shimmer
-
-      const g2 = c.createGain();
-      g2.gain.value = 0.18;
-
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.032, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-
-      osc1.connect(g);
-      osc2.connect(g2).connect(g);
-      g.connect(c.destination);
-
-      osc1.start(t);
-      osc2.start(t);
-      osc1.stop(t + 0.36);
-      osc2.stop(t + 0.36);
+    {
+      code: "B",
+      name: "Multidisciplinary Team (MDT) Coordination",
+      bullets: [
+        "Specialists across different departments review complex cases together.",
+        "Delivers one unified, agreed-upon clinical treatment plan.",
+      ],
     },
-    [ensureCtx]
-  );
-
-  /* 3. Refined Two-Note Harp/Celesta Section Transition Tone */
-  const playSectionTransition = useCallback(
-    (variant = 0) => {
-      if (!onRef.current) return;
-      const c = ensureCtx();
-      if (!c || c.state !== "running") return;
-
-      const t = c.currentTime;
-      const intervals = [
-        [392.0, 587.33],  // G4 -> D5
-        [440.0, 659.25],  // A4 -> E5
-        [523.25, 783.99], // C5 -> G5
-        [392.0, 493.88],  // G4 -> B4
-      ];
-      const [f1, f2] = intervals[variant % intervals.length];
-
-      [f1, f2].forEach((freq, i) => {
-        const start = t + i * 0.075;
-        const osc = c.createOscillator();
-        const g = c.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, start);
-        g.gain.setValueAtTime(0.0001, start);
-        g.gain.exponentialRampToValueAtTime(0.025, start + 0.025);
-        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.46);
-        osc.connect(g).connect(c.destination);
-        osc.start(start);
-        osc.stop(start + 0.48);
-      });
+    {
+      code: "C",
+      name: "International Physician Online Consultation",
+      bullets: [
+        "Direct 1:1 online video consultation with experienced physicians in China.",
+        "Review reports and get clear guidance without traveling until you feel ready.",
+      ],
     },
-    [ensureCtx]
-  );
-
-  /* 4. Crisp Tactile Tap for Buttons & Service Cards */
-  const playTap = useCallback(
-    (pitchOffset = 0) => {
-      if (!onRef.current) return;
-      const c = ensureCtx();
-      if (!c || c.state !== "running") return;
-
-      const t = c.currentTime;
-      const osc = c.createOscillator();
-      const g = c.createGain();
-      osc.type = "sine";
-      const base = 740 + pitchOffset * 70;
-      osc.frequency.setValueAtTime(base, t);
-      osc.frequency.exponentialRampToValueAtTime(base * 1.25, t + 0.055);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.032, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      osc.connect(g).connect(c.destination);
-      osc.start(t);
-      osc.stop(t + 0.18);
+    {
+      code: "D",
+      name: "Treatment Customization",
+      bullets: [
+        "360° comparison of suitable specialists, hospitals, and treatment costs.",
+        "Tailored pathways that make both clinical and financial sense.",
+      ],
     },
-    [ensureCtx]
-  );
+    {
+      code: "E",
+      name: "Exclusive Treatment",
+      bullets: [
+        "Access to specialized therapies and advanced procedures not easily found locally.",
+        "Direct coordination with leading specialty clinical centers in China.",
+      ],
+    },
+  ],
+  [
+    {
+      code: "F",
+      name: "International Medical Tourism",
+      bullets: [
+        "End-to-end medical travel planning across 5+ countries and 14+ specialties.",
+        "Covers hospital admission, travel logistics, and post-treatment follow-up.",
+      ],
+    },
+    {
+      code: "G",
+      name: "MedTrust Team Quick Evaluation",
+      bullets: [
+        "Fast specialist review of your uploaded medical reports within 48–72 hours.",
+        "Clear outline of feasible treatment options before taking your next step.",
+      ],
+    },
+    {
+      code: "H",
+      name: "International Doctors Training Program",
+      bullets: [
+        "Hands-on clinical learning and specialist mentorship across 27+ specialties.",
+        "Structured 6-step application process with an official Certificate of Completion.",
+      ],
+    },
+    {
+      code: "I",
+      name: "Patient Care Coordination In China",
+      bullets: [
+        "One dedicated coordinator managing hospital appointments, translation, and logistics.",
+        "Continuous 24/7 patient support from arrival in China until you return home.",
+      ],
+    },
+  ],
+  [
+    {
+      code: "J",
+      name: "Hospital Referral & Treatment Coordination",
+      bullets: [
+        "Independent hospital and specialist matching tailored strictly to your medical case.",
+        "Guided through an organized 8-step clinical referral process.",
+      ],
+    },
+    {
+      code: "K",
+      name: "Emergency Medical Assistance",
+      bullets: [
+        "24/7 rapid crisis intervention for urgent medical cases requiring immediate care.",
+        "Coordinates emergency hospital admission, specialist response, and evacuation.",
+      ],
+    },
+    {
+      code: "L",
+      name: "Medical Language Translation Services",
+      bullets: [
+        "Certified medical linguists translating clinical records accurately across 4+ languages.",
+        "On-site medical interpreters ensuring nothing is lost between you and your doctors.",
+      ],
+    },
+    {
+      code: "M",
+      name: "Medical Documentation & Administrative",
+      bullets: [
+        "7-step documentation checklist preparing your complete hospital dossier.",
+        "Handled by a dedicated case manager so treatment begins without delay.",
+      ],
+    },
+  ],
+];
 
-  /* Play initial 6-card landing cascade as soon as AudioContext is unlocked */
-  const triggerInitialCascade = useCallback(() => {
-    if (heroPlayedRef.current || !onRef.current) return;
-    const c = ensureCtx();
-    if (!c || c.state !== "running") return;
-    heroPlayedRef.current = true;
-    TEAM.forEach((_, idx) => {
-      setTimeout(() => playCardLand(idx), 90 + idx * 125);
-    });
-  }, [ensureCtx, playCardLand]);
-
-  useEffect(() => {
-    // Attempt immediate playback if browser already allows audio
-    ensureCtx();
-    const initTimer = setTimeout(() => {
-      if (ctxRef.current?.state === "running") {
-        triggerInitialCascade();
-      }
-    }, 140);
-
-    // Unlock audio on very first user touch/click/key and play the 6-card cascade
-    const unlock = (e) => {
-      const c = ensureCtx();
-      if (!c) return;
-      c.resume().then(() => {
-        if (!heroPlayedRef.current) {
-          triggerInitialCascade();
-        } else if (e.target?.closest?.("button,a")) {
-          playTap(0);
-        }
-      });
-    };
-
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
-    return () => {
-      clearTimeout(initTimer);
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, [ensureCtx, triggerInitialCascade, playTap]);
-
-  const toggleSound = () => {
-    const next = !on;
-    setOn(next);
-    onRef.current = next;
-    if (next) {
-      const c = ensureCtx();
-      if (c) {
-        c.resume().then(() => {
-          heroPlayedRef.current = true;
-          TEAM.forEach((_, idx) => {
-            setTimeout(() => playCardLand(idx), idx * 110);
-          });
-        });
-      }
-    }
-  };
-
-  return {
-    soundOn: on,
-    toggleSound,
-    playCardLand,
-    playLogoReveal,
-    playSectionTransition,
-    playTap,
-  };
-}
-
-/* ---------- helpers & high-end vector graphics ---------- */
-const Icon = ({ d, size = 20 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={d} />
-  </svg>
-);
-
-function useInView(ref, threshold = 0.14, onEnter) {
+/* ---------- Helpers ---------- */
+function useInView(ref, threshold = 0.12) {
   const [v, setV] = useState(false);
-  const cbRef = useRef(onEnter);
-  cbRef.current = onEnter;
-
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -421,7 +288,6 @@ function useInView(ref, threshold = 0.14, onEnter) {
       ([e]) => {
         if (e.isIntersecting) {
           setV(true);
-          cbRef.current?.();
           io.disconnect();
         }
       },
@@ -433,244 +299,245 @@ function useInView(ref, threshold = 0.14, onEnter) {
   return v;
 }
 
-function Logo({ b, className = "" }) {
-  return b.crop ? (
-    <div className={`relative h-9 sm:h-10 w-full overflow-hidden ${className}`}>
-      <img src={b.src} alt={b.name} className="absolute left-0 top-1/2 w-full -translate-y-1/2 object-contain" />
-    </div>
-  ) : (
-    <div className={`flex h-9 sm:h-10 w-full items-center ${className}`}>
-      <img src={b.src} alt={b.name} className="max-h-full max-w-full object-contain" />
-    </div>
-  );
+/* Preserves Original Burgundy/Red Plus Icon on "H" while Converting Dark Navy Text to Pure White */
+function SquareMedtechNavbarLogo({ className = "h-8 w-auto sm:h-9" }) {
+  const [processedSrc, setProcessedSrc] = useState("/logos/square-medtech.png");
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = "/logos/square-medtech.png";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = imgData.data;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i];
+          const g = d[i + 1];
+          const b = d[i + 2];
+          const a = d[i + 3];
+          if (a === 0) continue;
+
+          const isBurgundyAccent = r - g > 35 && r > b;
+          if (!isBurgundyAccent) {
+            d[i] = 255;
+            d[i + 1] = 255;
+            d[i + 2] = 255;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        setProcessedSrc(canvas.toDataURL("image/png"));
+      } catch {
+        // Fallback to original if canvas is blocked
+      }
+    };
+  }, []);
+
+  return <img src={processedSrc} alt="SQUARE MEDTECH" className={`${className} object-contain`} />;
 }
 
-/* Clean Section Break ECG Divider */
-function SectionPulseDivider() {
+/* Double-Beat Heartbeat ECG Section Divider (2 Distinct Cardiac Pulses) */
+function HeartbeatDivider({ bg = "bg-white" }) {
   return (
-    <div className="relative flex h-8 w-full items-center justify-center bg-gradient-to-b from-white to-[#F8FAFC] overflow-hidden" aria-hidden="true">
-      <svg viewBox="0 0 1000 40" preserveAspectRatio="none" className="h-full w-full">
-        <line x1="0" y1="20" x2="1000" y2="20" stroke="#CBD5E1" strokeWidth="1" />
+    <div className={`relative flex h-9 w-full items-center justify-center overflow-hidden ${bg}`} aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none" className="h-full w-full">
+        <line x1="0" y1="22" x2="1200" y2="22" stroke="#CBD5E1" strokeWidth="1" />
         <path
-          d="M0,20 L420,20 L440,20 L452,6 L466,35 L480,4 L493,28 L504,20 L1000,20"
+          d="M0,22 L420,22 L434,15 L442,22 L450,5 L462,39 L474,3 L485,30 L495,22 L640,22 L654,15 L662,22 L670,5 L682,39 L694,3 L705,30 L715,22 L1200,22"
           fill="none"
-          stroke="#1D5BD6"
-          strokeWidth="2"
+          stroke="#1557C0"
+          strokeWidth="2.3"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="ecg-divider-pulse"
+          className="ecg-double-pulse"
         />
       </svg>
     </div>
   );
 }
 
-/* Cross-Border Dhaka <-> Shenzhen Care Pathway Graphic */
-function CrossBorderCareGraphic() {
+function SubsidiaryLogo({ item }) {
+  if (item.crop) {
+    return (
+      <div className="relative h-10 w-44 shrink-0 overflow-hidden sm:h-11 sm:w-52">
+        <img
+          src={item.logo}
+          alt={item.name}
+          className="absolute left-0 top-1/2 w-full -translate-y-1/2 object-contain"
+        />
+      </div>
+    );
+  }
   return (
-    <svg viewBox="0 0 210 120" className="h-20 w-auto shrink-0 sm:h-24" aria-hidden="true">
-      <defs>
-        <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#25D366" />
-        </linearGradient>
-      </defs>
-      <circle cx="105" cy="72" r="46" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
-      <ellipse cx="105" cy="72" rx="22" ry="46" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-      <path d="M36 74 Q 105 14 174 74" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" strokeDasharray="3 3" />
-      <path d="M36 74 Q 105 14 174 74" fill="none" stroke="url(#arcGrad)" strokeWidth="2.2" strokeLinecap="round" className="route-arc" />
-      <circle cx="36" cy="74" r="5" fill="#38BDF8" />
-      <circle cx="36" cy="74" r="10" fill="none" stroke="#38BDF8" strokeOpacity="0.45" className="animate-ping" />
-      <rect x="10" y="86" width="52" height="18" rx="9" fill="rgba(255,255,255,0.14)" />
-      <text x="36" y="98" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="800" fontFamily="Manrope, sans-serif">
-        DHAKA
-      </text>
-      <circle cx="174" cy="74" r="5" fill="#25D366" />
-      <rect x="140" y="86" width="66" height="18" rx="9" fill="rgba(37,211,102,0.22)" stroke="rgba(37,211,102,0.45)" strokeWidth="0.8" />
-      <text x="173" y="98" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="800" fontFamily="Manrope, sans-serif">
-        SHENZHEN
-      </text>
-      <circle cx="105" cy="43" r="11" fill="#0B2249" stroke="#38BDF8" strokeWidth="1.5" />
-      <path d="M105 38v10M100 43h10" stroke="#25D366" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
+    <div className="flex h-10 w-44 shrink-0 items-center sm:h-11 sm:w-52">
+      <img src={item.logo} alt={item.name} className="max-h-full max-w-full object-contain" />
+    </div>
   );
 }
 
-/* Executive Clinical Fellowship & Global Medical Crest Graphic */
-function FellowshipCrestGraphic() {
+function WaGlyph({ size = 30 }) {
   return (
-    <svg viewBox="0 0 180 140" className="h-22 w-auto shrink-0 sm:h-26" aria-hidden="true">
-      <defs>
-        <linearGradient id="crestRing" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.25" />
-        </linearGradient>
-      </defs>
-      <circle cx="90" cy="70" r="58" fill="none" stroke="url(#crestRing)" strokeWidth="1.2" strokeDasharray="5 5" className="spin-crest" />
-      <circle cx="90" cy="70" r="45" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-      <path d="M90 36l25 10v19c0 16-10.5 30-25 35-14.5-5-25-19-25-35V46l25-10z" fill="rgba(11,34,73,0.8)" stroke="#FDE68A" strokeWidth="1.6" />
-      <path d="M90 54v23M78.5 65.5h23" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" />
-      <g className="float-gentle">
-        <rect x="6" y="16" width="62" height="21" rx="10.5" fill="#FFFFFF" />
-        <text x="37" y="29.5" textAnchor="middle" fill="#6E143B" fontSize="9.5" fontWeight="800" fontFamily="Manrope, sans-serif">
-          7d – 1 Yr+
-        </text>
-      </g>
-      <g className="float-gentle-delay">
-        <rect x="108" y="104" width="66" height="21" rx="10.5" fill="#0B2249" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
-        <text x="141" y="117.5" textAnchor="middle" fill="#FDE68A" fontSize="9" fontWeight="800" fontFamily="Manrope, sans-serif">
-          CERTIFIED
-        </text>
-      </g>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" />
     </svg>
   );
 }
+/* ---------- 1. Official Website Navbar (Compact Single-Line Links + Right-Aligned Language Switcher Only) & Hero ---------- */
+function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [langMenu, setLangMenu] = useState(false);
 
-/* ---------- sections ---------- */
-function Masthead({ playCardLand }) {
-  const [activeTile, setActiveTile] = useState(0);
+  const navItems = [
+    { label: "Home", target: "top", active: true },
+    { label: "About Us", target: "team" },
+    { label: "Services", target: "services", dropdown: true },
+    { label: "Treatments", target: "services" },
+    { label: "Stories", target: "ecosystem", dropdown: true },
+    { label: "Partners", target: "ecosystem", dropdown: true },
+    { label: "Blogs", target: "footer" },
+  ];
 
-  useEffect(() => {
-    const t = setInterval(() => {
-      setActiveTile((prev) => (prev + 1) % TEAM.length);
-    }, 2400);
-    return () => clearInterval(t);
-  }, []);
+  const activeLangObj = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
 
   return (
-    <header className="relative overflow-hidden bg-white pb-8">
-      {/* Executive Royal Navy & Cobalt Architectural Canopy (Replaces the 3-color line) */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#0B2249] via-[#102E63] to-[#1D5BD6] px-4 pb-16 pt-12 text-white sm:px-10 sm:pb-20 sm:pt-11">
-        {/* Precision Geometric Medical Grid & Radar Rings */}
-        <svg
-          viewBox="0 0 1200 320"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
-          aria-hidden="true"
-        >
-          <defs>
-            <pattern id="medGrid" width="44" height="44" patternUnits="userSpaceOnUse">
-              <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#93C5FD" strokeWidth="0.7" />
-            </pattern>
-          </defs>
-          <rect width="1200" height="320" fill="url(#medGrid)" />
-          <circle cx="600" cy="145" r="170" fill="none" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="6 6" />
-          <circle cx="600" cy="145" r="260" fill="none" stroke="#FFFFFF" strokeWidth="0.9" />
-          <circle cx="600" cy="145" r="350" fill="none" stroke="#38BDF8" strokeWidth="0.7" strokeDasharray="3 8" />
-        </svg>
-
-        {/* Top Location & Brand Tag */}
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-sky-200 backdrop-blur-xs sm:text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#25D366] animate-ping" />
-            Shenzhen • Dhaka • Global MedTech &amp; Healthcare
-          </span>
-        </div>
-
-        {/* Smooth Curved Bottom Wave Cutout */}
-        <svg
-          viewBox="0 0 1200 90"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 left-0 h-10 w-full sm:h-14"
-          aria-hidden="true"
-        >
-          <path d="M0,30 C320,95 880,95 1200,30 L1200,90 L0,90 Z" fill="#FFFFFF" />
-        </svg>
-      </div>
-
-      {/* Elevated Porcelain Brand Medallion — Larger, Prominent, 100% Crisp Logo */}
-      <div className="relative z-10 mx-auto -mt-12 flex max-w-3xl flex-col items-center px-4 sm:-mt-16">
-        <div className="rounded-3xl border-2 border-[#DBEAFE] bg-white px-7 py-4 shadow-[0_20px_42px_-16px_rgba(11,34,73,0.3)] sm:px-10 sm:py-5">
-          <img
-            src="/logos/square-medtech.png"
-            alt="SQUARE MEDTECH — Precision in every pulse"
-            className="w-56 sm:w-72 md:w-80 object-contain"
-          />
-        </div>
-
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#1D5BD6]/25 bg-[#EFF6FF] px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-[#1D5BD6] sm:text-xs">
-          <span className="h-2 w-2 rounded-full bg-[#1D5BD6] animate-ping" />
-          MULTIDISCIPLINARY MEDTECH &amp; CLINICAL TEAM
-        </div>
-
-        <p className="mx-auto mt-3.5 max-w-2xl text-center text-[15px] font-bold leading-relaxed text-[#0B2249] sm:text-lg">
-          SQUARE MEDTECH team is a mixture of trained healthcare professionals with following backgrounds specialties for MedTech development:
-        </p>
-      </div>
-
-      {/* 6 Specialties — Tactile Card-Landing Wave + Interactive Sound on Hover/Tap */}
-      <ul className="relative mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-2.5 px-4 sm:grid-cols-2 sm:gap-3 sm:px-10 lg:grid-cols-3">
-        {TEAM.map((item, i) => {
-          const isHighlighted = activeTile === i;
-          return (
-            <li
-              key={item.name}
-              className="card-land-drop"
-              style={{ animationDelay: `${90 + i * 125}ms` }}
+    <header id="top" className="relative bg-[#0B2249] text-white">
+      <nav className="sticky top-0 z-40 border-b border-white/10 bg-[#0B2249]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8">
+          {/* Left: Preserved Red-Accent Logo + Compact Single-Line Menu Links */}
+          <div className="flex items-center gap-6 lg:gap-8">
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("top");
+              }}
+              className="flex shrink-0 items-center"
             >
+              <SquareMedtechNavbarLogo className="h-7 w-auto sm:h-8" />
+            </a>
+
+            <ul className="hidden items-center gap-5 lg:flex">
+              {navItems.map((item) => (
+                <li key={item.label} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(item.target)}
+                    className={`inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold tracking-wide transition ${
+                      item.active ? "text-white" : "text-slate-200 hover:text-sky-300"
+                    }`}
+                  >
+                    {item.label}
+                    {item.dropdown && (
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right: Multi-Language Switcher Only (No "Need help?" Block) */}
+          <div className="relative flex items-center gap-2.5">
+            <div className="relative">
               <button
                 type="button"
-                onMouseEnter={() => {
-                  setActiveTile(i);
-                  playCardLand(i);
-                }}
-                onClick={() => {
-                  setActiveTile(i);
-                  playCardLand(i);
-                }}
-                style={
-                  isHighlighted
-                    ? { borderColor: item.accent, boxShadow: `0 12px 24px -12px ${item.accent}55` }
-                    : undefined
-                }
-                className={`touch-manipulation group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white px-3.5 py-3 text-left transition-all duration-400 hover:-translate-y-0.5 sm:px-4 sm:py-3.5 ${
-                  isHighlighted ? "-translate-y-0.5" : ""
-                }`}
+                onClick={() => setLangMenu(!langMenu)}
+                aria-expanded={langMenu}
+                className="touch-manipulation inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition hover:border-sky-300 hover:bg-white/15"
               >
-                <div
-                  style={{
-                    backgroundColor: isHighlighted ? item.accent : item.soft,
-                    color: isHighlighted ? "#FFFFFF" : item.accent,
-                  }}
-                  className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors duration-400 sm:h-11 sm:w-11"
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>{activeLangObj.short}</span>
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  style={{ transform: langMenu ? "rotate(180deg)" : "none", transition: "transform 200ms" }}
                 >
-                  {item.type === "radar" && (
-                    <span
-                      style={{ borderColor: item.accent }}
-                      className={`absolute inset-0 rounded-xl border-2 ${isHighlighted ? "animate-ping opacity-45" : "opacity-0"}`}
-                    />
-                  )}
-                  {item.type === "orbit" && (
-                    <span
-                      style={{ borderColor: isHighlighted ? "#FFFFFF" : item.accent }}
-                      className="spin-center absolute inset-1.5 rounded-lg border border-dashed opacity-50"
-                    />
-                  )}
-                  <Icon d={item.d} size={19} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <span className="block text-sm font-extrabold leading-snug text-[#0B2249] sm:text-[15px]">
-                    {item.name}
-                  </span>
-                  <div className="mt-0.5 flex items-center gap-1.5">
-                    <span
-                      style={{ backgroundColor: item.accent }}
-                      className="h-1.5 w-1.5 rounded-full"
-                    />
-                    <span className="text-xs font-semibold text-[#334155]">{item.sub}</span>
-                  </div>
-                </div>
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
-            </li>
-          );
-        })}
-      </ul>
 
-      <div className="relative mx-auto mt-6 max-w-3xl px-4 sm:px-10">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/90 px-4 py-3.5 text-center sm:px-5 sm:py-4">
-          <p className="text-xs font-medium leading-relaxed text-[#1E293B] sm:text-[15px]">
-            Our team of experienced professionals brings together a wealth of knowledge and expertise in clinical research, regulatory affairs, data management, and patient care. We are committed to continuous learning and improvement, staying abreast of the latest advancements in medical research and technology.
+              {langMenu && (
+                <div className="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-[#0B2249] shadow-xl">
+                  {LANGUAGES.map((l) => (
+                    <button
+                      key={l.code}
+                      type="button"
+                      onClick={() => {
+                        setLang(l.code);
+                        setLangMenu(false);
+                      }}
+                      className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-bold transition ${
+                        lang === l.code
+                          ? "bg-[#EFF6FF] text-[#1557C0]"
+                          : "text-[#0B2249] hover:bg-slate-50"
+                      }`}
+                    >
+                      <span>{l.label}</span>
+                      {lang === l.code && <span className="h-2 w-2 rounded-full bg-[#1557C0]" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenu(!mobileMenu)}
+              aria-label="Toggle Menu"
+              className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-white/10 text-white lg:hidden"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                {mobileMenu ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {mobileMenu && (
+          <div className="border-t border-white/10 bg-[#081A38] px-4 py-3 lg:hidden">
+            <ul className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => (
+                <li key={item.label}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate(item.target);
+                      setMobileMenu(false);
+                    }}
+                    className="w-full rounded-lg px-3 py-1.5 text-left text-xs font-bold text-slate-100 hover:bg-white/10"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </nav>
+
+      {/* Clean Solid Website Navy Hero Banner */}
+      <div className="bg-[#0B2249] px-4 py-6 sm:px-8 sm:py-8">
+        <div className="mx-auto max-w-4xl text-center">
+          <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[40px]">
+            {copy.heroTitle}
+          </h1>
+          <p className="mx-auto mt-2.5 max-w-2xl text-xs font-medium leading-relaxed text-slate-200 sm:text-sm">
+            {copy.heroSub}
           </p>
         </div>
       </div>
@@ -678,144 +545,76 @@ function Masthead({ playCardLand }) {
   );
 }
 
-function MedicalEcosystem({ playLogoReveal, playSectionTransition, playTap }) {
+/* ---------- 2. Clinical & Engineering Foundation (2 Columns × 3 Specialties + Right Clinical Photo) ---------- */
+function TeamFoundationSection({ copy }) {
   const ref = useRef(null);
-  const seen = useInView(ref, 0.16, () => playSectionTransition(0));
-  const [n, setN] = useState(0);
-  const [sel, setSel] = useState(1);
+  const inView = useInView(ref, 0.12);
+  const [imgSrc, setImgSrc] = useState("/logos/img3.png");
 
-  useEffect(() => {
-    if (!seen) return;
-    const t = setInterval(() => {
-      setN((x) => {
-        if (x >= 6) {
-          clearInterval(t);
-          return x;
-        }
-        playLogoReveal(x); // Play ascending crystalline bell for each subsidiary logo
-        return x + 1;
-      });
-    }, 620);
-    return () => clearInterval(t);
-  }, [seen, playLogoReveal]);
-
-  const b = BRANDS[sel];
+  const handleImgFallback = () => {
+    if (imgSrc === "/logos/img3.png") setImgSrc("/logos/img3.jpg");
+    else if (imgSrc === "/logos/img3.jpg") setImgSrc("/logos/img3.jpeg");
+  };
 
   return (
-    <section ref={ref} className="border-b border-[#CBD5E1]/70 bg-[#F8FAFC] px-4 py-9 sm:px-10 sm:py-11">
-      <h2 className="mx-auto max-w-2xl text-center text-lg font-extrabold leading-snug text-[#0B2249] sm:text-2xl">
-        SQUARE MEDTECH Provide Multidisciplinary Medical Ecosystem Service through its dedicated subsidiaries:
-      </h2>
+    <section id="team" ref={ref} className="bg-white px-4 py-8 sm:px-8 sm:py-10">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.35fr_0.95fr] lg:gap-8">
+          <div>
+            <span className="inline-block rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
+              {copy.teamBadge}
+            </span>
+            <h2 className="mt-2 text-xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl">
+              {copy.teamTitle}
+            </h2>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-[#334155] sm:text-[15px]">
+              SQUARE MEDTECH is built by a team of trained healthcare professionals and engineers working together to advance practical MedTech development and clinical care:
+            </p>
 
-      <div className="mx-auto mt-6 flex max-w-5xl flex-col items-center gap-5 sm:mt-8 sm:gap-6 md:flex-row md:items-center">
-        {/* Clockwise Medical Precision Pulse Dial */}
-        <button
-          onClick={() => {
-            const next = n >= 6 ? 1 : n + 1;
-            setN(next);
-            playLogoReveal(next - 1);
-          }}
-          aria-label="Advance ecosystem dial"
-          className="touch-manipulation group relative flex shrink-0 flex-col items-center focus-visible:outline-none"
-        >
-          <div className="relative grid h-28 w-28 place-items-center rounded-full bg-white shadow-[0_12px_30px_-12px_rgba(11,34,73,0.28)] ring-1 ring-[#CBD5E1] sm:h-36 sm:w-36">
-            <svg viewBox="0 0 120 120" className="h-full w-full">
-              <circle cx="60" cy="60" r="52" fill="none" stroke="#E2E8F0" strokeWidth="3.5" />
-              <circle
-                cx="60"
-                cy="60"
-                r="52"
-                fill="none"
-                stroke={C.cobalt}
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeDasharray="327"
-                strokeDashoffset={327 - (327 * n) / 6}
-                transform="rotate(-90 60 60)"
-                style={{ transition: "stroke-dashoffset 600ms cubic-bezier(.22,1,.36,1)" }}
-              />
-              <g
-                style={{
-                  transform: `rotate(${n * 60}deg)`,
-                  transformOrigin: "60px 60px",
-                  transition: "transform 600ms cubic-bezier(.34,1.4,.64,1)",
-                }}
-              >
-                {[0, 60, 120, 180, 240, 300].map((deg, idx) => (
-                  <circle
-                    key={deg}
-                    cx={60 + 42 * Math.cos((deg * Math.PI) / 180)}
-                    cy={60 + 42 * Math.sin((deg * Math.PI) / 180)}
-                    r={idx === 0 ? "4.5" : "2.5"}
-                    fill={idx === 0 ? C.burg : "#64748B"}
-                  />
-                ))}
-                <polygon points="60,11 56,19 64,19" fill={C.burg} />
-              </g>
-              <circle cx="60" cy="60" r="24" fill={C.navy} />
-              <path d="M60 49v22M49 60h22" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" opacity="0.22" />
-              <path
-                d="M44 60h7l3-7 5 14 4-7h13"
-                fill="none"
-                stroke="#38BDF8"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-          <span className="mt-2 text-xs font-extrabold text-[#1D5BD6] group-hover:underline">
-            {n >= 6 ? "Replay Ecosystem" : `Step ${n}/6 • Tap to advance`}
-          </span>
-        </button>
-
-        {/* 6 Subsidiary Brand Cards */}
-        <div className="w-full flex-1">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
-            {BRANDS.map((x, i) => {
-              const shown = i < n;
-              const active = sel === i;
-              return (
-                <button
-                  key={x.id}
-                  onClick={() => {
-                    setSel(i);
-                    playLogoReveal(i);
-                  }}
-                  aria-pressed={active}
-                  className={`touch-manipulation relative flex flex-col justify-between rounded-2xl border bg-white p-3 text-left transition-all duration-300 sm:p-3.5 ${
-                    active
-                      ? "border-[#1D5BD6] ring-2 ring-[#1D5BD6]/25 shadow-[0_10px_24px_-12px_rgba(29,91,214,0.4)]"
-                      : "border-[#CBD5E1] hover:border-[#1D5BD6]"
-                  }`}
-                  style={{
-                    opacity: shown ? 1 : 0,
-                    transform: shown ? "translateX(0) scale(1)" : "translateX(-18px) scale(0.95)",
-                    pointerEvents: shown ? "auto" : "none",
-                    transition: "opacity 500ms ease, transform 600ms cubic-bezier(.22,1.25,.36,1), border-color 250ms, box-shadow 250ms",
-                  }}
+            {/* 2 Columns × 3 Specialties Each */}
+            <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {SPECIALTY_GROUPS.map((group, colIdx) => (
+                <div
+                  key={colIdx}
+                  style={{ animationDelay: `${colIdx * 120}ms` }}
+                  className={`${
+                    inView ? "soft-slide-up" : "opacity-0"
+                  } rounded-2xl bg-[#F1F5FB] px-5 py-3 transition-all duration-300 hover:shadow-[0_10px_24px_-14px_rgba(11,34,73,0.2)]`}
                 >
-                  <Logo b={x} />
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#1E293B]">{x.role}</span>
-                    {x.primary && (
-                      <span className="shrink-0 rounded-full bg-[#6E143B] px-2 py-0.5 text-[10px] font-bold text-white">
-                        Clinical Wing
+                  {group.map((spec, rowIdx) => (
+                    <div
+                      key={spec}
+                      className={`flex items-center gap-2.5 py-2.5 ${
+                        rowIdx < group.length - 1 ? "border-b border-white" : ""
+                      }`}
+                    >
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-[#1557C0]" />
+                      <span className="text-sm font-extrabold leading-snug text-[#0B2249] sm:text-[15px]">
+                        {spec}
                       </span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-4 text-xs font-medium leading-relaxed text-[#334155] sm:text-sm">
+              Together, our team combines hands-on experience in clinical research, regulatory affairs, medical data management, and direct patient care—focusing on continuous improvement and real-world medical solutions.
+            </p>
           </div>
 
-          <div key={b.id} className="wave-card-enter mt-3.5 flex flex-col justify-between gap-2 rounded-2xl bg-[#0B2249] px-4 py-3.5 text-white sm:mt-4 sm:flex-row sm:items-center sm:px-5 sm:py-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-extrabold tracking-wide text-white sm:text-base">{b.name}</h3>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200">{b.role}</span>
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-100 sm:text-sm">{b.desc}</p>
+          {/* Right Side: Clinical Team Photo (/logos/img3) */}
+          <div
+            style={{ animationDelay: "180ms" }}
+            className={`${inView ? "soft-slide-up" : "opacity-0"} relative`}
+          >
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-[0_18px_38px_-16px_rgba(11,34,73,0.24)]">
+              <img
+                src={imgSrc}
+                onError={handleImgFallback}
+                alt="SQUARE MEDTECH Multidisciplinary Clinical Team"
+                className="h-full max-h-[370px] w-full object-cover object-center"
+              />
             </div>
           </div>
         </div>
@@ -824,672 +623,668 @@ function MedicalEcosystem({ playLogoReveal, playSectionTransition, playTap }) {
   );
 }
 
-function Medtrust({ onCare, playSectionTransition, playTap }) {
+/* ---------- 3. Ecosystem Radial Orbit Diagram (Exact Arc-Seated Nodes + Compact Color-Tinted Capsules) ---------- */
+function EcosystemOrbitDiagram({ copy }) {
   const ref = useRef(null);
-  useInView(ref, 0.16, () => playSectionTransition(1));
-  const [open, setOpen] = useState(false);
+  const inView = useInView(ref, 0.14);
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const timer = setInterval(() => {
+      setStep((prev) => {
+        if (prev >= 5) {
+          clearInterval(timer);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 500);
+    return () => clearInterval(timer);
+  }, [inView]);
+
+  const replayFlow = () => {
+    setStep(0);
+    setTimeout(() => setStep(1), 120);
+    setTimeout(() => setStep(2), 620);
+    setTimeout(() => setStep(3), 1120);
+    setTimeout(() => setStep(4), 1620);
+    setTimeout(() => setStep(5), 2120);
+  };
+
+  /* Exact True Convex Arc Geometry:
+     Circle Center = (-135, 215), Radius = 215
+     Arc starts at y=25 (x = -135 + sqrt(215^2 - 190^2) = -135 + 100.6 = -34.4 -> clipped cleanly at x=12, y=60)
+     Let's use Center = (-125, 215), Radius = 215:
+     y=25  => x = -125 + sqrt(215^2 - 190^2) = -125 + 100.6 = -24.4 (starts cleanly behind hub circle!)
+     y=45  => x = -125 + sqrt(215^2 - 170^2) = -125 + 131.6 = 6.6  (use x=26 with Center=-105, R=215!)
+     With Center = (-105, 215), Radius = 215:
+     y=15  => x = -105 + sqrt(215^2 - 200^2) = -105 + 78.9 = -26.1
+     y=45  => x = -105 + sqrt(215^2 - 170^2) = -105 + 131.6 = 26.6
+     y=130 => x = -105 + sqrt(215^2 - 85^2)  = -105 + 197.5 = 92.5
+     y=215 => x = -105 + 215                  = 110.0
+     y=300 => x = 92.5
+     y=385 => x = 26.6
+     y=415 => x = -26.1
+     Every single circle node sits 100% ON the curved arc line! */
+  const orbitBranches = [
+    { y: 45, xStart: 26.6, yEnd: 42, color: "#8B1E9B" },
+    { y: 130, xStart: 92.5, yEnd: 128, color: "#5246D8" },
+    { y: 215, xStart: 110.0, yEnd: 215, color: "#0A84C6" },
+    { y: 300, xStart: 92.5, yEnd: 302, color: "#D9820B" },
+    { y: 385, xStart: 26.6, yEnd: 388, color: "#62A614" },
+  ];
 
   return (
-    <section ref={ref} className="px-4 py-9 sm:px-10 sm:py-11">
-      <div className="mx-auto max-w-4xl">
-        <div className="flex flex-col items-center text-center">
-          <img
-            src="/logos/square-medtrust.png"
-            alt="SQUARE MEDTRUST — Precision in every step of care"
-            className="w-44 sm:w-56 object-contain"
-          />
-          <p className="mt-3.5 max-w-xl text-[15px] font-extrabold leading-snug text-[#0B2249] sm:text-lg">
-            SQUARE MEDTRUST — A Patients &amp; Doctors Centric Dedicated Subsidiary Of SQUARE MEDTECH For:
-          </p>
+    <section id="ecosystem" ref={ref} className="bg-[#F8FAFC] px-4 py-8 sm:px-8 sm:py-10">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="inline-block rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
+              {copy.ecoBadge}
+            </span>
+            <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl">
+              {copy.ecoTitle}
+            </h2>
+            <p className="mt-1 text-xs font-medium text-[#334155] sm:text-sm">
+              SQUARE MEDTECH delivers specialized healthcare, research, and sourcing services through five dedicated subsidiaries:
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={replayFlow}
+            className="touch-manipulation inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0B2249] shadow-2xs transition hover:border-[#1557C0] hover:text-[#1557C0]"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            Replay Orbit Flow
+          </button>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:mt-7 md:grid-cols-2">
-          {/* Card 01: International Patients Care */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2249] via-[#102E63] to-[#1D5BD6] p-5 text-white shadow-[0_18px_38px_-16px_rgba(11,34,73,0.45)] transition-transform duration-300 hover:-translate-y-1 sm:p-7">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-sky-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#25D366] animate-ping" />
-                01 • Primary Clinical Focus
-              </span>
-              <h3 className="mt-2.5 text-lg font-extrabold sm:mt-3 sm:text-2xl">International Patients Care</h3>
+        <div className="mt-6 flex flex-col items-center justify-center gap-6 lg:flex-row lg:items-center lg:gap-0">
+          {/* Left: Central Hub Circle + Exact Tangent Orbit Arc */}
+          <div className="relative flex shrink-0 items-center justify-center">
+            <div className="relative z-10 grid h-48 w-48 place-items-center rounded-full border-2 border-[#E2E8F0] bg-white p-5 shadow-[0_18px_40px_-16px_rgba(11,34,73,0.22)] sm:h-56 sm:w-56">
+              <svg viewBox="0 0 220 220" className="pointer-events-none absolute -inset-3 h-[calc(100%+24px)] w-[calc(100%+24px)]">
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="102"
+                  fill="none"
+                  stroke="#E2E8F0"
+                  strokeWidth="3"
+                  strokeDasharray="4 4"
+                />
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="102"
+                  fill="none"
+                  stroke="url(#orbitMultiGrad)"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray="640"
+                  strokeDashoffset={640 - (640 * step) / 5}
+                  transform="rotate(-90 110 110)"
+                  style={{ transition: "stroke-dashoffset 600ms cubic-bezier(.22,1,.36,1)" }}
+                />
+                <defs>
+                  <linearGradient id="orbitMultiGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#8B1E9B" />
+                    <stop offset="30%" stopColor="#5246D8" />
+                    <stop offset="55%" stopColor="#0A84C6" />
+                    <stop offset="80%" stopColor="#D9820B" />
+                    <stop offset="100%" stopColor="#62A614" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
-              <div className="mt-2.5 flex flex-col items-center justify-between gap-3 sm:mt-3 sm:flex-row">
-                <p className="text-xs leading-relaxed text-slate-100 sm:text-sm">
-                  Thirteen integrated medical services guiding patients seamlessly from initial second opinion to hospital treatment and recovery in China.
-                </p>
-                <CrossBorderCareGraphic />
+              <div className="flex flex-col items-center text-center">
+                <span className="mb-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#1557C0]">
+                  Parent Hub
+                </span>
+                <img
+                  src="/logos/square-medtech.png"
+                  alt="SQUARE MEDTECH"
+                  className="w-36 sm:w-44 object-contain"
+                />
+                <span className="mt-2 text-[11px] font-semibold leading-tight text-[#475569]">
+                  MedTech R&amp;D &amp; Healthcare Hub
+                </span>
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-3 pt-1 sm:mt-5 sm:pt-2">
+            {/* Desktop Orbit Arc & 5 Dead-Center Arc Nodes (Center=(-105, 215), R=215) */}
+            <svg
+              viewBox="0 0 155 430"
+              className="-ml-6 hidden h-[430px] w-[155px] shrink-0 lg:block"
+              aria-hidden="true"
+            >
+              <path
+                d="M -26.1 15 A 215 215 0 0 1 -26.1 415"
+                fill="none"
+                stroke="#0B2249"
+                strokeWidth="2.2"
+                strokeDasharray="520"
+                strokeDashoffset={step > 0 ? 0 : 520}
+                style={{ transition: "stroke-dashoffset 850ms ease-out" }}
+              />
+
+              {orbitBranches.map((branch, idx) => {
+                const active = idx < step;
+                return (
+                  <g key={branch.y}>
+                    <line
+                      x1={branch.xStart}
+                      y1={branch.y}
+                      x2="153"
+                      y2={branch.yEnd}
+                      stroke={branch.color}
+                      strokeWidth="2.4"
+                      strokeDasharray="140"
+                      strokeDashoffset={active ? 0 : 140}
+                      style={{ transition: "stroke-dashoffset 500ms ease-out" }}
+                    />
+                    <circle
+                      cx={branch.xStart}
+                      cy={branch.y}
+                      r={active ? "6.5" : "0"}
+                      fill="#FFFFFF"
+                      stroke={branch.color}
+                      strokeWidth="3.2"
+                      style={{ transition: "r 350ms cubic-bezier(.34,1.5,.64,1)" }}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          {/* Right: 5 Compact, Distinctly Color-Tinted Pill Capsules (Tight Spacing After Logo) */}
+          <div className="flex w-full max-w-2xl flex-col gap-3">
+            {SUBSIDIARIES.map((sub, idx) => {
+              const visible = idx < step;
+              return (
+                <div
+                  key={sub.id}
+                  onClick={() => setStep(Math.max(step, idx + 1))}
+                  style={{
+                    opacity: visible ? 1 : 0,
+                    transform: visible ? "translateX(0)" : "translateX(-22px)",
+                    background: sub.cardBg,
+                    borderColor: sub.borderColor,
+                    borderLeftColor: sub.color,
+                    transition: "opacity 480ms ease, transform 560ms cubic-bezier(.22,1.25,.36,1)",
+                  }}
+                  className="flex flex-col gap-2 rounded-full border border-l-[6px] px-4 py-2.5 shadow-[0_8px_20px_-14px_rgba(11,34,73,0.18)] sm:flex-row sm:items-center sm:gap-3.5 sm:px-5"
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      style={{ backgroundColor: sub.color, color: "#FFFFFF" }}
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-extrabold shadow-2xs"
+                    >
+                      {sub.num}
+                    </span>
+                    <SubsidiaryLogo item={sub} />
+                  </div>
+
+                  {/* Tightly Adjacent Single-Line Description (No Excessive Gap) */}
+                  <div className="flex items-center gap-2 sm:border-l sm:border-slate-300/70 sm:pl-3.5">
+                    <span
+                      style={{ backgroundColor: sub.color }}
+                      className="hidden h-1.5 w-1.5 shrink-0 rounded-full sm:inline-block"
+                    />
+                    <p className="text-xs font-extrabold text-[#0B2249] sm:whitespace-nowrap sm:text-[13px]">
+                      {sub.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+/* ---------- 4. SQUARE MEDTRUST Two Core Wing Cards ---------- */
+function MedtrustCoreWings({ copy, onExploreCare }) {
+  return (
+    <section className="bg-white px-4 py-8 sm:px-8 sm:py-10">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col items-center text-center">
+          <span className="inline-block rounded-full bg-[#EFF6FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
+            {copy.wingsBadge}
+          </span>
+          <h2 className="mt-2 text-xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl">
+            {copy.wingsTitle}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-xs font-medium text-[#475569] sm:text-sm">
+            SQUARE MEDTRUST operates as a patient- and doctor-centric clinical subsidiary focused on two primary pillars:
+          </p>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-5">
+          {/* Card 1: Royal Cobalt Blue */}
+          <div className="flex flex-col justify-between rounded-2xl bg-[#1557C0] p-6 text-white shadow-[0_14px_30px_-14px_rgba(21,87,192,0.5)] sm:p-7">
+            <div className="flex items-start gap-4">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/50 bg-white/10">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" />
+                  <path d="M12 8v6M9 11h6" />
+                </svg>
+              </div>
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">
+                  Wing 01 • Patient Care
+                </span>
+                <h3 className="mt-1 text-lg font-extrabold sm:text-xl">
+                  International Patients Care
+                </h3>
+                <ul className="mt-2.5 space-y-1.5 text-xs font-medium leading-relaxed text-white/95 sm:text-sm">
+                  <li>• Second Medical Opinions &amp; MDT Board Reviews</li>
+                  <li>• Online Physician Consultations &amp; Treatment Customization</li>
+                  <li>• End-to-End Hospital Referral &amp; Care Coordination in China</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-5 flex justify-end">
               <button
-                onClick={() => {
-                  playTap(2);
-                  onCare();
-                }}
-                className="touch-manipulation inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-[#0B2249] shadow-md transition hover:bg-sky-50 sm:w-auto sm:text-sm"
+                type="button"
+                onClick={onExploreCare}
+                className="touch-manipulation inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#1557C0] shadow-xs transition hover:bg-sky-50"
               >
-                Explore 13 Care Services
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                View 13 Care Services
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M12 5v14M5 12l7 7 7-7" />
                 </svg>
               </button>
             </div>
           </div>
 
-          {/* Card 02: International Doctors Training */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#4A0D27] via-[#6E143B] to-[#8F1D4E] p-5 text-white shadow-[0_18px_38px_-16px_rgba(110,20,59,0.45)] transition-transform duration-300 hover:-translate-y-1 sm:p-7">
-            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <div className="flex-1">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
-                  02 • Clinical Fellowship
-                </span>
-                <h3 className="mt-2.5 text-lg font-extrabold sm:mt-3 sm:text-2xl">International Doctors Training</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-100 sm:mt-2 sm:text-sm">
-                  Hands-on hospital observerships &amp; specialty fellowships in China for physicians.
-                </p>
-              </div>
-              <div className="shrink-0 self-center">
-                <FellowshipCrestGraphic />
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <button
-                onClick={() => {
-                  playTap(1);
-                  setOpen(!open);
-                }}
-                aria-expanded={open}
-                className="touch-manipulation inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-white/15 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-white hover:text-[#6E143B] sm:w-auto"
-              >
-                {open ? "Hide program overview" : "View program overview"}
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 300ms" }}
-                >
-                  <path d="M6 9l6 6 6-6" />
+          {/* Card 2: Deep Teal */}
+          <div className="flex flex-col justify-between rounded-2xl bg-[#0E8388] p-6 text-white shadow-[0_14px_30px_-14px_rgba(14,131,136,0.5)] sm:p-7">
+            <div className="flex items-start gap-4">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/50 bg-white/10">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
                 </svg>
-              </button>
-
-              <div className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
-                <div className="overflow-hidden">
-                  <p className="mt-3 border-t border-white/20 pt-2.5 text-xs leading-relaxed text-white sm:mt-3.5 sm:pt-3 sm:text-sm">
-                    Structured short-term observerships (7–14 days) and advanced specialist fellowships (1 month to 1+ year) at leading Chinese hospitals, complete with official clinical certification for home-country practice.
-                  </p>
-                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CareShowcase({ innerRef, playSectionTransition, playTap }) {
-  const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, 0.1, () => playSectionTransition(2));
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-
-  useEffect(() => {
-    if (!inView || !autoPlay) return;
-    const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % SERVICES.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [inView, autoPlay]);
-
-  const currentService = SERVICES[activeIdx];
-  const currentPhaseIdx = currentService.phase;
-  const activeTheme = PHASES[currentPhaseIdx];
-
-  const handleSelectService = (idx) => {
-    setActiveIdx(idx);
-    setAutoPlay(false);
-    playTap(SERVICES[idx].phase);
-  };
-
-  const handleSelectPhase = (pIdx) => {
-    const firstInPhase = SERVICES.findIndex((s) => s.phase === pIdx);
-    if (firstInPhase !== -1) {
-      setActiveIdx(firstInPhase);
-      setAutoPlay(false);
-      playTap(pIdx);
-    }
-  };
-
-  return (
-    <section
-      ref={(el) => {
-        sectionRef.current = el;
-        if (innerRef) innerRef.current = el;
-      }}
-      className="relative border-t border-[#CBD5E1]/70 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F1F5F9] px-3.5 py-6 sm:px-8 sm:py-7"
-      style={{ scrollMarginTop: 8 }}
-    >
-      <div className="mx-auto max-w-5xl">
-        {/* Compact Flagship Section Header */}
-        <div className="flex flex-col items-center text-center">
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B2249]/15 bg-white px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-[#0B2249] shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1D5BD6]" />
-              Core Clinical Pathway • 13 Specialized Services
-            </span>
-            <button
-              onClick={() => {
-                setAutoPlay(!autoPlay);
-                playTap(1);
-              }}
-              className="touch-manipulation inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#0B2249] shadow-2xs transition hover:border-[#1D5BD6]"
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${autoPlay ? "bg-[#25D366] animate-pulse" : "bg-slate-400"}`} />
-              {autoPlay ? "Auto-Flow Active" : "Resume Auto-Flow"}
-            </button>
-          </div>
-
-          <h2 className="mt-1.5 bg-gradient-to-r from-[#0B2249] via-[#1D5BD6] to-[#0D9488] bg-clip-text text-xl font-extrabold tracking-tight text-transparent sm:text-3xl">
-            International Patients Care
-          </h2>
-
-          <div className="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-1 w-7 rounded-full bg-[#1D5BD6]" />
-            <span className="h-1 w-7 rounded-full bg-[#6D28D9]" />
-            <span className="h-1 w-7 rounded-full bg-[#0D9488]" />
-          </div>
-        </div>
-
-        {/* Ultra-Slim Sticky Spotlight Card */}
-        <div
-          style={{ borderColor: activeTheme.borderTint }}
-          className="sticky top-2 z-20 mt-3.5 overflow-hidden rounded-2xl border-2 bg-white/98 shadow-[0_12px_28px_-14px_rgba(11,34,73,0.22)] backdrop-blur-md lg:static"
-        >
-          <div
-            style={{ backgroundColor: activeTheme.hex }}
-            className="absolute inset-y-0 left-0 w-1.5 transition-colors duration-400"
-          />
-
-          <div
-            key={currentService.name}
-            className="relative flex flex-col justify-between gap-2.5 px-3.5 py-2.5 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-3"
-          >
-            <div className="flex items-start gap-3 sm:items-center">
-              <div
-                style={{ backgroundColor: activeTheme.hex }}
-                className="wave-step-1 relative mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white shadow-sm sm:mt-0 sm:h-10 sm:w-10"
-              >
-                <span className="water-ripple-ring" style={{ borderColor: activeTheme.hex }} />
-                <Icon d={currentService.icon} size={18} />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <div className="wave-step-1 flex flex-wrap items-center gap-1.5">
-                  <span
-                    style={{
-                      backgroundColor: activeTheme.lightHex,
-                      color: activeTheme.hex,
-                      borderColor: activeTheme.borderTint,
-                    }}
-                    className="rounded-md border px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide"
-                  >
-                    Stage 0{currentPhaseIdx + 1} • {activeTheme.title}
-                  </span>
-                  <span className="text-[11px] font-extrabold text-[#334155]">
-                    {String(activeIdx + 1).padStart(2, "0")}/13
-                  </span>
-                </div>
-
-                <h3 className="wave-step-2 mt-0.5 text-sm font-extrabold leading-snug text-[#0B2249] sm:text-[15px]">
-                  {currentService.name}
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-100">
+                  Wing 02 • Medical Fellowship
+                </span>
+                <h3 className="mt-1 text-lg font-extrabold sm:text-xl">
+                  International Doctors Training
                 </h3>
-
-                <p className="wave-step-3 mt-0.5 line-clamp-2 text-xs font-medium leading-snug text-[#1E293B] sm:line-clamp-none">
-                  {currentService.benefit}
-                </p>
+                <ul className="mt-2.5 space-y-1.5 text-xs font-medium leading-relaxed text-white/95 sm:text-sm">
+                  <li>• Clinical Mentorship &amp; Hands-On Hospital Exposure in China</li>
+                  <li>• 27+ Medical Specialties Covered with Structured 6-Step Entry</li>
+                  <li>• Official Certificate of Completion for Visiting Physicians</li>
+                </ul>
               </div>
             </div>
 
-            <div className="wave-step-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-2 sm:border-none sm:pt-0">
-              <div className="flex items-center gap-1 lg:hidden">
-                {PHASES.map((p, idx) => (
-                  <button
-                    key={p.title}
-                    onClick={() => handleSelectPhase(idx)}
-                    style={
-                      currentPhaseIdx === idx
-                        ? { backgroundColor: p.hex, color: "#FFFFFF" }
-                        : { backgroundColor: p.lightHex, color: p.hex }
-                    }
-                    className="touch-manipulation rounded-full px-2 py-0.5 text-[10px] font-extrabold transition"
-                  >
-                    S0{idx + 1}
-                  </button>
-                ))}
-              </div>
-
+            <div className="mt-5 flex justify-end">
               <a
-                href={wa(`Hello SQUARE MEDTRUST, I would like to inquire about: ${currentService.name}.`)}
+                href={wa("Hello SQUARE MEDTRUST, I would like to learn about the International Doctors Training Program.")}
                 target="_blank"
                 rel="noreferrer"
-                style={{ backgroundColor: activeTheme.hex }}
-                className="touch-manipulation ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-110"
+                className="touch-manipulation inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#0E8388] shadow-xs transition hover:bg-teal-50"
               >
-                Inquire
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                Inquire Training Program
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </a>
             </div>
           </div>
-
-          <div className="relative h-1.5 w-full overflow-hidden bg-[#F8FAFC]" aria-hidden="true">
-            <svg viewBox="0 0 1200 24" preserveAspectRatio="none" className="h-full w-full">
-              <path
-                d="M0,12 C300,24 600,0 900,14 C1050,20 1140,10 1200,8 L1200,24 L0,24 Z"
-                fill={activeTheme.hex}
-                fillOpacity="0.3"
-                className="wave-layer-1"
-              />
-            </svg>
-          </div>
-        </div>
-
-        {/* 3 Stage Columns */}
-        <div className="mt-3.5 grid grid-cols-1 gap-3 lg:grid-cols-3">
-          {PHASES.map((phase, pIdx) => {
-            const isStageActive = currentPhaseIdx === pIdx;
-            const stageServices = SERVICES.map((s, globalIdx) => ({ ...s, globalIdx })).filter(
-              (s) => s.phase === pIdx
-            );
-
-            return (
-              <div
-                key={phase.title}
-                style={{
-                  borderColor: isStageActive ? phase.hex : phase.borderTint,
-                  backgroundColor: isStageActive ? phase.lightHex : "#FFFFFF",
-                }}
-                className={`flex flex-col rounded-2xl border p-2.5 transition-all duration-500 ${
-                  isStageActive ? "shadow-[0_10px_24px_-14px_rgba(11,34,73,0.2)]" : ""
-                }`}
-              >
-                <button
-                  onClick={() => handleSelectPhase(pIdx)}
-                  style={
-                    isStageActive
-                      ? { backgroundColor: phase.hex, borderColor: phase.hex }
-                      : { backgroundColor: phase.lightHex, borderColor: phase.borderTint }
-                  }
-                  className={`touch-manipulation w-full rounded-xl border px-3 py-2 text-left transition-all duration-400 ${
-                    isStageActive ? "text-white shadow-xs" : "text-[#0B2249] hover:brightness-97"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: isStageActive ? "#FFFFFF" : phase.hex }}
-                      />
-                      <span style={{ color: isStageActive ? "#FFFFFF" : phase.hex }}>
-                        Stage 0{pIdx + 1}
-                      </span>
-                    </span>
-                    {isStageActive && <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" />}
-                  </div>
-                  <div className="mt-0.5 text-[13px] font-extrabold leading-tight sm:text-sm">{phase.title}</div>
-                  <div className={`text-[11px] font-medium leading-tight ${isStageActive ? "text-white/95" : "text-[#334155]"}`}>
-                    {phase.subtitle}
-                  </div>
-                </button>
-
-                <div className="mt-2 flex flex-col gap-1.5">
-                  {stageServices.map((srv, localIdx) => {
-                    const isSelected = activeIdx === srv.globalIdx;
-                    const dropletDelay = pIdx * 120 + localIdx * 95;
-
-                    return (
-                      <button
-                        key={srv.name}
-                        onClick={() => handleSelectService(srv.globalIdx)}
-                        style={{
-                          animationDelay: inView ? `${dropletDelay}ms` : "0ms",
-                          ...(isSelected
-                            ? {
-                                backgroundColor: phase.hex,
-                                borderColor: phase.hex,
-                                boxShadow: `0 6px 14px -6px ${phase.hex}AA`,
-                              }
-                            : { borderColor: "#CBD5E1" }),
-                        }}
-                        className={`${inView ? "droplet-cascade" : "opacity-0"} touch-manipulation group relative flex min-h-[42px] items-center gap-2.5 overflow-hidden rounded-xl border bg-white px-2.5 py-1.5 text-left transition-all duration-300 ${
-                          isSelected
-                            ? "text-white"
-                            : "text-[#0B2249] hover:border-[#0B2249]/40 hover:shadow-2xs"
-                        }`}
-                      >
-                        <span
-                          style={
-                            isSelected
-                              ? { backgroundColor: "rgba(255,255,255,0.22)", color: "#FFFFFF" }
-                              : { backgroundColor: phase.lightHex, color: phase.hex }
-                          }
-                          className="relative grid h-7 w-7 shrink-0 place-items-center rounded-lg transition-colors"
-                        >
-                          <Icon d={srv.icon} size={15} />
-                        </span>
-                        <span
-                          className={`text-xs font-extrabold leading-snug ${
-                            isSelected ? "text-white" : "text-[#0B2249]"
-                          }`}
-                        >
-                          {srv.name}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>
   );
 }
 
-function WaGlyph({ size = 24 }) {
+/* ---------- 5. International Patients Care Services (5 + 4+Card + 4+Card Uniform 68px Layout) ---------- */
+function ServicesFaqSection({ copy }) {
+  const [openCode, setOpenCode] = useState("");
+
+  const toggleItem = (code) => {
+    setOpenCode((prev) => (prev === code ? "" : code));
+  };
+
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" />
-    </svg>
+    <section id="services" className="bg-[#F8FAFC] px-4 py-8 sm:px-8 sm:py-11" style={{ scrollMarginTop: 64 }}>
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
+            <span className="h-2 w-2 rounded-full bg-[#1557C0]" />
+            {copy.careBadge}
+          </span>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl lg:text-[34px]">
+            {copy.careTitle}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-[#475569] sm:text-sm">
+            {copy.careSub}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:items-start">
+          {SERVICE_COLUMNS.map((colServices, colIdx) => (
+            <div key={colIdx} className="flex flex-col gap-3">
+              {colServices.map((srv) => {
+                const isOpen = openCode === srv.code;
+                return (
+                  <div
+                    key={srv.code}
+                    className={`rounded-xl border bg-white transition-all duration-200 ${
+                      isOpen
+                        ? "border-[#1557C0] shadow-[0_10px_24px_-14px_rgba(21,87,192,0.35)]"
+                        : "border-[#E2E8F0] hover:border-[#93C5FD]"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(srv.code)}
+                      aria-expanded={isOpen}
+                      className="touch-manipulation flex min-h-[68px] w-full items-center justify-between gap-3 px-4 py-2.5 text-left focus:outline-none"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[#EFF6FF] text-[11px] font-extrabold text-[#1557C0]">
+                          {srv.code}
+                        </span>
+                        <span className="line-clamp-2 text-[13px] font-extrabold leading-snug text-[#0B2249] sm:text-sm">
+                          {srv.name}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-all duration-300 ${
+                          isOpen
+                            ? "rotate-45 border-[#1557C0] bg-[#1557C0] text-white"
+                            : "border-[#93C5FD] bg-white text-[#1557C0]"
+                        }`}
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                      </span>
+                    </button>
+
+                    <div
+                      className="grid transition-[grid-template-rows] duration-300"
+                      style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="border-t border-[#F1F5F9] px-4 pb-3.5 pt-2.5">
+                          <ul className="space-y-1.5 text-xs font-medium leading-relaxed text-[#334155]">
+                            {srv.bullets.map((b) => (
+                              <li key={b} className="flex items-start gap-2">
+                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1557C0]" />
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2">
+                            <a
+                              href={wa(`Hello SQUARE MEDTRUST, I need details about: ${srv.name}.`)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[11px] font-bold text-[#475569] hover:text-[#1557C0]"
+                            >
+                              Ask on WhatsApp
+                            </a>
+
+                            <button
+                              type="button"
+                              onClick={() => {}}
+                              className="inline-flex items-center gap-1 text-xs font-extrabold text-[#1557C0] hover:underline"
+                            >
+                              Read More
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {colIdx === 1 && (
+                <div className="flex min-h-[68px] items-center justify-between gap-3 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-2.5">
+                  <div>
+                    <div className="text-xs font-extrabold text-[#0B2249]">48–72 Hour Case Review</div>
+                    <div className="text-[11px] font-medium text-[#334155]">Share reports for specialist evaluation</div>
+                  </div>
+                  <a
+                    href={wa("Hello SQUARE MEDTRUST, I would like to submit my medical reports for a 48-72 hour review.")}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="shrink-0 rounded-full bg-[#1557C0] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0B2249]"
+                  >
+                    Send Reports
+                  </a>
+                </div>
+              )}
+
+              {colIdx === 2 && (
+                <div className="flex min-h-[68px] items-center justify-between gap-3 rounded-xl border border-[#99F6E4] bg-[#F0FDFA] px-4 py-2.5">
+                  <div>
+                    <div className="text-xs font-extrabold text-[#0B2249]">Direct Case Coordination</div>
+                    <div className="text-[11px] font-medium text-[#334155]">24/7 multilingual patient support</div>
+                  </div>
+                  <a
+                    href={wa("Hello SQUARE MEDTRUST, I would like to speak with a Direct Case Coordinator.")}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="shrink-0 rounded-full bg-[#0E8388] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0B2249]"
+                  >
+                    Talk Now
+                  </a>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
-function Footer({ playSectionTransition }) {
-  const ref = useRef(null);
-  const seen = useInView(ref, 0.12, () => playSectionTransition(3));
+/* ---------- 6. Official Website Footer (Concentric Arcs + Preserved Red-Accent White Logo) ---------- */
+function OfficialFooter() {
+  const [emailInput, setEmailInput] = useState("");
 
   return (
-    <footer ref={ref} className="relative overflow-hidden bg-[#0B2249] px-5 pb-20 pt-10 text-white sm:px-10 sm:py-11">
+    <footer id="footer" className="relative overflow-hidden bg-[#0B2249] text-white">
       <svg
-        viewBox="0 0 1200 320"
+        viewBox="0 0 1440 460"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-15"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
         aria-hidden="true"
       >
-        <path d="M0,160 C320,260 580,40 1200,180 L1200,320 L0,320 Z" fill="#1D5BD6" />
-        <path d="M0,220 C420,100 780,290 1200,140 L1200,320 L0,320 Z" fill="#38BDF8" opacity="0.5" />
+        {[260, 340, 420, 500, 580, 660, 740, 820].map((radius) => (
+          <circle
+            key={radius}
+            cx="1320"
+            cy="520"
+            r={radius}
+            fill="none"
+            stroke="#3B82F6"
+            strokeWidth="1.15"
+          />
+        ))}
       </svg>
 
-      <div className="relative mx-auto max-w-5xl">
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-[1fr_1.1fr_1.1fr]">
-          <div className={seen ? "wave-up" : "opacity-0"} style={{ animationDelay: "0ms" }}>
-            <p className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+      <div className="relative mx-auto max-w-7xl px-4 py-11 sm:px-8 sm:py-14">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.1fr_1.3fr_0.9fr_1.2fr]">
+          <div>
+            <SquareMedtechNavbarLogo className="h-9 w-auto" />
+            <p className="mt-4 text-xs font-extrabold uppercase leading-relaxed tracking-wider text-slate-200">
               SQUARE MEDICAL TECHNOLOGY (SHENZHEN) CO., LTD
             </p>
-            <p className="mt-2 text-xs font-medium leading-relaxed text-slate-100 sm:mt-2.5 sm:text-sm">
-              Bridging global medical innovation, clinical research, and personalized international patient care between China and Bangladesh.
+            <p className="mt-2 text-xs leading-relaxed text-slate-300">
+              Advancing medical technology, clinical research, and trusted international patient care between China and Bangladesh.
             </p>
           </div>
 
-          <address
-            className={`not-italic ${seen ? "wave-up" : "opacity-0"}`}
-            style={{ animationDelay: "140ms" }}
-          >
-            <h3 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-300">
-              <span className="h-2 w-2 rounded-full bg-[#25D366]" />
-              China Headquarters
-            </h3>
-            <p className="mt-2 text-xs font-medium leading-relaxed text-white sm:mt-2.5 sm:text-sm">
-              436, Building D, No. 48 Gaofu Center, Gonghe Industrial Road, Bao'an, Shenzhen, Guangdong, China. ZIP Code: 518000.
-            </p>
-          </address>
-
-          <address
-            className={`not-italic ${seen ? "wave-up" : "opacity-0"}`}
-            style={{ animationDelay: "280ms" }}
-          >
-            <h3 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-300">
-              <span className="h-2 w-2 rounded-full bg-[#25D366]" />
-              Dhaka Office
-            </h3>
-            <p className="mt-2 text-xs font-medium leading-relaxed text-white sm:mt-2.5 sm:text-sm">
-              Room No: 4, Level 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Postal Code: 1213.
-            </p>
-          </address>
-        </div>
-
-        <div
-          className={`mt-7 flex flex-col justify-between gap-3.5 border-t border-white/20 pt-5 text-xs text-white sm:mt-8 sm:flex-row sm:items-center sm:gap-4 sm:pt-6 ${
-            seen ? "wave-up" : "opacity-0"
-          }`}
-          style={{ animationDelay: "400ms" }}
-        >
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>
-              Phone:{" "}
-              <a href="tel:+8619811976744" className="font-extrabold text-white hover:text-sky-300">
-                +86 19811976744
-              </a>
-            </span>
-            <span>
-              E-mail:{" "}
-              <a href="mailto:product@squaremedtech.com" className="font-extrabold text-white hover:text-sky-300">
-                product@squaremedtech.com
-              </a>
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:gap-x-3">
-            {[
-              ["www.squaremedtech.com", "https://www.squaremedtech.com"],
-              ["www.squaremedtrust.com", "https://www.squaremedtrust.com"],
-              ["www.jnlsmt.org", "https://www.jnlsmt.org"],
-            ].map(([label, href], i) => (
-              <span key={label} className="flex items-center gap-2.5 sm:gap-3">
-                {i > 0 && <span className="text-white/35">|</span>}
-                <a href={href} target="_blank" rel="noreferrer" className="font-bold text-sky-200 hover:text-white hover:underline">
-                  {label}
+          <div>
+            <h3 className="text-base font-extrabold text-white">Our Offices</h3>
+            <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-slate-200">
+              <li className="flex items-center gap-2.5">
+                <span className="text-sky-400">📞</span>
+                <a href="tel:+8619811976744" className="font-bold hover:text-sky-300">
+                  +86 19811976744
                 </a>
-              </span>
-            ))}
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="text-sky-400">✉️</span>
+                <a href="mailto:product@squaremedtech.com" className="font-bold hover:text-sky-300">
+                  product@squaremedtech.com
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="mt-0.5 text-sky-400">📍</span>
+                <span>
+                  <strong className="text-white">China:</strong> 436, Building D, No. 48 Gaofu Center, Gonghe Industrial Road, Bao'an, Shenzhen, Guangdong, China. ZIP Code: 518000.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="mt-0.5 text-sky-400">📍</span>
+                <span>
+                  <strong className="text-white">Dhaka:</strong> Room No: 4, Level 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Postal Code: 1213.
+                </span>
+              </li>
+            </ul>
           </div>
+
+          <div>
+            <h3 className="text-base font-extrabold text-white">Official Portals</h3>
+            <ul className="mt-3.5 space-y-2.5 text-xs font-bold text-slate-200">
+              <li>
+                <a href="https://www.squaremedtech.com" target="_blank" rel="noreferrer" className="hover:text-sky-300 hover:underline">
+                  www.squaremedtech.com
+                </a>
+              </li>
+              <li>
+                <a href="https://www.squaremedtrust.com" target="_blank" rel="noreferrer" className="hover:text-sky-300 hover:underline">
+                  www.squaremedtrust.com
+                </a>
+              </li>
+              <li>
+                <a href="https://www.jnlsmt.org" target="_blank" rel="noreferrer" className="hover:text-sky-300 hover:underline">
+                  www.jnlsmt.org
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-base font-extrabold text-white">Are You Ready To Start ?</h3>
+            <p className="mt-3 text-xs leading-relaxed text-slate-200">
+              For medical case evaluations, hospital referrals, or doctor training inquiries, connect with our team directly:
+            </p>
+            <div className="mt-4 flex items-center rounded-full border border-white/25 bg-white/5 p-1">
+              <input
+                type="email"
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                placeholder="Enter Email or Inquiry"
+                className="w-full bg-transparent px-3.5 py-1.5 text-xs text-white placeholder-slate-300 focus:outline-none"
+              />
+              <a
+                href={wa(
+                  emailInput.trim()
+                    ? `Hello SQUARE MEDTRUST, my contact/inquiry is: ${emailInput.trim()}`
+                    : "Hello SQUARE MEDTRUST, I would like to connect with your medical team."
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="shrink-0 rounded-full bg-[#1557C0] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-sky-500"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative border-t border-white/10 bg-[#081A38] px-4 py-3.5 text-xs text-slate-300 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+          <span>Copyright © Square Med Tech | All Rights Reserved</span>
+          <a href={WA} target="_blank" rel="noreferrer" className="font-bold text-sky-300 hover:underline">
+            Direct WhatsApp Support
+          </a>
         </div>
       </div>
     </footer>
   );
 }
 
-/* ---------- main leaflet ---------- */
-export default function SquareMedtrustQR() {
-  const {
-    soundOn,
-    toggleSound,
-    playCardLand,
-    playLogoReveal,
-    playSectionTransition,
-    playTap,
-  } = useSoundEngine();
-  const careRef = useRef(null);
+/* ---------- Main App ---------- */
+export default function App() {
+  const [lang, setLang] = useState("EN");
+  const copy = UI_COPY[lang] || UI_COPY.EN;
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div
-      className="min-h-screen overflow-x-hidden bg-[#EEF3F9] px-0 py-0 text-[#0B2249] sm:px-5 sm:py-8"
+      className="min-h-screen overflow-x-hidden bg-white text-[#0B2249]"
       style={{ fontFamily: "'Manrope', system-ui, sans-serif" }}
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-        
-        /* Tactile Card-Landing Drop on First Page */
-        @keyframes cardLandDrop {
-          0% {
-            opacity: 0;
-            transform: translateY(-22px) scale(1.04);
-          }
-          65% {
-            opacity: 1;
-            transform: translateY(3px) scale(0.99);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-        .card-land-drop {
-          opacity: 0;
-          animation: cardLandDrop 580ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
-        }
 
-        @keyframes dropletCascade {
-          0% {
-            opacity: 0;
-            transform: translateY(-18px) scale(0.9, 1.08);
-          }
-          55% {
-            opacity: 1;
-            transform: translateY(3px) scale(1.02, 0.98);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0) scale(1, 1);
-          }
-        }
-        .droplet-cascade {
-          opacity: 0;
-          animation: dropletCascade 680ms cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-        }
-
-        @keyframes rollingWaveItem {
-          0% {
-            opacity: 0;
-            transform: translateY(12px) translateX(-6px);
-          }
-          65% {
-            opacity: 1;
-            transform: translateY(-1px) translateX(1px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0) translateX(0);
-          }
-        }
-        .wave-step-1 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 0ms forwards; }
-        .wave-step-2 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 65ms forwards; }
-        .wave-step-3 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 130ms forwards; }
-        .wave-step-4 { opacity: 0; animation: rollingWaveItem 480ms cubic-bezier(0.22, 1.25, 0.36, 1) 195ms forwards; }
-
-        @keyframes waveLayerFlow {
-          0%, 100% { transform: translateX(0px) scaleY(1); }
-          50% { transform: translateX(-16px) scaleY(1.12); }
-        }
-        .wave-layer-1 { animation: waveLayerFlow 4.5s ease-in-out infinite; }
-
-        @keyframes rippleExpand {
-          0% { transform: scale(0.9); opacity: 0.65; }
-          100% { transform: scale(1.65); opacity: 0; }
-        }
-        .water-ripple-ring {
-          position: absolute;
-          inset: 0;
-          border-radius: 0.75rem;
-          border: 2px solid #1D5BD6;
-          animation: rippleExpand 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-        }
-
-        @keyframes ecgDivider {
-          0% { stroke-dashoffset: 1000; }
-          100% { stroke-dashoffset: 0; }
-        }
-        .ecg-divider-pulse {
-          stroke-dasharray: 180 820;
-          animation: ecgDivider 3.5s linear infinite;
-        }
-
-        @keyframes routeArcFlow {
-          0% { stroke-dashoffset: 180; }
-          100% { stroke-dashoffset: 0; }
-        }
-        .route-arc {
-          stroke-dasharray: 180;
-          animation: routeArcFlow 2.8s ease-in-out infinite;
-        }
-
-        @keyframes waveUp {
-          0% { opacity: 0; transform: translateY(20px); }
+        @keyframes softSlideUp {
+          0% { opacity: 0; transform: translateY(16px); }
           100% { opacity: 1; transform: translateY(0); }
         }
-        .wave-up {
+        .soft-slide-up {
           opacity: 0;
-          animation: waveUp 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: softSlideUp 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        @keyframes waveCardEnter {
-          from { opacity: 0; transform: translateX(-12px); }
-          to { opacity: 1; transform: translateX(0); }
+        @keyframes ecgDoublePulse {
+          0% { stroke-dashoffset: 1200; }
+          100% { stroke-dashoffset: 0; }
         }
-        .wave-card-enter {
-          animation: waveCardEnter 420ms cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+        .ecg-double-pulse {
+          stroke-dasharray: 340 860;
+          animation: ecgDoublePulse 3.6s linear infinite;
         }
-
-        @keyframes spinCrest { to { transform: rotate(360deg); } }
-        .spin-crest { transform-origin: 90px 70px; animation: spinCrest 26s linear infinite; }
-
-        @keyframes spinCenter { to { transform: rotate(360deg); } }
-        .spin-center { transform-origin: center; animation: spinCenter 14s linear infinite; }
-
-        @keyframes floatGentle {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-4px); }
-        }
-        .float-gentle { animation: floatGentle 3.4s ease-in-out infinite; }
-        .float-gentle-delay { animation: floatGentle 3.4s ease-in-out 1.4s infinite; }
       `}</style>
 
-      {/* Mobile-Safe Sound Toggle Pill */}
-      <button
-        onClick={toggleSound}
-        aria-pressed={soundOn}
-        className="touch-manipulation fixed right-3 top-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white/95 px-3 py-1.5 text-[11px] font-extrabold text-[#0B2249] shadow-md backdrop-blur transition hover:border-[#1D5BD6] sm:right-5 sm:top-5 sm:px-3.5 sm:text-xs"
-      >
-        <span className={`h-2 w-2 rounded-full ${soundOn ? "bg-[#25D366] animate-pulse" : "bg-slate-400"}`} />
-        Sound {soundOn ? "ON" : "OFF"}
-      </button>
-
-      <main className="mx-auto max-w-5xl bg-white sm:overflow-hidden sm:rounded-3xl sm:shadow-[0_28px_60px_-28px_rgba(11,34,73,0.3)]">
-        <Masthead playCardLand={playCardLand} />
-        <SectionPulseDivider />
-        <MedicalEcosystem
-          playLogoReveal={playLogoReveal}
-          playSectionTransition={playSectionTransition}
-          playTap={playTap}
-        />
-        <Medtrust
-          onCare={() => careRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          playSectionTransition={playSectionTransition}
-          playTap={playTap}
-        />
-        <CareShowcase
-          innerRef={careRef}
-          playSectionTransition={playSectionTransition}
-          playTap={playTap}
-        />
-        <Footer playSectionTransition={playSectionTransition} />
-      </main>
+      <NavbarAndHero lang={lang} setLang={setLang} copy={copy} onNavigate={scrollToSection} />
+      <TeamFoundationSection copy={copy} />
+      <HeartbeatDivider bg="bg-white" />
+      <EcosystemOrbitDiagram copy={copy} />
+      <HeartbeatDivider bg="bg-[#F8FAFC]" />
+      <MedtrustCoreWings copy={copy} onExploreCare={() => scrollToSection("services")} />
+      <HeartbeatDivider bg="bg-white" />
+      <ServicesFaqSection copy={copy} />
+      <OfficialFooter />
 
       <a
         href={WA}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="touch-manipulation fixed bottom-4 right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_25px_-5px_rgba(37,211,102,0.65)] transition hover:scale-105 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14"
+        className="touch-manipulation fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_28px_-4px_rgba(37,211,102,0.75)] ring-4 ring-white transition hover:scale-105 sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
       >
-        <WaGlyph />
+        <WaGlyph size={30} />
       </a>
     </div>
   );
