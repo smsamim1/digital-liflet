@@ -164,7 +164,7 @@ const SUBSIDIARIES = [
     crop: true,
   },
 ];
-/* Balanced 3-Column Distribution: Col 1 (5 items), Col 2 (4 items + card), Col 3 (4 items + card) */
+/* 5 + 5 + 3 Distribution */
 const SERVICE_COLUMNS = [
   [
     {
@@ -241,8 +241,6 @@ const SERVICE_COLUMNS = [
         "Continuous 24/7 patient support from arrival in China until you return home.",
       ],
     },
-  ],
-  [
     {
       code: "J",
       name: "Hospital Referral & Treatment Coordination",
@@ -251,6 +249,8 @@ const SERVICE_COLUMNS = [
         "Guided through an organized 8-step clinical referral process.",
       ],
     },
+  ],
+  [
     {
       code: "K",
       name: "Emergency Medical Assistance",
@@ -277,7 +277,6 @@ const SERVICE_COLUMNS = [
     },
   ],
 ];
-
 /* ---------- Helpers ---------- */
 function useInView(ref, threshold = 0.12) {
   const [v, setV] = useState(false);
@@ -950,7 +949,7 @@ function MedtrustCoreWings({ copy, onExploreCare }) {
   );
 }
 
-/* ---------- 5. International Patients Care Services (5 + 4+Card + 4+Card Uniform 68px Layout) ---------- */
+/* ---------- 5. International Patients Care Services (5 + 5 + 3 & 1 Double-Row Card) ---------- */
 function ServicesFaqSection({ copy }) {
   const [openCode, setOpenCode] = useState("");
 
@@ -961,6 +960,7 @@ function ServicesFaqSection({ copy }) {
   return (
     <section id="services" className="bg-[#F8FAFC] px-4 py-8 sm:px-8 sm:py-11" style={{ scrollMarginTop: 64 }}>
       <div className="mx-auto max-w-6xl">
+        {/* Main Focus Section Title */}
         <div className="mb-6 flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
             <span className="h-2 w-2 rounded-full bg-[#1557C0]" />
@@ -974,6 +974,7 @@ function ServicesFaqSection({ copy }) {
           </p>
         </div>
 
+        {/* 3 Columns: Col 1 (5 Bars) | Col 2 (5 Bars) | Col 3 (3 Bars + 1 Single Card Spanning 2 Rows) */}
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:items-start">
           {SERVICE_COLUMNS.map((colServices, colIdx) => (
             <div key={colIdx} className="flex flex-col gap-3">
@@ -1059,37 +1060,37 @@ function ServicesFaqSection({ copy }) {
                 );
               })}
 
-              {colIdx === 1 && (
-                <div className="flex min-h-[68px] items-center justify-between gap-3 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-2.5">
-                  <div>
-                    <div className="text-xs font-extrabold text-[#0B2249]">48–72 Hour Case Review</div>
-                    <div className="text-[11px] font-medium text-[#334155]">Share reports for specialist evaluation</div>
-                  </div>
-                  <a
-                    href={wa("Hello SQUARE MEDTRUST, I would like to submit my medical reports for a 48-72 hour review.")}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="shrink-0 rounded-full bg-[#1557C0] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0B2249]"
-                  >
-                    Send Reports
-                  </a>
-                </div>
-              )}
-
+              {/* Single Double-Row Action Card in Col 3 (Exact 148px Height = 2 Service Bars + Gap) */}
               {colIdx === 2 && (
-                <div className="flex min-h-[68px] items-center justify-between gap-3 rounded-xl border border-[#99F6E4] bg-[#F0FDFA] px-4 py-2.5">
+                <div className="flex min-h-[148px] flex-col justify-between rounded-xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] to-[#F0FDFA] p-4 shadow-[0_8px_20px_-14px_rgba(21,87,192,0.2)]">
                   <div>
-                    <div className="text-xs font-extrabold text-[#0B2249]">Direct Case Coordination</div>
-                    <div className="text-[11px] font-medium text-[#334155]">24/7 multilingual patient support</div>
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0B2249]">
+                        <span className="h-2 w-2 rounded-full bg-[#25D366]" />
+                        Direct Case Coordination
+                      </span>
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#1557C0]">
+                        48–72h Review
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs font-medium leading-relaxed text-[#334155]">
+                      Not sure which service fits your case? Share your medical reports with our clinical team for personalized guidance.
+                    </p>
                   </div>
-                  <a
-                    href={wa("Hello SQUARE MEDTRUST, I would like to speak with a Direct Case Coordinator.")}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="shrink-0 rounded-full bg-[#0E8388] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0B2249]"
-                  >
-                    Talk Now
-                  </a>
+
+                  <div className="mt-3 flex items-center justify-end">
+                    <a
+                      href={wa("Hello SQUARE MEDTRUST, I would like to share my medical reports for case coordination.")}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#1557C0] px-4 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0B2249]"
+                    >
+                      Consult Coordinator
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               )}
             </div>
