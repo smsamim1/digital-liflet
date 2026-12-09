@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const WA = "https://wa.me/8619811976744";
 const wa = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 
-/* ---------- Multi-Language UI Copy (EN, BN, ZH, ID, HI) ---------- */
+/* ---------- Complete Top-to-Bottom Translations (EN, BN, ZH, ID, HI) ---------- */
 const LANGUAGES = [
   { code: "EN", label: "English", short: "EN" },
   { code: "BN", label: "বাংলা", short: "বাংলা" },
@@ -12,98 +12,947 @@ const LANGUAGES = [
   { code: "HI", label: "हिन्दी", short: "हिन्दी" },
 ];
 
-const UI_COPY = {
+const TRANSLATIONS = {
   EN: {
+    nav: {
+      home: "Home",
+      about: "About Us",
+      services: "Services",
+      treatments: "Treatments",
+      stories: "Stories",
+      partners: "Partners",
+      blogs: "Blogs",
+    },
     heroTitle: "Advancing Medical Innovation & Global Healthcare Excellence",
     heroSub:
       "Uniting multidisciplinary clinicians, biomedical engineers, and premier clinical institutions to deliver trusted patient care and medical research.",
     teamBadge: "OUR MULTIDISCIPLINARY TEAM",
     teamTitle: "Clinical & Engineering Foundation",
+    teamIntro:
+      "SQUARE MEDTECH is built by a team of trained healthcare professionals and engineers working together to advance practical MedTech development and clinical care:",
+    teamClosing:
+      "Together, our team combines hands-on experience in clinical research, regulatory affairs, medical data management, and direct patient care—focusing on continuous improvement and real-world medical solutions.",
+    specialties: [
+      [
+        "Cardiovascular Medicine",
+        "Ultra-sonography",
+        "Dentistry",
+      ],
+      [
+        "Orthopedic Surgery",
+        "General Practitioners",
+        "Engineering Professionals",
+      ],
+    ],
     ecoBadge: "MEDICAL ECOSYSTEM",
     ecoTitle: "Multidisciplinary Medical Ecosystem",
+    ecoSub:
+      "SQUARE MEDTECH delivers specialized healthcare, research, and sourcing services through five dedicated subsidiaries:",
+    replayOrbit: "Replay Orbit Flow",
+    parentHub: "Parent Hub",
+    parentHubSub: "MedTech R&D & Healthcare Hub",
+    subDesc: {
+      medtrust: "International Patients Care & Doctors Training",
+      advisory: "Professional R&D & Regulatory Advisory",
+      jismt: "International Peer-Reviewed Journal",
+      great: "Medical Product Sourcing & Equipment",
+      edutrust: "International Education Consultation",
+    },
     wingsBadge: "DEDICATED CLINICAL SUBSIDIARY OF SQUARE MEDTECH",
     wingsTitle: "Two Specialized Wings for Patients & Physicians",
+    wingsSub:
+      "SQUARE MEDTRUST operates as a patient- and doctor-centric clinical subsidiary focused on two primary pillars:",
+    wing1Tag: "Wing 01 • Patient Care",
+    wing1Title: "International Patients Care",
+    wing1Bullets: [
+      "Second Medical Opinions & MDT Board Reviews",
+      "Online Physician Consultations & Treatment Customization",
+      "End-to-End Hospital Referral & Care Coordination in China",
+    ],
+    wing1Btn: "View 13 Care Services",
+    wing2Tag: "Wing 02 • Medical Fellowship",
+    wing2Title: "International Doctors Training",
+    wing2Bullets: [
+      "Clinical Mentorship & Hands-On Hospital Exposure in China",
+      "27+ Medical Specialties Covered with Structured 6-Step Entry",
+      "Official Certificate of Completion for Visiting Physicians",
+    ],
+    wing2Btn: "Inquire Training Program",
     careBadge: "13 SPECIALIZED PATIENT SERVICES",
     careTitle: "International Patients Care Services",
     careSub:
       "Comprehensive clinical guidance, specialist consultations, and end-to-end hospital coordination tailored for international patients.",
+    askWa: "Ask on WhatsApp",
+    readMore: "Read More",
+    coordTitle: "Direct Case Coordination",
+    coordBadge: "48–72h Review",
+    coordDesc:
+      "Not sure which service fits your case? Share your medical reports with our clinical team for personalized guidance.",
+    coordBtn: "Consult Coordinator",
+    services: {
+      A: {
+        name: "Second Medical Opinion",
+        bullets: [
+          "Independent specialist review of your diagnosis and reports within 7 days before surgery.",
+          "Compare multiple expert opinions so you can choose the safest treatment path.",
+        ],
+      },
+      B: {
+        name: "Multidisciplinary Team (MDT) Coordination",
+        bullets: [
+          "Specialists across different departments review complex cases together.",
+          "Delivers one unified, agreed-upon clinical treatment plan.",
+        ],
+      },
+      C: {
+        name: "International Physician Online Consultation",
+        bullets: [
+          "Direct 1:1 online video consultation with experienced physicians in China.",
+          "Review reports and get clear guidance without traveling until you feel ready.",
+        ],
+      },
+      D: {
+        name: "Treatment Customization",
+        bullets: [
+          "360° comparison of suitable specialists, hospitals, and treatment costs.",
+          "Tailored pathways that make both clinical and financial sense.",
+        ],
+      },
+      E: {
+        name: "Exclusive Treatment",
+        bullets: [
+          "Access to specialized therapies and advanced procedures not easily found locally.",
+          "Direct coordination with leading specialty clinical centers in China.",
+        ],
+      },
+      F: {
+        name: "International Medical Tourism",
+        bullets: [
+          "End-to-end medical travel planning across 5+ countries and 14+ specialties.",
+          "Covers hospital admission, travel logistics, and post-treatment follow-up.",
+        ],
+      },
+      G: {
+        name: "MedTrust Team Quick Evaluation",
+        bullets: [
+          "Fast specialist review of your uploaded medical reports within 48–72 hours.",
+          "Clear outline of feasible treatment options before taking your next step.",
+        ],
+      },
+      H: {
+        name: "International Doctors Training Program",
+        bullets: [
+          "Hands-on clinical learning and specialist mentorship across 27+ specialties.",
+          "Structured 6-step application process with an official Certificate of Completion.",
+        ],
+      },
+      I: {
+        name: "Patient Care Coordination In China",
+        bullets: [
+          "One dedicated coordinator managing hospital appointments, translation, and logistics.",
+          "Continuous 24/7 patient support from arrival in China until you return home.",
+        ],
+      },
+      J: {
+        name: "Hospital Referral & Treatment Coordination",
+        bullets: [
+          "Independent hospital and specialist matching tailored strictly to your medical case.",
+          "Guided through an organized 8-step clinical referral process.",
+        ],
+      },
+      K: {
+        name: "Emergency Medical Assistance",
+        bullets: [
+          "24/7 rapid crisis intervention for urgent medical cases requiring immediate care.",
+          "Coordinates emergency hospital admission, specialist response, and evacuation.",
+        ],
+      },
+      L: {
+        name: "Medical Language Translation Services",
+        bullets: [
+          "Certified medical linguists translating clinical records accurately across 4+ languages.",
+          "On-site medical interpreters ensuring nothing is lost between you and your doctors.",
+        ],
+      },
+      M: {
+        name: "Medical Documentation & Administrative",
+        bullets: [
+          "7-step documentation checklist preparing your complete hospital dossier.",
+          "Handled by a dedicated case manager so treatment begins without delay.",
+        ],
+      },
+    },
+    footerAbout:
+      "Advancing medical technology, clinical research, and trusted international patient care between China and Bangladesh.",
+    footerOffices: "Our Offices",
+    chinaLabel: "China:",
+    chinaAddr:
+      "436, Building D, No. 48 Gaofu Center, Gonghe Industrial Road, Bao'an, Shenzhen, Guangdong, China. ZIP Code: 518000.",
+    dhakaLabel: "Dhaka:",
+    dhakaAddr:
+      "Room No: 4, Level 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Postal Code: 1213.",
+    footerPortals: "Official Portals",
+    footerReady: "Are You Ready To Start ?",
+    footerReadySub:
+      "For medical case evaluations, hospital referrals, or doctor training inquiries, connect with our team directly:",
+    emailPlaceholder: "Enter Email or Inquiry",
+    contactBtn: "Contact Us",
+    copyright: "Copyright © Square Med Tech | All Rights Reserved",
+    waSupport: "Direct WhatsApp Support",
   },
+
   BN: {
+    nav: {
+      home: "হোম",
+      about: "আমাদের সম্পর্কে",
+      services: "সেবাসমূহ",
+      treatments: "চিকিৎসা",
+      stories: "সাফল্যের গল্প",
+      partners: "পার্টনার",
+      blogs: "ব্লগ",
+    },
     heroTitle: "আধুনিক মেডিকেল উদ্ভাবন ও বিশ্বমানের চিকিৎসাসেবায় আস্থার প্রতীক",
     heroSub:
       "অভিজ্ঞ চিকিৎসক, বায়োমেডিকেল ইঞ্জিনিয়ার এবং শীর্ষস্থানীয় হাসপাতালের সমন্বয়ে নির্ভরযোগ্য চিকিৎসাসেবা ও ক্লিনিক্যাল গবেষণা।",
     teamBadge: "আমাদের মাল্টিডিসিপ্লিনারি টিম",
     teamTitle: "ক্লিনিক্যাল ও ইঞ্জিনিয়ারিং ফাউন্ডেশন",
+    teamIntro:
+      "স্কয়ার মেডটেক প্রশিক্ষিত চিকিৎসক ও বায়োমেডিকেল ইঞ্জিনিয়ারদের সমন্বয়ে গঠিত একটি দল, যারা বাস্তবমুখী মেডিকেল প্রযুক্তি ও উন্নত চিকিৎসাসেবা নিশ্চিতে কাজ করছে:",
+    teamClosing:
+      "আমাদের টিমের ক্লিনিক্যাল গবেষণা, রেগুলেটরি অ্যাফেয়ার্স, মেডিকেল ডেটা ম্যানেজমেন্ট এবং সরাসরি রোগী পরিচর্যার সম্মিলিত অভিজ্ঞতা বিশ্বমানের চিকিৎসা সমাধানে ভূমিকা রাখছে।",
+    specialties: [
+      [
+        "কার্ডিওভাসকুলার মেডিসিন (ক্যাথ-ল্যাব বিশেষায়িত)",
+        "আল্ট্রা-সোনোগ্রাফি",
+        "ডেন্টিস্ট্রি (দন্ত চিকিৎসা)",
+      ],
+      [
+        "অর্থোপেডিক সার্জারি",
+        "জেনারেল প্র্যাকটিশনারস",
+        "ইঞ্জিনিয়ারিং প্রফেশনালস",
+      ],
+    ],
     ecoBadge: "মেডিকেল ইকোসিস্টেম",
     ecoTitle: "মাল্টিডিসিপ্লিনারি মেডিকেল ইকোসিস্টেম",
+    ecoSub:
+      "স্কয়ার মেডটেক পাঁচটি বিশেষায়িত সহযোগী প্রতিষ্ঠানের মাধ্যমে চিকিৎসাসেবা, গবেষণা ও মেডিকেল সোর্সিং পরিচালনা করে:",
+    replayOrbit: "অরবিট ফ্লো পুনরায় দেখুন",
+    parentHub: "প্যারেন্ট হাব",
+    parentHubSub: "মেডটেক গবেষণা ও হেলথকেয়ার হাব",
+    subDesc: {
+      medtrust: "আন্তর্জাতিক রোগী সেবা ও চিকিৎসক প্রশিক্ষণ",
+      advisory: "পেশাদার গবেষণা ও রেগুলেটরি পরামর্শ",
+      jismt: "আন্তর্জাতিক পিয়ার-রিভিউড জার্নাল",
+      great: "মেডিকেল পণ্য সোর্সিং ও আধুনিক সরঞ্জাম",
+      edutrust: "আন্তর্জাতিক উচ্চশিক্ষা পরামর্শ কেন্দ্র",
+    },
     wingsBadge: "স্কয়ার মেডটেকের বিশেষায়িত ক্লিনিক্যাল শাখা",
     wingsTitle: "রোগী ও চিকিৎসকদের জন্য দুটি বিশেষায়িত উইং",
+    wingsSub:
+      "স্কয়ার মেডট্রাস্ট রোগী ও চিকিৎসক-কেন্দ্রিক একটি ক্লিনিক্যাল প্রতিষ্ঠান হিসেবে দুটি প্রধান স্তম্ভে কাজ করে:",
+    wing1Tag: "উইং ০১ • রোগী পরিচর্যা",
+    wing1Title: "ইন্টারন্যাশনাল পেশেন্টস কেয়ার",
+    wing1Bullets: [
+      "সেকেন্ড মেডিকেল ওপিনিয়ন ও এমডিটি (MDT) বোর্ড রিভিউ",
+      "অনলাইন বিশেষজ্ঞ পরামর্শ ও কাস্টমাইজড চিকিৎসা পরিকল্পনা",
+      "চীনে সম্পূর্ণ হাসপাতাল রেফারেল ও চিকিৎসা সমন্বয়",
+    ],
+    wing1Btn: "১৩টি সেবা দেখুন",
+    wing2Tag: "উইং ০২ • মেডিকেল ফেলোশিপ",
+    wing2Title: "ইন্টারন্যাশনাল ডক্টরস ট্রেনিং",
+    wing2Bullets: [
+      "চীনের শীর্ষ হাসপাতালে ক্লিনিক্যাল মেন্টরশিপ ও হাতে-কলমে প্রশিক্ষণ",
+      "২৭টিরও বেশি মেডিকেল স্পেশালিটিতে ৬-ধাপের সুশৃঙ্খল প্রশিক্ষণ",
+      "অংশগ্রহণকারী চিকিৎসকদের জন্য অফিশিয়াল সার্টিফিকেট প্রদান",
+    ],
+    wing2Btn: "প্রশিক্ষণ সম্পর্কে জানুন",
     careBadge: "১৩টি বিশেষায়িত রোগী সেবা",
     careTitle: "ইন্টারন্যাশনাল পেশেন্টস কেয়ার সার্ভিসেস",
     careSub:
       "আন্তর্জাতিক রোগীদের জন্য বিশেষজ্ঞ চিকিৎসকের পরামর্শ, রিপোর্ট মূল্যায়ন এবং সম্পূর্ণ হাসপাতাল সমন্বয় সেবা।",
+    askWa: "হোয়াটসঅ্যাপে জিজ্ঞাসা করুন",
+    readMore: "বিস্তারিত পড়ুন",
+    coordTitle: "সরাসরি কেস সমন্বয়",
+    coordBadge: "৪৮–৭২ ঘণ্টায় রিভিউ",
+    coordDesc:
+      "আপনার চিকিৎসার জন্য কোন সেবাটি উপযুক্ত তা বুঝতে পারছেন না? ব্যক্তিগত পরামর্শের জন্য আপনার মেডিকেল রিপোর্ট আমাদের টিমকে পাঠান।",
+    coordBtn: "সমন্বয়কের সাথে কথা বলুন",
+    services: {
+      A: {
+        name: "সেকেন্ড মেডিকেল ওপিনিয়ন",
+        bullets: [
+          "সার্জারির আগে ৭ দিনের মধ্যে বিশেষজ্ঞ চিকিৎসকের মাধ্যমে রিপোর্ট ও রোগ নির্ণয়ের স্বাধীন পর্যালোচনা।",
+          "একাধিক বিশেষজ্ঞের মতামত তুলনা করে সবচেয়ে নিরাপদ চিকিৎসা পদ্ধতি বেছে নেওয়ার সুযোগ।",
+        ],
+      },
+      B: {
+        name: "মাল্টিডিসিপ্লিনারি টিম (MDT) সমন্বয়",
+        bullets: [
+          "জটিল রোগের ক্ষেত্রে বিভিন্ন বিভাগের বিশেষজ্ঞ চিকিৎসকরা একসাথে কেস পর্যালোচনা করেন।",
+          "সমন্বিত মতামতের ভিত্তিতে একটি সুনির্দিষ্ট ও কার্যকর চিকিৎসা পরিকল্পনা প্রদান করা হয়।",
+        ],
+      },
+      C: {
+        name: "আন্তর্জাতিক চিকিৎসকের অনলাইন পরামর্শ",
+        bullets: [
+          "চীনের অভিজ্ঞ বিশেষজ্ঞ চিকিৎসকদের সাথে সরাসরি ১:১ অনলাইন ভিডিও কনসালটেশন।",
+          "বিদেশে ভ্রমণের আগেই রিপোর্ট দেখিয়ে পরিষ্কার চিকিৎসা নির্দেশনা লাভের সুবিধা।",
+        ],
+      },
+      D: {
+        name: "চিকিৎসা পরিকল্পনা কাস্টমাইজেশন",
+        bullets: [
+          "উপযুক্ত বিশেষজ্ঞ, হাসপাতাল এবং চিকিৎসা খরচের ৩৬০° তুলনামূলক বিশ্লেষণ।",
+          "রোগীর শারীরিক অবস্থা ও বাজেটের সাথে সামঞ্জস্যপূর্ণ সেরা চিকিৎসা পথ নির্বাচন।",
+        ],
+      },
+      E: {
+        name: "এক্সক্লুসিভ ও উন্নত চিকিৎসা",
+        bullets: [
+          "স্থানীয়ভাবে সহজলভ্য নয় এমন বিশেষায়িত থেরাপি ও আধুনিক চিকিৎসা পদ্ধতির সুযোগ।",
+          "চীনের শীর্ষস্থানীয় স্পেশালিটি ক্লিনিক্যাল সেন্টারের সাথে সরাসরি সমন্বয়।",
+        ],
+      },
+      F: {
+        name: "ইন্টারন্যাশনাল মেডিকেল ট্যুরিজম",
+        bullets: [
+          "৫টিরও বেশি দেশ এবং ১৪টিরও বেশি স্পেশালিটিতে সম্পূর্ণ মেডিকেল ভ্রমণ পরিকল্পনা।",
+          "হাসপাতালে ভর্তি, ভ্রমণ ব্যবস্থাপনা এবং চিকিৎসা পরবর্তী ফলো-আপ সহায়তা।",
+        ],
+      },
+      G: {
+        name: "মেডট্রাস্ট টিম কুইক ইভ্যালুয়েশন",
+        bullets: [
+          "আপলোড করা মেডিকেল রিপোর্টের ওপর ৪৮–৭২ ঘণ্টার মধ্যে দ্রুত বিশেষজ্ঞ মূল্যায়ন।",
+          "পরবর্তী পদক্ষেপ নেওয়ার আগেই সম্ভাব্য চিকিৎসা বিকল্পগুলোর স্পষ্ট ধারণা।",
+        ],
+      },
+      H: {
+        name: "ইন্টারন্যাশনাল ডক্টরস ট্রেনিং প্রোগ্রাম",
+        bullets: [
+          "২৭টিরও বেশি মেডিকেল বিষয়ে হাতে-কলমে ক্লিনিক্যাল শিক্ষা ও বিশেষজ্ঞ মেন্টরশিপ।",
+          "৬-ধাপের আবেদন প্রক্রিয়া শেষে অফিশিয়াল সার্টিফিকেট অফ কমপ্লিশন প্রদান।",
+        ],
+      },
+      I: {
+        name: "চীনে রোগী পরিচর্যা সমন্বয়",
+        bullets: [
+          "হাসপাতাল অ্যাপয়েন্টমেন্ট, দোভাষী এবং যাতায়াত ব্যবস্থাপনায় একজন নিবেদিত সমন্বয়কারী।",
+          "চীনে পৌঁছানো থেকে শুরু করে দেশে ফেরা পর্যন্ত ২৪/৭ সার্বক্ষণিক সহায়তা।",
+        ],
+      },
+      J: {
+        name: "হাসপাতাল রেফারেল ও চিকিৎসা সমন্বয়",
+        bullets: [
+          "রোগীর কেস অনুযায়ী সম্পূর্ণ নিরপেক্ষভাবে সেরা হাসপাতাল ও বিশেষজ্ঞ নির্বাচন।",
+          "৮-ধাপের সুশৃঙ্খল ক্লিনিক্যাল রেফারেল প্রক্রিয়ার মাধ্যমে সম্পূর্ণ গাইডলাইন।",
+        ],
+      },
+      K: {
+        name: "জরুরি মেডিকেল সহায়তা",
+        bullets: [
+          "তাৎক্ষণিক চিকিৎসার প্রয়োজনে ২৪/৭ দ্রুত জরুরি মেডিকেল রেসপন্স ও সহায়তা।",
+          "জরুরি হাসপাতালে ভর্তি, বিশেষজ্ঞ টিম প্রস্তুতি এবং মেডিকেল ইভাকুয়েশন সমন্বয়।",
+        ],
+      },
+      L: {
+        name: "মেডিকেল ভাষা অনুবাদ সেবা",
+        bullets: [
+          "৪টিরও বেশি ভাষায় সার্টিফাইড মেডিকেল অনুবাদকের মাধ্যমে নিখুঁত রিপোর্ট অনুবাদ।",
+          "হাসপাতালে চিকিৎসকের সাথে যোগাযোগের জন্য সরাসরি মেডিকেল দোভাষী সহায়তা।",
+        ],
+      },
+      M: {
+        name: "মেডিকেল ডকুমেন্টেশন ও প্রশাসনিক সহায়তা",
+        bullets: [
+          "৭-ধাপের চেকলিস্ট অনুযায়ী আপনার সম্পূর্ণ হাসপাতালের নথিপত্র প্রস্তুতি।",
+          "নিবেদিত কেস ম্যানেজারের তত্ত্বাবধানে কোনো বিলম্ব ছাড়াই চিকিৎসা শুরু।",
+        ],
+      },
+    },
+    footerAbout:
+      "চীন ও বাংলাদেশের মধ্যে আধুনিক মেডিকেল প্রযুক্তি, ক্লিনিক্যাল গবেষণা এবং নির্ভরযোগ্য আন্তর্জাতিক চিকিৎসাসেবায় অগ্রণী প্রতিষ্ঠান।",
+    footerOffices: "আমাদের অফিসসমূহ",
+    chinaLabel: "চীন অফিস:",
+    chinaAddr:
+      "৪৩৬, বিল্ডিং ডি, নং ৪৮ গাওফু সেন্টার, গংহে ইন্ডাস্ট্রিয়াল রোড, বাওআন, শেনজেন, গুয়াংডং, চীন। জিপ কোড: ৫১৮০০০।",
+    dhakaLabel: "ঢাকা অফিস:",
+    dhakaAddr:
+      "রুম নং: ৪, লেভেল ১১, মেডোনা টাওয়ার, ২৮ মহাখালী বা/এ, ঢাকা, বাংলাদেশ, পোস্টাল কোড: ১২১৩।",
+    footerPortals: "অফিশিয়াল পোর্টাল",
+    footerReady: "আপনি কি শুরু করতে প্রস্তুত ?",
+    footerReadySub:
+      "মেডিকেল কেস মূল্যায়ন, হাসপাতাল রেফারেল বা চিকিৎসক প্রশিক্ষণের তথ্যের জন্য সরাসরি যোগাযোগ করুন:",
+    emailPlaceholder: "ইমেইল বা প্রশ্ন লিখুন",
+    contactBtn: "যোগাযোগ করুন",
+    copyright: "কপিরাইট © স্কয়ার মেডটেক | সর্বস্বত্ব সংরক্ষিত",
+    waSupport: "সরাসরি হোয়াটসঅ্যাপ সাপোর্ট",
   },
+
   ZH: {
+    nav: {
+      home: "首页",
+      about: "关于我们",
+      services: "医疗服务",
+      treatments: "特色诊疗",
+      stories: "患者案例",
+      partners: "合作伙伴",
+      blogs: "医学资讯",
+    },
     heroTitle: "推动医疗科技创新，赋能全球卓越临床诊疗",
     heroSub:
       "汇聚多学科临床专家、生物医学工程师与顶尖医疗机构，提供值得信赖的国际患者诊疗与医学研究服务。",
     teamBadge: "多学科专业团队",
     teamTitle: "临床医学与工程研发基石",
+    teamIntro:
+      "SQUARE MEDTECH 由经验丰富的临床医疗专家与生物医学工程师共同组建，致力于推动实用型医疗科技研发与高水平临床诊疗：",
+    teamClosing:
+      "我们的团队融合了临床研究、医疗法规事务、医学数据管理及一线临床诊疗经验，持续专注于医疗创新与实际临床解决方案。",
+    specialties: [
+      [
+        "心血管内科（导管室介入专科）",
+        "医学超声诊断科",
+        "口腔医学科",
+      ],
+      [
+        "骨外科手术专科",
+        "全科临床医师团队",
+        "生物医学工程专家",
+      ],
+    ],
     ecoBadge: "医疗生态系统",
     ecoTitle: "多学科综合医疗生态系统",
+    ecoSub:
+      "SQUARE MEDTECH 通过旗下五大专业子公司提供全方位的临床诊疗、医学研究与医疗供应链服务：",
+    replayOrbit: "重播生态动画",
+    parentHub: "核心总部",
+    parentHubSub: "医疗科技研发与临床中心",
+    subDesc: {
+      medtrust: "国际患者医疗护理与国际医师培训",
+      advisory: "专业医学研发、临床试验与法规咨询",
+      jismt: "国际同行评审医学期刊",
+      great: "医疗器械采购与认证医疗产品供应",
+      edutrust: "国际医学教育咨询与学术深造通道",
+    },
     wingsBadge: "SQUARE MEDTECH 旗下核心临床机构",
     wingsTitle: "面向国际患者与医生的两大核心板块",
+    wingsSub:
+      "SQUARE MEDTRUST 作为以患者与医生为核心的临床机构，专注于以下两大核心业务支柱：",
+    wing1Tag: "板块 01 • 国际患者诊疗",
+    wing1Title: "国际患者医疗护理",
+    wing1Bullets: [
+      "国际第二诊疗意见与多学科专家组 (MDT) 会诊",
+      "中外专家远程视频会诊与个性化治疗方案定制",
+      "赴华就医全流程医院转诊与临床陪护协调",
+    ],
+    wing1Btn: "查看13项患者服务",
+    wing2Tag: "板块 02 • 国际医学进修",
+    wing2Title: "国际医生临床培训",
+    wing2Bullets: [
+      "中国顶尖医院临床导师带教与一线病房实践",
+      "覆盖27+临床专科，配备标准化6步申请流程",
+      "完成进修后颁发官方临床培训结业证书",
+    ],
+    wing2Btn: "咨询医生培训项目",
     careBadge: "13项国际患者专属医疗服务",
     careTitle: "国际患者医疗护理服务",
     careSub:
       "为国际患者量身定制的专家会诊、远程医疗咨询及全流程医院转诊协调服务。",
+    askWa: "WhatsApp 咨询",
+    readMore: "查看详情",
+    coordTitle: "专属病例协调服务",
+    coordBadge: "48–72小时评估",
+    coordDesc:
+      "不确定哪项服务最适合您的病情？请将您的近期检查报告发送给我们的临床团队，获取专业评估建议。",
+    coordBtn: "联系医疗协调员",
+    services: {
+      A: {
+        name: "第二诊疗意见",
+        bullets: [
+          "手术前7天内由独立专科医生对您的诊断与检查报告进行专业复核。",
+          "对比多位权威专家意见，助您选择最安全稳妥的治疗方案。",
+        ],
+      },
+      B: {
+        name: "多学科团队 (MDT) 联合会诊",
+        bullets: [
+          "针对复杂疑难病例，联合不同临床科室专家共同开展综合评估。",
+          "为您制定统一、严谨且具可操作性的多学科联合诊疗方案。",
+        ],
+      },
+      C: {
+        name: "国际专家远程视频会诊",
+        bullets: [
+          "与中国资深临床专家进行一对一高清远程视频医学咨询。",
+          "无需提前长途奔波即可审阅病历并获得清晰诊疗建议。",
+        ],
+      },
+      D: {
+        name: "个性化治疗方案定制",
+        bullets: [
+          "360°全方位对比匹配合适的专家、医院及预估治疗费用。",
+          "兼顾最佳临床疗效与经济合理性的定制化就医路径。",
+        ],
+      },
+      E: {
+        name: "前沿与特色专科治疗",
+        bullets: [
+          "对接当地难以获得的先进医疗技术与前沿临床治疗方案。",
+          "直接协调中国顶尖专科临床中心开展针对性治疗。",
+        ],
+      },
+      F: {
+        name: "国际跨境医疗旅游",
+        bullets: [
+          "覆盖5+国家及14+临床专科的全流程跨境医疗出行规划。",
+          "涵盖医院预约入院、行程物流安排及术后康复随访。",
+        ],
+      },
+      G: {
+        name: "MedTrust 医疗团队快速评估",
+        bullets: [
+          "上传病历报告后48–72小时内获得专科团队快速临床评估。",
+          "在您做出下一步就医决定前明确可行的治疗方向。",
+        ],
+      },
+      H: {
+        name: "国际医生临床培训项目",
+        bullets: [
+          "涵盖27+医学专科的临床实践学习与资深专家一对一带教。",
+          "规范的6步申请准入流程，结业颁发官方认证培训证书。",
+        ],
+      },
+      I: {
+        name: "在华就医全程护理协调",
+        bullets: [
+          "专属医疗协调员统筹医院门诊预约、医学翻译与生活行程。",
+          "从抵达中国直至顺利康复回国，提供全天候24/7贴心支持。",
+        ],
+      },
+      J: {
+        name: "医院转诊与治疗统筹协调",
+        bullets: [
+          "严格根据病情需求独立匹配最合适的权威医院与主诊专家。",
+          "通过严谨的8步临床转诊流程确保就医高效顺畅。",
+        ],
+      },
+      K: {
+        name: "紧急医疗救援协助",
+        bullets: [
+          "针对急重症患者提供24/7快速响应与紧急医疗危机干预。",
+          "协调紧急住院绿色通道、专家急救响应及医疗转运。",
+        ],
+      },
+      L: {
+        name: "专业医学语言翻译服务",
+        bullets: [
+          "认证医学语言专家提供4+种语言的病历报告精准翻译。",
+          "医院现场专业医学口译陪同，确保医患沟通零误差。",
+        ],
+      },
+      M: {
+        name: "医疗文书与行政手续办理",
+        bullets: [
+          "依据7步医学文书清单为您整理完备的医院入院病历档案。",
+          "由专属个案经理全程跟进，确保治疗按时顺利启动。",
+        ],
+      },
+    },
+    footerAbout:
+      "致力于推动中孟及国际间的医疗科技创新、临床医学研究与值得信赖的国际患者诊疗服务。",
+    footerOffices: "办公地址",
+    chinaLabel: "中国总部:",
+    chinaAddr:
+      "中国广东省深圳市宝安区西乡街道共和工业路48号高服中心D栋436室，邮编：518000。",
+    dhakaLabel: "达卡办事处:",
+    dhakaAddr:
+      "孟加拉国达卡市 Mohakhali 商业区 28 号 Medona Tower 11楼 4室，邮编：1213。",
+    footerPortals: "官方门户网站",
+    footerReady: "准备好开启合作或咨询了吗？",
+    footerReadySub:
+      "如需病例评估、医院转诊或国际医生培训咨询，请直接联系我们的团队：",
+    emailPlaceholder: "输入邮箱或咨询内容",
+    contactBtn: "联系我们",
+    copyright: "版权所有 © Square Med Tech | 保留所有权利",
+    waSupport: "WhatsApp 在线支持",
   },
+
   ID: {
+    nav: {
+      home: "Beranda",
+      about: "Tentang Kami",
+      services: "Layanan",
+      treatments: "Perawatan",
+      stories: "Kisah Pasien",
+      partners: "Mitra",
+      blogs: "Blog",
+    },
     heroTitle: "Memajukan Inovasi Medis & Keunggulan Layanan Kesehatan Global",
     heroSub:
       "Menyatukan dokter spesialis multidisiplin, insinyur biomedis, dan rumah sakit terkemuka untuk perawatan pasien yang terpercaya.",
     teamBadge: "TIM MULTIDISIPLIN KAMI",
     teamTitle: "Fondasi Klinis & Rekayasa Medis",
+    teamIntro:
+      "SQUARE MEDTECH dibangun oleh tim tenaga medis terlatih dan insinyur biomedis yang bekerja sama untuk memajukan inovasi MedTech dan perawatan klinis:",
+    teamClosing:
+      "Bersama-sama, tim kami memadukan pengalaman dalam penelitian klinis, regulasi medis, manajemen data kesehatan, dan perawatan pasien langsung.",
+    specialties: [
+      [
+        "Kedokteran Kardiovaskular (Spesialis Cath-Lab)",
+        "Ultrasonografi Medis",
+        "Kedokteran Gigi",
+      ],
+      [
+        "Bedah Ortopedi",
+        "Dokter Praktik Umum",
+        "Profesional Rekayasa Medis",
+      ],
+    ],
     ecoBadge: "EKOSISTEM MEDIS",
     ecoTitle: "Ekosistem Medis Multidisiplin",
+    ecoSub:
+      "SQUARE MEDTECH menghadirkan layanan kesehatan, penelitian, dan pengadaan alat medis melalui lima anak perusahaan khusus:",
+    replayOrbit: "Putar Ulang Alur",
+    parentHub: "Pusat Induk",
+    parentHubSub: "Pusat Riset MedTech & Kesehatan",
+    subDesc: {
+      medtrust: "Perawatan Pasien Internasional & Pelatihan Dokter",
+      advisory: "Konsultasi R&D Profesional & Regulasi Medis",
+      jismt: "Jurnal Ilmiah Internasional Peer-Reviewed",
+      great: "Pengadaan Produk Medis & Peralatan Tersertifikasi",
+      edutrust: "Konsultasi Pendidikan Internasional",
+    },
     wingsBadge: "ANAK PERUSAHAAN KLINIS SQUARE MEDTECH",
     wingsTitle: "Dua Pilar Khusus untuk Pasien & Dokter",
+    wingsSub:
+      "SQUARE MEDTRUST beroperasi sebagai unit klinis yang berfokus pada pasien dan dokter melalui dua pilar utama:",
+    wing1Tag: "Pilar 01 • Perawatan Pasien",
+    wing1Title: "Perawatan Pasien Internasional",
+    wing1Bullets: [
+      "Opini Medis Kedua & Tinjauan Dewan Dokter Multidisiplin (MDT)",
+      "Konsultasi Dokter Online & Kustomisasi Rencana Perawatan",
+      "Rujukan Rumah Sakit & Koordinasi Perawatan Lengkap di Tiongkok",
+    ],
+    wing1Btn: "Lihat 13 Layanan",
+    wing2Tag: "Pilar 02 • Pelatihan Medis",
+    wing2Title: "Pelatihan Dokter Internasional",
+    wing2Bullets: [
+      "Pendampingan Klinis & Praktik Langsung di Rumah Sakit Tiongkok",
+      "27+ Spesialisasi Medis dengan 6 Langkah Pendaftaran Terstruktur",
+      "Sertifikat Penyelesaian Resmi untuk Dokter Peserta",
+    ],
+    wing2Btn: "Info Program Pelatihan",
     careBadge: "13 LAYANAN KHUSUS PASIEN INTERNASIONAL",
     careTitle: "Layanan Perawatan Pasien Internasional",
     careSub:
       "Panduan klinis komprehensif, konsultasi dokter spesialis, dan koordinasi rumah sakit menyeluruh bagi pasien internasional.",
+    askWa: "Tanya via WhatsApp",
+    readMore: "Selengkapnya",
+    coordTitle: "Koordinasi Kasus Langsung",
+    coordBadge: "Tinjauan 48–72 Jam",
+    coordDesc:
+      "Belum yakin layanan mana yang sesuai? Kirimkan laporan medis Anda kepada tim klinis kami untuk panduan yang dipersonalisasi.",
+    coordBtn: "Hubungi Koordinator",
+    services: {
+      A: {
+        name: "Opini Medis Kedua",
+        bullets: [
+          "Tinjauan spesialis independen atas diagnosis dan laporan Anda dalam 7 hari sebelum operasi.",
+          "Bandingkan beberapa pendapat ahli agar Anda dapat memilih jalur perawatan paling aman.",
+        ],
+      },
+      B: {
+        name: "Koordinasi Tim Multidisiplin (MDT)",
+        bullets: [
+          "Dokter spesialis lintas departemen meninjau kasus medis kompleks secara bersama-sama.",
+          "Menghasilkan satu rencana perawatan klinis yang terpadu dan disepakati bersama.",
+        ],
+      },
+      C: {
+        name: "Konsultasi Online Dokter Internasional",
+        bullets: [
+          "Konsultasi video online 1:1 langsung dengan dokter berpengalaman di Tiongkok.",
+          "Tinjau laporan medis dan dapatkan panduan jelas sebelum melakukan perjalanan.",
+        ],
+      },
+      D: {
+        name: "Kustomisasi Perawatan",
+        bullets: [
+          "Perbandingan 360° dokter spesialis, rumah sakit, dan estimasi biaya perawatan yang sesuai.",
+          "Jalur perawatan yang disesuaikan secara klinis maupun finansial.",
+        ],
+      },
+      E: {
+        name: "Perawatan Eksklusif",
+        bullets: [
+          "Akses ke terapi khusus dan prosedur medis lanjutan yang sulit ditemukan secara lokal.",
+          "Koordinasi langsung dengan pusat klinis spesialis terkemuka di Tiongkok.",
+        ],
+      },
+      F: {
+        name: "Wisata Medis Internasional",
+        bullets: [
+          "Perencanaan perjalanan medis menyeluruh di 5+ negara dan 14+ spesialisasi.",
+          "Mencakup pendaftaran rumah sakit, logistik perjalanan, dan pemantauan pasca-perawatan.",
+        ],
+      },
+      G: {
+        name: "Evaluasi Cepat Tim MedTrust",
+        bullets: [
+          "Tinjauan spesialis cepat atas laporan medis Anda dalam waktu 48–72 jam.",
+          "Gambaran jelas opsi perawatan yang tersedia sebelum mengambil langkah berikutnya.",
+        ],
+      },
+      H: {
+        name: "Program Pelatihan Dokter Internasional",
+        bullets: [
+          "Pembelajaran klinis langsung dan bimbingan spesialis di 27+ bidang spesialisasi.",
+          "Proses aplikasi 6 langkah terstruktur dengan Sertifikat Penyelesaian resmi.",
+        ],
+      },
+      I: {
+        name: "Koordinasi Perawatan Pasien di Tiongkok",
+        bullets: [
+          "Satu koordinator khusus yang mengelola janji rumah sakit, penerjemahan, dan logistik.",
+          "Dukungan pasien 24/7 sejak tiba di Tiongkok hingga kembali ke tanah air.",
+        ],
+      },
+      J: {
+        name: "Rujukan Rumah Sakit & Koordinasi Perawatan",
+        bullets: [
+          "Pencocokan rumah sakit dan dokter spesialis secara independen sesuai kasus medis Anda.",
+          "Dipandu melalui proses rujukan klinis 8 langkah yang terorganisir.",
+        ],
+      },
+      K: {
+        name: "Bantuan Medis Darurat",
+        bullets: [
+          "Intervensi krisis cepat 24/7 untuk kasus medis mendesak yang memerlukan penanganan segera.",
+          "Mengkoordinasikan penerimaan darurat rumah sakit, tim spesialis, dan evakuasi medis.",
+        ],
+      },
+      L: {
+        name: "Layanan Penerjemahan Bahasa Medis",
+        bullets: [
+          "Ahli bahasa medis bersertifikat menerjemahkan rekam medis secara akurat dalam 4+ bahasa.",
+          "Penerjemah medis pendamping di rumah sakit agar komunikasi dengan dokter selalu akurat.",
+        ],
+      },
+      M: {
+        name: "Dokumentasi Medis & Administrasi",
+        bullets: [
+          "Daftar periksa dokumentasi 7 langkah untuk menyiapkan berkas rumah sakit secara lengkap.",
+          "Ditangani oleh manajer kasus khusus agar perawatan segera dimulai tanpa hambatan.",
+        ],
+      },
+    },
+    footerAbout:
+      "Memajukan teknologi medis, penelitian klinis, dan perawatan pasien internasional terpercaya antara Tiongkok dan Bangladesh.",
+    footerOffices: "Kantor Kami",
+    chinaLabel: "Tiongkok:",
+    chinaAddr:
+      "436, Gedung D, No. 48 Gaofu Center, Gonghe Industrial Road, Bao'an, Shenzhen, Guangdong, Tiongkok. Kode Pos: 518000.",
+    dhakaLabel: "Dhaka:",
+    dhakaAddr:
+      "Ruang No: 4, Lantai 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Kode Pos: 1213.",
+    footerPortals: "Portal Resmi",
+    footerReady: "Apakah Anda Siap Memulai ?",
+    footerReadySub:
+      "Untuk evaluasi kasus medis, rujukan rumah sakit, atau pertanyaan pelatihan dokter, hubungi tim kami:",
+    emailPlaceholder: "Masukkan Email atau Pertanyaan",
+    contactBtn: "Hubungi Kami",
+    copyright: "Hak Cipta © Square Med Tech | Hak Cipta Dilindungi",
+    waSupport: "Dukungan Langsung WhatsApp",
   },
+
   HI: {
+    nav: {
+      home: "होम",
+      about: "हमारे बारे में",
+      services: "सेवाएं",
+      treatments: "उपचार",
+      stories: "रोगी अनुभव",
+      partners: "भागीदार",
+      blogs: "ब्लॉग",
+    },
     heroTitle: "चिकित्सा नवाचार और वैश्विक स्वास्थ्य सेवा उत्कृष्टता को आगे बढ़ाना",
     heroSub:
       "विश्वसनीय रोगी देखभाल और नैदानिक अनुसंधान प्रदान करने के लिए बहु-विषयक डॉक्टरों, इंजीनियरों और प्रमुख अस्पतालों का संगम।",
     teamBadge: "हमारी बहु-विषयक टीम",
     teamTitle: "क्लिनिकल और इंजीनियरिंग फाउंडेशन",
+    teamIntro:
+      "SQUARE MEDTECH प्रशिक्षित स्वास्थ्य पेशेवरों और बायोमेडिकल इंजीनियरों की एक टीम द्वारा निर्मित है जो व्यावहारिक मेडटेक विकास और रोगी देखभाल के लिए मिलकर काम कर रही है:",
+    teamClosing:
+      "हमारी टीम नैदानिक अनुसंधान, नियामक मामलों, चिकित्सा डेटा प्रबंधन और प्रत्यक्ष रोगी देखभाल के अनुभव को जोड़कर वास्तविक चिकित्सा समाधान प्रदान करती है।",
+    specialties: [
+      [
+        "कार्डियोवैस्कुलर मेडिसिन (कैथ-लैब विशेषज्ञता)",
+        "अल्ट्रा-सोनोग्राफी",
+        "दंत चिकित्सा (डेंटिस्ट्री)",
+      ],
+      [
+        "ऑर्थोपेडिक सर्जरी",
+        "जनरल प्रैक्टिशनर्स",
+        "इंजीनियरिंग प्रोफेशनल्स",
+      ],
+    ],
     ecoBadge: "मेडिकल इकोसिस्टम",
     ecoTitle: "बहु-विषयक चिकित्सा पारिस्थितिकी तंत्र",
+    ecoSub:
+      "SQUARE MEDTECH पांच समर्पित सहायक संस्थाओं के माध्यम से विशेष स्वास्थ्य सेवा, अनुसंधान और चिकित्सा उपकरण सेवाएं प्रदान करता है:",
+    replayOrbit: "ऑर्बिट फ्लो फिर देखें",
+    parentHub: "पैरेंट हब",
+    parentHubSub: "मेडटेक अनुसंधान एवं स्वास्थ्य केंद्र",
+    subDesc: {
+      medtrust: "अंतर्राष्ट्रीय रोगी देखभाल और डॉक्टर प्रशिक्षण",
+      advisory: "पेशेवर अनुसंधान एवं नियामक सलाहकार",
+      jismt: "अंतर्राष्ट्रीय पीयर-रिव्यूड जर्नल",
+      great: "चिकित्सा उत्पाद सोर्सिंग और प्रमाणित उपकरण",
+      edutrust: "अंतर्राष्ट्रीय शिक्षा परामर्श केंद्र",
+    },
     wingsBadge: "SQUARE MEDTECH की समर्पित क्लिनिकल शाखा",
     wingsTitle: "रोगियों और चिकित्सकों के लिए दो विशेष विंग",
+    wingsSub:
+      "SQUARE MEDTRUST रोगी- और डॉक्टर-केंद्रित नैदानिक शाखा के रूप में दो मुख्य स्तंभों पर कार्य करता है:",
+    wing1Tag: "विंग 01 • रोगी देखभाल",
+    wing1Title: "अंतर्राष्ट्रीय रोगी देखभाल",
+    wing1Bullets: [
+      "द्वितीय चिकित्सा राय (Second Opinion) और MDT बोर्ड समीक्षा",
+      "ऑनलाइन डॉक्टर परामर्श और व्यक्तिगत उपचार योजना",
+      "चीन में संपूर्ण अस्पताल रेफरल और देखभाल समन्वय",
+    ],
+    wing1Btn: "13 सेवाएं देखें",
+    wing2Tag: "विंग 02 • मेडिकल फेलोशिप",
+    wing2Title: "अंतर्राष्ट्रीय डॉक्टर प्रशिक्षण",
+    wing2Bullets: [
+      "चीन के प्रमुख अस्पतालों में क्लिनिकल मेंटरशिप और व्यावहारिक अनुभव",
+      "27+ चिकित्सा विशेषज्ञताओं में 6-चरणीय संरचित प्रशिक्षण",
+      "प्रशिक्षण पूरा करने पर आधिकारिक प्रमाण पत्र",
+    ],
+    wing2Btn: "प्रशिक्षण की जानकारी लें",
     careBadge: "13 विशेष रोगी सेवाएं",
     careTitle: "अंतर्राष्ट्रीय रोगी देखभाल सेवाएं",
     careSub:
       "अंतर्राष्ट्रीय रोगियों के लिए व्यापक नैदानिक मार्गदर्शन, विशेषज्ञ परामर्श और संपूर्ण अस्पताल समन्वय सेवाएं।",
+    askWa: "WhatsApp पर पूछें",
+    readMore: "अधिक पढ़ें",
+    coordTitle: "प्रत्यक्ष केस समन्वय",
+    coordBadge: "48–72 घंटे में समीक्षा",
+    coordDesc:
+      "निश्चित नहीं हैं कि कौन सी सेवा आपके लिए उपयुक्त है? व्यक्तिगत मार्गदर्शन के लिए अपनी मेडिकल रिपोर्ट हमारी टीम को भेजें।",
+    coordBtn: "समन्वयक से बात करें",
+    services: {
+      A: {
+        name: "द्वितीय चिकित्सा राय (Second Medical Opinion)",
+        bullets: [
+          "सर्जरी से पहले 7 दिनों के भीतर विशेषज्ञ डॉक्टर द्वारा आपके निदान और रिपोर्ट की स्वतंत्र समीक्षा।",
+          "सबसे सुरक्षित उपचार मार्ग चुनने के लिए कई विशेषज्ञों की राय की तुलना करें।",
+        ],
+      },
+      B: {
+        name: "बहु-विषयक टीम (MDT) समन्वय",
+        bullets: [
+          "विभिन्न विभागों के विशेषज्ञ जटिल चिकित्सा मामलों की एक साथ समीक्षा करते हैं।",
+          "एक एकीकृत और सर्वसम्मत नैदानिक उपचार योजना प्रदान की जाती है।",
+        ],
+      },
+      C: {
+        name: "अंतर्राष्ट्रीय चिकित्सक ऑनलाइन परामर्श",
+        bullets: [
+          "चीन के अनुभवी विशेषज्ञ डॉक्टरों के साथ सीधा 1:1 ऑनलाइन वीडियो परामर्श।",
+          "यात्रा करने से पहले रिपोर्ट की समीक्षा करें और स्पष्ट मार्गदर्शन प्राप्त करें।",
+        ],
+      },
+      D: {
+        name: "उपचार अनुकूलन (Treatment Customization)",
+        bullets: [
+          "उपयुक्त विशेषज्ञों, अस्पतालों और उपचार लागत की 360° तुलना।",
+          "चिकित्सीय और आर्थिक दोनों दृष्टि से अनुकूल उपचार योजना।",
+        ],
+      },
+      E: {
+        name: "विशेष उन्नत उपचार (Exclusive Treatment)",
+        bullets: [
+          "स्थानीय रूप से दुर्लभ विशेष चिकित्सा पद्धतियों और उन्नत प्रक्रियाओं तक पहुंच।",
+          "चीन के प्रमुख विशेष नैदानिक केंद्रों के साथ सीधा समन्वय।",
+        ],
+      },
+      F: {
+        name: "अंतर्राष्ट्रीय चिकित्सा पर्यटन",
+        bullets: [
+          "5+ देशों और 14+ विशेषज्ञताओं में संपूर्ण चिकित्सा यात्रा योजना।",
+          "अस्पताल में भर्ती, यात्रा व्यवस्था और उपचार के बाद फॉलो-अप शामिल।",
+        ],
+      },
+      G: {
+        name: "MedTrust टीम त्वरित मूल्यांकन",
+        bullets: [
+          "48–72 घंटों के भीतर आपकी अपलोड की गई मेडिकल रिपोर्ट की त्वरित विशेषज्ञ समीक्षा।",
+          "अगला कदम उठाने से पहले संभावित उपचार विकल्पों की स्पष्ट रूपरेखा।",
+        ],
+      },
+      H: {
+        name: "अंतर्राष्ट्रीय डॉक्टर प्रशिक्षण कार्यक्रम",
+        bullets: [
+          "27+ चिकित्सा विशेषज्ञताओं में व्यावहारिक नैदानिक शिक्षा और विशेषज्ञ मेंटरशिप।",
+          "6-चरणीय आवेदन प्रक्रिया के साथ आधिकारिक समापन प्रमाण पत्र।",
+        ],
+      },
+      I: {
+        name: "चीन में रोगी देखभाल समन्वय",
+        bullets: [
+          "अस्पताल अपॉइंटमेंट, अनुवाद और लॉजिस्टिक्स संभालने के लिए एक समर्पित समन्वयक।",
+          "चीन आगमन से लेकर घर लौटने तक 24/7 निरंतर रोगी सहायता।",
+        ],
+      },
+      J: {
+        name: "अस्पताल रेफरल और उपचार समन्वय",
+        bullets: [
+          "आपके चिकित्सा मामले के अनुसार स्वतंत्र अस्पताल और विशेषज्ञ का चयन।",
+          "8-चरणीय व्यवस्थित नैदानिक रेफरल प्रक्रिया के माध्यम से मार्गदर्शन।",
+        ],
+      },
+      K: {
+        name: "आपातकालीन चिकित्सा सहायता",
+        bullets: [
+          "तत्काल देखभाल की आवश्यकता वाले गंभीर मामलों के लिए 24/7 त्वरित सहायता।",
+          "आपातकालीन अस्पताल प्रवेश, विशेषज्ञ प्रतिक्रिया और निकासी का समन्वय।",
+        ],
+      },
+      L: {
+        name: "चिकित्सा भाषा अनुवाद सेवाएं",
+        bullets: [
+          "प्रमाणित चिकित्सा भाषाविदों द्वारा 4+ भाषाओं में नैदानिक रिकॉर्ड का सटीक अनुवाद।",
+          "अस्पताल में डॉक्टरों के साथ स्पष्ट संवाद के लिए ऑन-साइट चिकित्सा दुभाषिया।",
+        ],
+      },
+      M: {
+        name: "चिकित्सा दस्तावेज़ीकरण और प्रशासनिक सहायता",
+        bullets: [
+          "7-चरणीय चेकलिस्ट के अनुसार आपके संपूर्ण अस्पताल दस्तावेजों की तैयारी।",
+          "समर्पित केस मैनेजर द्वारा प्रबंधन ताकि उपचार बिना देरी के शुरू हो सके।",
+        ],
+      },
+    },
+    footerAbout:
+      "चीन और बांग्लादेश के बीच चिकित्सा प्रौद्योगिकी, नैदानिक अनुसंधान और विश्वसनीय अंतर्राष्ट्रीय रोगी देखभाल को आगे बढ़ाना।",
+    footerOffices: "हमारे कार्यालय",
+    chinaLabel: "चीन कार्यालय:",
+    chinaAddr:
+      "436, बिल्डिंग D, नंबर 48 गाओफू सेंटर, गोंगहे इंडस्ट्रियल रोड, बाओआन, शेन्ज़ेन, ग्वांगडोंग, चीन। पिन कोड: 518000।",
+    dhakaLabel: "ढाका कार्यालय:",
+    dhakaAddr:
+      "रूम नंबर: 4, लेवल 11, मेडोना टावर, 28 मोहाखाली C/A, ढाका, बांग्लादेश, पोस्टल कोड: 1213।",
+    footerPortals: "आधिकारिक पोर्टल",
+    footerReady: "क्या आप शुरू करने के लिए तैयार हैं ?",
+    footerReadySub:
+      "चिकित्सा केस मूल्यांकन, अस्पताल रेफरल या डॉक्टर प्रशिक्षण जानकारी के लिए सीधे हमारी टीम से जुड़ें:",
+    emailPlaceholder: "ईमेल या प्रश्न दर्ज करें",
+    contactBtn: "संपर्क करें",
+    copyright: "कॉपीराइट © स्क्वायर मेड टेक | सर्वाधिकार सुरक्षित",
+    waSupport: "प्रत्यक्ष WhatsApp सहायता",
   },
 };
-
-/* ---------- Official Data ---------- */
-/* 2 Columns × 3 Specialties Each */
-const SPECIALTY_GROUPS = [
-  [
-    "Cardiovascular Medicine",
-    "Ultra-sonography",
-    "Dentistry",
-  ],
-  [
-    "Orthopedic Surgery",
-    "General Practitioners",
-    "Engineering Professionals",
-  ],
-];
 
 const SUBSIDIARIES = [
   {
@@ -111,172 +960,61 @@ const SUBSIDIARIES = [
     id: "medtrust",
     logo: "/logos/square-medtrust.png",
     name: "SQUARE MEDTRUST",
-    desc: "International Patients Care & Doctors Training",
     color: "#8B1E9B",
-    badgeBg: "#F3E1F7",
     cardBg: "linear-gradient(90deg, #FFFFFF 0%, #FAF0FC 62%, #F3D9F9 100%)",
     borderColor: "#D89CE6",
+    boxClass: "h-10 w-44 sm:h-11 sm:w-48",
   },
   {
     num: "02",
     id: "advisory",
     logo: "/logos/square-advisory.png",
     name: "SQUARE ADVISORY",
-    desc: "Professional R&D & Regulatory Advisory",
     color: "#5246D8",
-    badgeBg: "#E9E7FC",
     cardBg: "linear-gradient(90deg, #FFFFFF 0%, #F1F0FE 62%, #E2DFFD 100%)",
     borderColor: "#B3ACF2",
-    crop: true,
+    boxClass: "h-10 w-44 sm:h-11 sm:w-48",
   },
   {
     num: "03",
     id: "jismt",
     logo: "/logos/jismt.png",
     name: "JOURNAL OF INTERNATIONAL SQUARE MEDTECH",
-    desc: "International Peer-Reviewed Journal (jnlsmt.org)",
     color: "#0A84C6",
-    badgeBg: "#E1F2FB",
     cardBg: "linear-gradient(90deg, #FFFFFF 0%, #ECF7FD 62%, #D7EEFA 100%)",
     borderColor: "#8CCDF0",
+    boxClass: "h-10 w-56 sm:h-11 sm:w-[262px]",
+    wideScale: true,
   },
   {
     num: "04",
     id: "great",
     logo: "/logos/great-square.png",
     name: "GREAT SQUARE",
-    desc: "Medical Product Sourcing & Equipment",
     color: "#D9820B",
-    badgeBg: "#FDF1DF",
     cardBg: "linear-gradient(90deg, #FFFFFF 0%, #FEF7EC 62%, #FBE9CE 100%)",
     borderColor: "#F2C685",
+    boxClass: "h-6 w-40 sm:h-7 sm:w-44",
   },
   {
     num: "05",
     id: "edutrust",
     logo: "/logos/square-edutrust.png",
     name: "SQUARE EDUTRUST",
-    desc: "International Education Consultation",
     color: "#62A614",
-    badgeBg: "#ECF7DF",
     cardBg: "linear-gradient(90deg, #FFFFFF 0%, #F4FAEC 62%, #E5F4D4 100%)",
     borderColor: "#B2DC82",
-    crop: true,
+    boxClass: "h-10 w-44 sm:h-11 sm:w-48",
   },
 ];
-/* 5 + 5 + 3 Distribution */
-const SERVICE_COLUMNS = [
-  [
-    {
-      code: "A",
-      name: "Second Medical Opinion",
-      bullets: [
-        "Independent specialist review of your diagnosis and reports within 7 days before surgery.",
-        "Compare multiple expert opinions so you can choose the safest treatment path.",
-      ],
-    },
-    {
-      code: "B",
-      name: "Multidisciplinary Team (MDT) Coordination",
-      bullets: [
-        "Specialists across different departments review complex cases together.",
-        "Delivers one unified, agreed-upon clinical treatment plan.",
-      ],
-    },
-    {
-      code: "C",
-      name: "International Physician Online Consultation",
-      bullets: [
-        "Direct 1:1 online video consultation with experienced physicians in China.",
-        "Review reports and get clear guidance without traveling until you feel ready.",
-      ],
-    },
-    {
-      code: "D",
-      name: "Treatment Customization",
-      bullets: [
-        "360° comparison of suitable specialists, hospitals, and treatment costs.",
-        "Tailored pathways that make both clinical and financial sense.",
-      ],
-    },
-    {
-      code: "E",
-      name: "Exclusive Treatment",
-      bullets: [
-        "Access to specialized therapies and advanced procedures not easily found locally.",
-        "Direct coordination with leading specialty clinical centers in China.",
-      ],
-    },
-  ],
-  [
-    {
-      code: "F",
-      name: "International Medical Tourism",
-      bullets: [
-        "End-to-end medical travel planning across 5+ countries and 14+ specialties.",
-        "Covers hospital admission, travel logistics, and post-treatment follow-up.",
-      ],
-    },
-    {
-      code: "G",
-      name: "MedTrust Team Quick Evaluation",
-      bullets: [
-        "Fast specialist review of your uploaded medical reports within 48–72 hours.",
-        "Clear outline of feasible treatment options before taking your next step.",
-      ],
-    },
-    {
-      code: "H",
-      name: "International Doctors Training Program",
-      bullets: [
-        "Hands-on clinical learning and specialist mentorship across 27+ specialties.",
-        "Structured 6-step application process with an official Certificate of Completion.",
-      ],
-    },
-    {
-      code: "I",
-      name: "Patient Care Coordination In China",
-      bullets: [
-        "One dedicated coordinator managing hospital appointments, translation, and logistics.",
-        "Continuous 24/7 patient support from arrival in China until you return home.",
-      ],
-    },
-    {
-      code: "J",
-      name: "Hospital Referral & Treatment Coordination",
-      bullets: [
-        "Independent hospital and specialist matching tailored strictly to your medical case.",
-        "Guided through an organized 8-step clinical referral process.",
-      ],
-    },
-  ],
-  [
-    {
-      code: "K",
-      name: "Emergency Medical Assistance",
-      bullets: [
-        "24/7 rapid crisis intervention for urgent medical cases requiring immediate care.",
-        "Coordinates emergency hospital admission, specialist response, and evacuation.",
-      ],
-    },
-    {
-      code: "L",
-      name: "Medical Language Translation Services",
-      bullets: [
-        "Certified medical linguists translating clinical records accurately across 4+ languages.",
-        "On-site medical interpreters ensuring nothing is lost between you and your doctors.",
-      ],
-    },
-    {
-      code: "M",
-      name: "Medical Documentation & Administrative",
-      bullets: [
-        "7-step documentation checklist preparing your complete hospital dossier.",
-        "Handled by a dedicated case manager so treatment begins without delay.",
-      ],
-    },
-  ],
+
+/* 5 + 5 + 3 Service Column Keys */
+const SERVICE_COLUMN_CODES = [
+  ["A", "B", "C", "D", "E"],
+  ["F", "G", "H", "I", "J"],
+  ["K", "L", "M"],
 ];
+
 /* ---------- Helpers ---------- */
 function useInView(ref, threshold = 0.12) {
   const [v, setV] = useState(false);
@@ -298,8 +1036,71 @@ function useInView(ref, threshold = 0.12) {
   return v;
 }
 
+/* Automatically Trims Transparent Padding Around Any Logo PNG so Every Logo Renders Large & Equal-Sized */
+function AutoTrimmedLogo({ src, alt, boxClass, wideScale = false }) {
+  const [trimmedSrc, setTrimmedSrc] = useState(src);
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = src;
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let minX = w,
+          minY = h,
+          maxX = 0,
+          maxY = 0;
+        let found = false;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const alpha = data[(y * w + x) * 4 + 3];
+            if (alpha > 12) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+              found = true;
+            }
+          }
+        }
+
+        if (found && maxX > minX && maxY > minY) {
+          const trimW = maxX - minX + 1;
+          const trimH = maxY - minY + 1;
+          const out = document.createElement("canvas");
+          out.width = trimW;
+          out.height = trimH;
+          out.getContext("2d").drawImage(canvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
+          setTrimmedSrc(out.toDataURL("image/png"));
+        }
+      } catch {
+        // Fallback to raw src
+      }
+    };
+  }, [src]);
+
+  return (
+    <div className={`flex shrink-0 items-center justify-center overflow-hidden ${boxClass}`}>
+      <img
+        src={trimmedSrc}
+        alt={alt}
+        className={`max-h-full w-full object-contain ${wideScale ? "scale-y-125" : ""}`}
+      />
+    </div>
+  );
+}
+
 /* Preserves Original Burgundy/Red Plus Icon on "H" while Converting Dark Navy Text to Pure White */
-function SquareMedtechNavbarLogo({ className = "h-8 w-auto sm:h-9" }) {
+function SquareMedtechNavbarLogo({ className = "h-7 w-auto sm:h-8" }) {
   const [processedSrc, setProcessedSrc] = useState("/logos/square-medtech.png");
 
   useEffect(() => {
@@ -333,7 +1134,7 @@ function SquareMedtechNavbarLogo({ className = "h-8 w-auto sm:h-9" }) {
         ctx.putImageData(imgData, 0, 0);
         setProcessedSrc(canvas.toDataURL("image/png"));
       } catch {
-        // Fallback to original if canvas is blocked
+        // Fallback to original
       }
     };
   }, []);
@@ -341,7 +1142,7 @@ function SquareMedtechNavbarLogo({ className = "h-8 w-auto sm:h-9" }) {
   return <img src={processedSrc} alt="SQUARE MEDTECH" className={`${className} object-contain`} />;
 }
 
-/* Double-Beat Heartbeat ECG Section Divider (2 Distinct Cardiac Pulses) */
+/* Double-Beat Heartbeat ECG Section Divider */
 function HeartbeatDivider({ bg = "bg-white" }) {
   return (
     <div className={`relative flex h-9 w-full items-center justify-center overflow-hidden ${bg}`} aria-hidden="true">
@@ -361,25 +1162,6 @@ function HeartbeatDivider({ bg = "bg-white" }) {
   );
 }
 
-function SubsidiaryLogo({ item }) {
-  if (item.crop) {
-    return (
-      <div className="relative h-10 w-44 shrink-0 overflow-hidden sm:h-11 sm:w-52">
-        <img
-          src={item.logo}
-          alt={item.name}
-          className="absolute left-0 top-1/2 w-full -translate-y-1/2 object-contain"
-        />
-      </div>
-    );
-  }
-  return (
-    <div className="flex h-10 w-44 shrink-0 items-center sm:h-11 sm:w-52">
-      <img src={item.logo} alt={item.name} className="max-h-full max-w-full object-contain" />
-    </div>
-  );
-}
-
 function WaGlyph({ size = 30 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -387,19 +1169,20 @@ function WaGlyph({ size = 30 }) {
     </svg>
   );
 }
-/* ---------- 1. Official Website Navbar (Compact Single-Line Links + Right-Aligned Language Switcher Only) & Hero ---------- */
-function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
+
+/* ---------- 1. Official Website Navbar & Hero ---------- */
+function NavbarAndHero({ lang, setLang, t, onNavigate }) {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [langMenu, setLangMenu] = useState(false);
 
   const navItems = [
-    { label: "Home", target: "top", active: true },
-    { label: "About Us", target: "team" },
-    { label: "Services", target: "services", dropdown: true },
-    { label: "Treatments", target: "services" },
-    { label: "Stories", target: "ecosystem", dropdown: true },
-    { label: "Partners", target: "ecosystem", dropdown: true },
-    { label: "Blogs", target: "footer" },
+    { label: t.nav.home, target: "top", active: true },
+    { label: t.nav.about, target: "team" },
+    { label: t.nav.services, target: "services", dropdown: true },
+    { label: t.nav.treatments, target: "services" },
+    { label: t.nav.stories, target: "ecosystem", dropdown: true },
+    { label: t.nav.partners, target: "ecosystem", dropdown: true },
+    { label: t.nav.blogs, target: "footer" },
   ];
 
   const activeLangObj = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
@@ -408,7 +1191,6 @@ function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
     <header id="top" className="relative bg-[#0B2249] text-white">
       <nav className="sticky top-0 z-40 border-b border-white/10 bg-[#0B2249]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8">
-          {/* Left: Preserved Red-Accent Logo + Compact Single-Line Menu Links */}
           <div className="flex items-center gap-6 lg:gap-8">
             <a
               href="#top"
@@ -422,8 +1204,8 @@ function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
             </a>
 
             <ul className="hidden items-center gap-5 lg:flex">
-              {navItems.map((item) => (
-                <li key={item.label} className="shrink-0">
+              {navItems.map((item, i) => (
+                <li key={i} className="shrink-0">
                   <button
                     type="button"
                     onClick={() => onNavigate(item.target)}
@@ -443,7 +1225,6 @@ function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
             </ul>
           </div>
 
-          {/* Right: Multi-Language Switcher Only (No "Need help?" Block) */}
           <div className="relative flex items-center gap-2.5">
             <div className="relative">
               <button
@@ -510,8 +1291,8 @@ function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
         {mobileMenu && (
           <div className="border-t border-white/10 bg-[#081A38] px-4 py-3 lg:hidden">
             <ul className="grid grid-cols-2 gap-2">
-              {navItems.map((item) => (
-                <li key={item.label}>
+              {navItems.map((item, i) => (
+                <li key={i}>
                   <button
                     type="button"
                     onClick={() => {
@@ -533,10 +1314,10 @@ function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
       <div className="bg-[#0B2249] px-4 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[40px]">
-            {copy.heroTitle}
+            {t.heroTitle}
           </h1>
           <p className="mx-auto mt-2.5 max-w-2xl text-xs font-medium leading-relaxed text-slate-200 sm:text-sm">
-            {copy.heroSub}
+            {t.heroSub}
           </p>
         </div>
       </div>
@@ -544,8 +1325,8 @@ function NavbarAndHero({ lang, setLang, copy, onNavigate }) {
   );
 }
 
-/* ---------- 2. Clinical & Engineering Foundation (2 Columns × 3 Specialties + Right Clinical Photo) ---------- */
-function TeamFoundationSection({ copy }) {
+/* ---------- 2. Clinical & Engineering Foundation ---------- */
+function TeamFoundationSection({ t }) {
   const ref = useRef(null);
   const inView = useInView(ref, 0.12);
   const [imgSrc, setImgSrc] = useState("/logos/img3.png");
@@ -561,18 +1342,17 @@ function TeamFoundationSection({ copy }) {
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.35fr_0.95fr] lg:gap-8">
           <div>
             <span className="inline-block rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
-              {copy.teamBadge}
+              {t.teamBadge}
             </span>
             <h2 className="mt-2 text-xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl">
-              {copy.teamTitle}
+              {t.teamTitle}
             </h2>
             <p className="mt-2 text-sm font-medium leading-relaxed text-[#334155] sm:text-[15px]">
-              SQUARE MEDTECH is built by a team of trained healthcare professionals and engineers working together to advance practical MedTech development and clinical care:
+              {t.teamIntro}
             </p>
 
-            {/* 2 Columns × 3 Specialties Each */}
             <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              {SPECIALTY_GROUPS.map((group, colIdx) => (
+              {t.specialties.map((group, colIdx) => (
                 <div
                   key={colIdx}
                   style={{ animationDelay: `${colIdx * 120}ms` }}
@@ -598,11 +1378,10 @@ function TeamFoundationSection({ copy }) {
             </div>
 
             <p className="mt-4 text-xs font-medium leading-relaxed text-[#334155] sm:text-sm">
-              Together, our team combines hands-on experience in clinical research, regulatory affairs, medical data management, and direct patient care—focusing on continuous improvement and real-world medical solutions.
+              {t.teamClosing}
             </p>
           </div>
 
-          {/* Right Side: Clinical Team Photo (/logos/img3) */}
           <div
             style={{ animationDelay: "180ms" }}
             className={`${inView ? "soft-slide-up" : "opacity-0"} relative`}
@@ -622,8 +1401,8 @@ function TeamFoundationSection({ copy }) {
   );
 }
 
-/* ---------- 3. Ecosystem Radial Orbit Diagram (Exact Arc-Seated Nodes + Compact Color-Tinted Capsules) ---------- */
-function EcosystemOrbitDiagram({ copy }) {
+/* ---------- 3. Ecosystem Radial Orbit Diagram (Equal-Sized Large Logos + Mobile Center Alignment) ---------- */
+function EcosystemOrbitDiagram({ t }) {
   const ref = useRef(null);
   const inView = useInView(ref, 0.14);
   const [step, setStep] = useState(0);
@@ -651,21 +1430,6 @@ function EcosystemOrbitDiagram({ copy }) {
     setTimeout(() => setStep(5), 2120);
   };
 
-  /* Exact True Convex Arc Geometry:
-     Circle Center = (-135, 215), Radius = 215
-     Arc starts at y=25 (x = -135 + sqrt(215^2 - 190^2) = -135 + 100.6 = -34.4 -> clipped cleanly at x=12, y=60)
-     Let's use Center = (-125, 215), Radius = 215:
-     y=25  => x = -125 + sqrt(215^2 - 190^2) = -125 + 100.6 = -24.4 (starts cleanly behind hub circle!)
-     y=45  => x = -125 + sqrt(215^2 - 170^2) = -125 + 131.6 = 6.6  (use x=26 with Center=-105, R=215!)
-     With Center = (-105, 215), Radius = 215:
-     y=15  => x = -105 + sqrt(215^2 - 200^2) = -105 + 78.9 = -26.1
-     y=45  => x = -105 + sqrt(215^2 - 170^2) = -105 + 131.6 = 26.6
-     y=130 => x = -105 + sqrt(215^2 - 85^2)  = -105 + 197.5 = 92.5
-     y=215 => x = -105 + 215                  = 110.0
-     y=300 => x = 92.5
-     y=385 => x = 26.6
-     y=415 => x = -26.1
-     Every single circle node sits 100% ON the curved arc line! */
   const orbitBranches = [
     { y: 45, xStart: 26.6, yEnd: 42, color: "#8B1E9B" },
     { y: 130, xStart: 92.5, yEnd: 128, color: "#5246D8" },
@@ -680,13 +1444,13 @@ function EcosystemOrbitDiagram({ copy }) {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="inline-block rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
-              {copy.ecoBadge}
+              {t.ecoBadge}
             </span>
             <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl">
-              {copy.ecoTitle}
+              {t.ecoTitle}
             </h2>
             <p className="mt-1 text-xs font-medium text-[#334155] sm:text-sm">
-              SQUARE MEDTECH delivers specialized healthcare, research, and sourcing services through five dedicated subsidiaries:
+              {t.ecoSub}
             </p>
           </div>
 
@@ -699,12 +1463,12 @@ function EcosystemOrbitDiagram({ copy }) {
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
               <path d="M3 3v5h5" />
             </svg>
-            Replay Orbit Flow
+            {t.replayOrbit}
           </button>
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-center gap-6 lg:flex-row lg:items-center lg:gap-0">
-          {/* Left: Central Hub Circle + Exact Tangent Orbit Arc */}
+          {/* Left: Central Hub Circle + Orbit Arc */}
           <div className="relative flex shrink-0 items-center justify-center">
             <div className="relative z-10 grid h-48 w-48 place-items-center rounded-full border-2 border-[#E2E8F0] bg-white p-5 shadow-[0_18px_40px_-16px_rgba(11,34,73,0.22)] sm:h-56 sm:w-56">
               <svg viewBox="0 0 220 220" className="pointer-events-none absolute -inset-3 h-[calc(100%+24px)] w-[calc(100%+24px)]">
@@ -743,7 +1507,7 @@ function EcosystemOrbitDiagram({ copy }) {
 
               <div className="flex flex-col items-center text-center">
                 <span className="mb-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#1557C0]">
-                  Parent Hub
+                  {t.parentHub}
                 </span>
                 <img
                   src="/logos/square-medtech.png"
@@ -751,12 +1515,11 @@ function EcosystemOrbitDiagram({ copy }) {
                   className="w-36 sm:w-44 object-contain"
                 />
                 <span className="mt-2 text-[11px] font-semibold leading-tight text-[#475569]">
-                  MedTech R&amp;D &amp; Healthcare Hub
+                  {t.parentHubSub}
                 </span>
               </div>
             </div>
 
-            {/* Desktop Orbit Arc & 5 Dead-Center Arc Nodes (Center=(-105, 215), R=215) */}
             <svg
               viewBox="0 0 155 430"
               className="-ml-6 hidden h-[430px] w-[155px] shrink-0 lg:block"
@@ -802,8 +1565,8 @@ function EcosystemOrbitDiagram({ copy }) {
             </svg>
           </div>
 
-          {/* Right: 5 Compact, Distinctly Color-Tinted Pill Capsules (Tight Spacing After Logo) */}
-          <div className="flex w-full max-w-2xl flex-col gap-3">
+          {/* Right: 5 Equal-Proportioned Logos + Perfectly Aligned Descriptions */}
+          <div className="flex w-full max-w-[690px] flex-col gap-3">
             {SUBSIDIARIES.map((sub, idx) => {
               const visible = idx < step;
               return (
@@ -818,26 +1581,32 @@ function EcosystemOrbitDiagram({ copy }) {
                     borderLeftColor: sub.color,
                     transition: "opacity 480ms ease, transform 560ms cubic-bezier(.22,1.25,.36,1)",
                   }}
-                  className="flex flex-col gap-2 rounded-full border border-l-[6px] px-4 py-2.5 shadow-[0_8px_20px_-14px_rgba(11,34,73,0.18)] sm:flex-row sm:items-center sm:gap-3.5 sm:px-5"
+                  className="flex flex-col items-center gap-2 rounded-3xl border border-l-[6px] px-3.5 py-3 text-center shadow-[0_8px_20px_-14px_rgba(11,34,73,0.18)] sm:flex-row sm:items-center sm:gap-3 sm:rounded-full sm:pl-2.5 sm:pr-5 sm:py-2.5 sm:text-left"
                 >
-                  <div className="flex items-center gap-3">
+                  {/* Fixed-Width Left Column on Desktop so Every Right Description Starts at the Exact Same X-Axis */}
+                  <div className="flex items-center justify-center gap-2.5 sm:w-[318px] sm:shrink-0 sm:justify-start">
                     <span
                       style={{ backgroundColor: sub.color, color: "#FFFFFF" }}
                       className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-extrabold shadow-2xs"
                     >
                       {sub.num}
                     </span>
-                    <SubsidiaryLogo item={sub} />
+                    <AutoTrimmedLogo
+                      src={sub.logo}
+                      alt={sub.name}
+                      boxClass={sub.boxClass}
+                      wideScale={sub.wideScale}
+                    />
                   </div>
 
-                  {/* Tightly Adjacent Single-Line Description (No Excessive Gap) */}
-                  <div className="flex items-center gap-2 sm:border-l sm:border-slate-300/70 sm:pl-3.5">
+                  {/* Vertically Aligned Description Across All 5 Bars */}
+                  <div className="flex w-full items-center justify-center gap-2 border-t border-slate-300/60 pt-1.5 sm:w-auto sm:justify-start sm:border-l sm:border-t-0 sm:border-slate-300/80 sm:pl-3.5 sm:pt-0">
                     <span
                       style={{ backgroundColor: sub.color }}
-                      className="hidden h-1.5 w-1.5 shrink-0 rounded-full sm:inline-block"
+                      className="h-1.5 w-1.5 shrink-0 rounded-full"
                     />
-                    <p className="text-xs font-extrabold text-[#0B2249] sm:whitespace-nowrap sm:text-[13px]">
-                      {sub.desc}
+                    <p className="text-center text-xs font-extrabold leading-snug text-[#0B2249] sm:text-left sm:text-[12.5px]">
+                      {t.subDesc[sub.id]}
                     </p>
                   </div>
                 </div>
@@ -849,20 +1618,21 @@ function EcosystemOrbitDiagram({ copy }) {
     </section>
   );
 }
+
 /* ---------- 4. SQUARE MEDTRUST Two Core Wing Cards ---------- */
-function MedtrustCoreWings({ copy, onExploreCare }) {
+function MedtrustCoreWings({ t, onExploreCare }) {
   return (
     <section className="bg-white px-4 py-8 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-center text-center">
           <span className="inline-block rounded-full bg-[#EFF6FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
-            {copy.wingsBadge}
+            {t.wingsBadge}
           </span>
           <h2 className="mt-2 text-xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl">
-            {copy.wingsTitle}
+            {t.wingsTitle}
           </h2>
           <p className="mt-1.5 max-w-2xl text-xs font-medium text-[#475569] sm:text-sm">
-            SQUARE MEDTRUST operates as a patient- and doctor-centric clinical subsidiary focused on two primary pillars:
+            {t.wingsSub}
           </p>
         </div>
 
@@ -878,15 +1648,15 @@ function MedtrustCoreWings({ copy, onExploreCare }) {
               </div>
               <div>
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">
-                  Wing 01 • Patient Care
+                  {t.wing1Tag}
                 </span>
                 <h3 className="mt-1 text-lg font-extrabold sm:text-xl">
-                  International Patients Care
+                  {t.wing1Title}
                 </h3>
                 <ul className="mt-2.5 space-y-1.5 text-xs font-medium leading-relaxed text-white/95 sm:text-sm">
-                  <li>• Second Medical Opinions &amp; MDT Board Reviews</li>
-                  <li>• Online Physician Consultations &amp; Treatment Customization</li>
-                  <li>• End-to-End Hospital Referral &amp; Care Coordination in China</li>
+                  {t.wing1Bullets.map((b, i) => (
+                    <li key={i}>• {b}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -897,7 +1667,7 @@ function MedtrustCoreWings({ copy, onExploreCare }) {
                 onClick={onExploreCare}
                 className="touch-manipulation inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#1557C0] shadow-xs transition hover:bg-sky-50"
               >
-                View 13 Care Services
+                {t.wing1Btn}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M12 5v14M5 12l7 7 7-7" />
                 </svg>
@@ -916,15 +1686,15 @@ function MedtrustCoreWings({ copy, onExploreCare }) {
               </div>
               <div>
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-100">
-                  Wing 02 • Medical Fellowship
+                  {t.wing2Tag}
                 </span>
                 <h3 className="mt-1 text-lg font-extrabold sm:text-xl">
-                  International Doctors Training
+                  {t.wing2Title}
                 </h3>
                 <ul className="mt-2.5 space-y-1.5 text-xs font-medium leading-relaxed text-white/95 sm:text-sm">
-                  <li>• Clinical Mentorship &amp; Hands-On Hospital Exposure in China</li>
-                  <li>• 27+ Medical Specialties Covered with Structured 6-Step Entry</li>
-                  <li>• Official Certificate of Completion for Visiting Physicians</li>
+                  {t.wing2Bullets.map((b, i) => (
+                    <li key={i}>• {b}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -936,7 +1706,7 @@ function MedtrustCoreWings({ copy, onExploreCare }) {
                 rel="noreferrer"
                 className="touch-manipulation inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#0E8388] shadow-xs transition hover:bg-teal-50"
               >
-                Inquire Training Program
+                {t.wing2Btn}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
@@ -950,7 +1720,7 @@ function MedtrustCoreWings({ copy, onExploreCare }) {
 }
 
 /* ---------- 5. International Patients Care Services (5 + 5 + 3 & 1 Double-Row Card) ---------- */
-function ServicesFaqSection({ copy }) {
+function ServicesFaqSection({ t }) {
   const [openCode, setOpenCode] = useState("");
 
   const toggleItem = (code) => {
@@ -960,29 +1730,28 @@ function ServicesFaqSection({ copy }) {
   return (
     <section id="services" className="bg-[#F8FAFC] px-4 py-8 sm:px-8 sm:py-11" style={{ scrollMarginTop: 64 }}>
       <div className="mx-auto max-w-6xl">
-        {/* Main Focus Section Title */}
         <div className="mb-6 flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#1557C0]">
             <span className="h-2 w-2 rounded-full bg-[#1557C0]" />
-            {copy.careBadge}
+            {t.careBadge}
           </span>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B2249] sm:text-3xl lg:text-[34px]">
-            {copy.careTitle}
+            {t.careTitle}
           </h2>
           <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-[#475569] sm:text-sm">
-            {copy.careSub}
+            {t.careSub}
           </p>
         </div>
 
-        {/* 3 Columns: Col 1 (5 Bars) | Col 2 (5 Bars) | Col 3 (3 Bars + 1 Single Card Spanning 2 Rows) */}
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:items-start">
-          {SERVICE_COLUMNS.map((colServices, colIdx) => (
+          {SERVICE_COLUMN_CODES.map((colCodes, colIdx) => (
             <div key={colIdx} className="flex flex-col gap-3">
-              {colServices.map((srv) => {
-                const isOpen = openCode === srv.code;
+              {colCodes.map((code) => {
+                const srv = t.services[code];
+                const isOpen = openCode === code;
                 return (
                   <div
-                    key={srv.code}
+                    key={code}
                     className={`rounded-xl border bg-white transition-all duration-200 ${
                       isOpen
                         ? "border-[#1557C0] shadow-[0_10px_24px_-14px_rgba(21,87,192,0.35)]"
@@ -991,13 +1760,13 @@ function ServicesFaqSection({ copy }) {
                   >
                     <button
                       type="button"
-                      onClick={() => toggleItem(srv.code)}
+                      onClick={() => toggleItem(code)}
                       aria-expanded={isOpen}
                       className="touch-manipulation flex min-h-[68px] w-full items-center justify-between gap-3 px-4 py-2.5 text-left focus:outline-none"
                     >
                       <div className="flex items-center gap-2.5">
                         <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[#EFF6FF] text-[11px] font-extrabold text-[#1557C0]">
-                          {srv.code}
+                          {code}
                         </span>
                         <span className="line-clamp-2 text-[13px] font-extrabold leading-snug text-[#0B2249] sm:text-sm">
                           {srv.name}
@@ -1024,8 +1793,8 @@ function ServicesFaqSection({ copy }) {
                       <div className="overflow-hidden">
                         <div className="border-t border-[#F1F5F9] px-4 pb-3.5 pt-2.5">
                           <ul className="space-y-1.5 text-xs font-medium leading-relaxed text-[#334155]">
-                            {srv.bullets.map((b) => (
-                              <li key={b} className="flex items-start gap-2">
+                            {srv.bullets.map((b, idx) => (
+                              <li key={idx} className="flex items-start gap-2">
                                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1557C0]" />
                                 <span>{b}</span>
                               </li>
@@ -1039,7 +1808,7 @@ function ServicesFaqSection({ copy }) {
                               rel="noreferrer"
                               className="text-[11px] font-bold text-[#475569] hover:text-[#1557C0]"
                             >
-                              Ask on WhatsApp
+                              {t.askWa}
                             </a>
 
                             <button
@@ -1047,7 +1816,7 @@ function ServicesFaqSection({ copy }) {
                               onClick={() => {}}
                               className="inline-flex items-center gap-1 text-xs font-extrabold text-[#1557C0] hover:underline"
                             >
-                              Read More
+                              {t.readMore}
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                 <path d="M5 12h14M12 5l7 7-7 7" />
                               </svg>
@@ -1060,21 +1829,20 @@ function ServicesFaqSection({ copy }) {
                 );
               })}
 
-              {/* Single Double-Row Action Card in Col 3 (Exact 148px Height = 2 Service Bars + Gap) */}
               {colIdx === 2 && (
                 <div className="flex min-h-[148px] flex-col justify-between rounded-xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] to-[#F0FDFA] p-4 shadow-[0_8px_20px_-14px_rgba(21,87,192,0.2)]">
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0B2249]">
                         <span className="h-2 w-2 rounded-full bg-[#25D366]" />
-                        Direct Case Coordination
+                        {t.coordTitle}
                       </span>
                       <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#1557C0]">
-                        48–72h Review
+                        {t.coordBadge}
                       </span>
                     </div>
                     <p className="mt-2 text-xs font-medium leading-relaxed text-[#334155]">
-                      Not sure which service fits your case? Share your medical reports with our clinical team for personalized guidance.
+                      {t.coordDesc}
                     </p>
                   </div>
 
@@ -1085,7 +1853,7 @@ function ServicesFaqSection({ copy }) {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#1557C0] px-4 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0B2249]"
                     >
-                      Consult Coordinator
+                      {t.coordBtn}
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <path d="M5 12h14M12 5l7 7-7 7" />
                       </svg>
@@ -1101,8 +1869,8 @@ function ServicesFaqSection({ copy }) {
   );
 }
 
-/* ---------- 6. Official Website Footer (Concentric Arcs + Preserved Red-Accent White Logo) ---------- */
-function OfficialFooter() {
+/* ---------- 6. Official Website Footer ---------- */
+function OfficialFooter({ t }) {
   const [emailInput, setEmailInput] = useState("");
 
   return (
@@ -1134,12 +1902,12 @@ function OfficialFooter() {
               SQUARE MEDICAL TECHNOLOGY (SHENZHEN) CO., LTD
             </p>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              Advancing medical technology, clinical research, and trusted international patient care between China and Bangladesh.
+              {t.footerAbout}
             </p>
           </div>
 
           <div>
-            <h3 className="text-base font-extrabold text-white">Our Offices</h3>
+            <h3 className="text-base font-extrabold text-white">{t.footerOffices}</h3>
             <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-slate-200">
               <li className="flex items-center gap-2.5">
                 <span className="text-sky-400">📞</span>
@@ -1156,20 +1924,20 @@ function OfficialFooter() {
               <li className="flex items-start gap-2.5">
                 <span className="mt-0.5 text-sky-400">📍</span>
                 <span>
-                  <strong className="text-white">China:</strong> 436, Building D, No. 48 Gaofu Center, Gonghe Industrial Road, Bao'an, Shenzhen, Guangdong, China. ZIP Code: 518000.
+                  <strong className="text-white">{t.chinaLabel}</strong> {t.chinaAddr}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="mt-0.5 text-sky-400">📍</span>
                 <span>
-                  <strong className="text-white">Dhaka:</strong> Room No: 4, Level 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Postal Code: 1213.
+                  <strong className="text-white">{t.dhakaLabel}</strong> {t.dhakaAddr}
                 </span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-base font-extrabold text-white">Official Portals</h3>
+            <h3 className="text-base font-extrabold text-white">{t.footerPortals}</h3>
             <ul className="mt-3.5 space-y-2.5 text-xs font-bold text-slate-200">
               <li>
                 <a href="https://www.squaremedtech.com" target="_blank" rel="noreferrer" className="hover:text-sky-300 hover:underline">
@@ -1190,16 +1958,16 @@ function OfficialFooter() {
           </div>
 
           <div>
-            <h3 className="text-base font-extrabold text-white">Are You Ready To Start ?</h3>
+            <h3 className="text-base font-extrabold text-white">{t.footerReady}</h3>
             <p className="mt-3 text-xs leading-relaxed text-slate-200">
-              For medical case evaluations, hospital referrals, or doctor training inquiries, connect with our team directly:
+              {t.footerReadySub}
             </p>
             <div className="mt-4 flex items-center rounded-full border border-white/25 bg-white/5 p-1">
               <input
                 type="email"
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                placeholder="Enter Email or Inquiry"
+                placeholder={t.emailPlaceholder}
                 className="w-full bg-transparent px-3.5 py-1.5 text-xs text-white placeholder-slate-300 focus:outline-none"
               />
               <a
@@ -1212,7 +1980,7 @@ function OfficialFooter() {
                 rel="noreferrer"
                 className="shrink-0 rounded-full bg-[#1557C0] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-sky-500"
               >
-                Contact Us
+                {t.contactBtn}
               </a>
             </div>
           </div>
@@ -1221,9 +1989,9 @@ function OfficialFooter() {
 
       <div className="relative border-t border-white/10 bg-[#081A38] px-4 py-3.5 text-xs text-slate-300 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
-          <span>Copyright © Square Med Tech | All Rights Reserved</span>
+          <span>{t.copyright}</span>
           <a href={WA} target="_blank" rel="noreferrer" className="font-bold text-sky-300 hover:underline">
-            Direct WhatsApp Support
+            {t.waSupport}
           </a>
         </div>
       </div>
@@ -1234,7 +2002,7 @@ function OfficialFooter() {
 /* ---------- Main App ---------- */
 export default function App() {
   const [lang, setLang] = useState("EN");
-  const copy = UI_COPY[lang] || UI_COPY.EN;
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.EN;
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -1268,15 +2036,15 @@ export default function App() {
         }
       `}</style>
 
-      <NavbarAndHero lang={lang} setLang={setLang} copy={copy} onNavigate={scrollToSection} />
-      <TeamFoundationSection copy={copy} />
+      <NavbarAndHero lang={lang} setLang={setLang} t={t} onNavigate={scrollToSection} />
+      <TeamFoundationSection t={t} />
       <HeartbeatDivider bg="bg-white" />
-      <EcosystemOrbitDiagram copy={copy} />
+      <EcosystemOrbitDiagram t={t} />
       <HeartbeatDivider bg="bg-[#F8FAFC]" />
-      <MedtrustCoreWings copy={copy} onExploreCare={() => scrollToSection("services")} />
+      <MedtrustCoreWings t={t} onExploreCare={() => scrollToSection("services")} />
       <HeartbeatDivider bg="bg-white" />
-      <ServicesFaqSection copy={copy} />
-      <OfficialFooter />
+      <ServicesFaqSection t={t} />
+      <OfficialFooter t={t} />
 
       <a
         href={WA}
