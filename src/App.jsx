@@ -3,13 +3,16 @@ import { useEffect, useRef, useState } from "react";
 const WA = "https://wa.me/8619811976744";
 const wa = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 
-/* ---------- Complete Top-to-Bottom Translations (EN, BN, ZH, ID, HI) ---------- */
+/* ---------- Complete Top-to-Bottom Translations (EN, BN, ZH, ID, HI, RU, FR, AR) ---------- */
 const LANGUAGES = [
   { code: "EN", label: "English", short: "EN" },
   { code: "BN", label: "বাংলা", short: "বাংলা" },
   { code: "ZH", label: "中文 (简体)", short: "中文" },
   { code: "ID", label: "Indonesia", short: "ID" },
   { code: "HI", label: "हिन्दी", short: "हिन्दी" },
+  { code: "RU", label: "Русский", short: "RU" },
+  { code: "FR", label: "Français", short: "FR" },
+  { code: "AR", label: "العربية", short: "AR" },
 ];
 
 const TRANSLATIONS = {
@@ -191,7 +194,7 @@ const TRANSLATIONS = {
     dhakaLabel: "Dhaka:",
     dhakaAddr:
       "Room No: 4, Level 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Postal Code: 1213.",
-    footerPortals: "Official Portals",
+    footerWebsites: "Official Websites",
     footerReady: "Are You Ready To Start ?",
     footerReadySub:
       "For medical case evaluations, hospital referrals, or doctor training inquiries, connect with our team directly:",
@@ -211,51 +214,51 @@ const TRANSLATIONS = {
       partners: "পার্টনার",
       blogs: "ব্লগ",
     },
-    heroTitle: "আধুনিক মেডিকেল উদ্ভাবন ও বিশ্বমানের চিকিৎসাসেবায় আস্থার প্রতীক",
+    heroTitle: "আধুনিক মেডিকেল উদ্ভাবন ও বিশ্বমানের চিকিৎসাসেবায় আস্থার প্রতীক",
     heroSub:
-      "অভিজ্ঞ চিকিৎসক, বায়োমেডিকেল ইঞ্জিনিয়ার এবং শীর্ষস্থানীয় হাসপাতালের সমন্বয়ে নির্ভরযোগ্য চিকিৎসাসেবা ও ক্লিনিক্যাল গবেষণা।",
+      "অভিজ্ঞ চিকিৎসক, বায়োমেডিকেল ইঞ্জিনিয়ার এবং শীর্ষস্থানীয় হাসপাতালের সমন্বয়ে নির্ভরযোগ্য চিকিৎসাসেবা ও ক্লিনিক্যাল গবেষণা।",
     teamBadge: "আমাদের মাল্টিডিসিপ্লিনারি টিম",
-    teamTitle: "ক্লিনিক্যাল ও ইঞ্জিনিয়ারিং ফাউন্ডেশন",
+    teamTitle: "ক্লিনিক্যাল ও ইঞ্জিনিয়ারিং ফাউন্ডেশন",
     teamIntro:
-      "স্কয়ার মেডটেক প্রশিক্ষিত চিকিৎসক ও বায়োমেডিকেল ইঞ্জিনিয়ারদের সমন্বয়ে গঠিত একটি দল, যারা বাস্তবমুখী মেডিকেল প্রযুক্তি ও উন্নত চিকিৎসাসেবা নিশ্চিতে কাজ করছে:",
+      "স্কয়ার মেডটেক প্রশিক্ষিত চিকিৎসক ও বায়োমেডিকেল ইঞ্জিনিয়ারদের সমন্বয়ে গঠিত একটি দল, যারা বাস্তবমুখী মেডিকেল প্রযুক্তি ও উন্নত চিকিৎসাসেবা নিশ্চিতে কাজ করছে:",
     teamClosing:
-      "আমাদের টিমের ক্লিনিক্যাল গবেষণা, রেগুলেটরি অ্যাফেয়ার্স, মেডিকেল ডেটা ম্যানেজমেন্ট এবং সরাসরি রোগী পরিচর্যার সম্মিলিত অভিজ্ঞতা বিশ্বমানের চিকিৎসা সমাধানে ভূমিকা রাখছে।",
+      "আমাদের টিমের ক্লিনিক্যাল গবেষণা, রেগুলেটরি অ্যাফেয়ার্স, মেডিকেল ডেটা ম্যানেজমেন্ট এবং সরাসরি রোগী পরিচর্যার সম্মিলিত অভিজ্ঞতা বিশ্বমানের চিকিৎসা সমাধানে ভূমিকা রাখছে।",
     specialties: [
       [
-        "কার্ডিওভাসকুলার মেডিসিন (ক্যাথ-ল্যাব বিশেষায়িত)",
+        "কার্ডিওভাসকুলার মেডিসিন",
         "আল্ট্রা-সোনোগ্রাফি",
         "ডেন্টিস্ট্রি (দন্ত চিকিৎসা)",
       ],
       [
         "অর্থোপেডিক সার্জারি",
         "জেনারেল প্র্যাকটিশনারস",
-        "ইঞ্জিনিয়ারিং প্রফেশনালস",
+        "ইঞ্জিনিয়ারিং প্রফেশনালস",
       ],
     ],
     ecoBadge: "মেডিকেল ইকোসিস্টেম",
     ecoTitle: "মাল্টিডিসিপ্লিনারি মেডিকেল ইকোসিস্টেম",
     ecoSub:
-      "স্কয়ার মেডটেক পাঁচটি বিশেষায়িত সহযোগী প্রতিষ্ঠানের মাধ্যমে চিকিৎসাসেবা, গবেষণা ও মেডিকেল সোর্সিং পরিচালনা করে:",
-    replayOrbit: "অরবিট ফ্লো পুনরায় দেখুন",
+      "স্কয়ার মেডটেক পাঁচটি বিশেষায়িত সহযোগী প্রতিষ্ঠানের মাধ্যমে চিকিৎসাসেবা, গবেষণা ও মেডিকেল সোর্সিং পরিচালনা করে:",
+    replayOrbit: "অরবিট ফ্লো পুনরায় দেখুন",
     parentHub: "প্যারেন্ট হাব",
-    parentHubSub: "মেডটেক গবেষণা ও হেলথকেয়ার হাব",
+    parentHubSub: "মেডটেক গবেষণা ও হেলথকেয়ার হাব",
     subDesc: {
       medtrust: "আন্তর্জাতিক রোগী সেবা ও চিকিৎসক প্রশিক্ষণ",
       advisory: "পেশাদার গবেষণা ও রেগুলেটরি পরামর্শ",
-      jismt: "আন্তর্জাতিক পিয়ার-রিভিউড জার্নাল",
+      jismt: "আন্তর্জাতিক পিয়ার-রিভিউড জার্নাল",
       great: "মেডিকেল পণ্য সোর্সিং ও আধুনিক সরঞ্জাম",
       edutrust: "আন্তর্জাতিক উচ্চশিক্ষা পরামর্শ কেন্দ্র",
     },
-    wingsBadge: "স্কয়ার মেডটেকের বিশেষায়িত ক্লিনিক্যাল শাখা",
-    wingsTitle: "রোগী ও চিকিৎসকদের জন্য দুটি বিশেষায়িত উইং",
+    wingsBadge: "স্কয়ার মেডটেকের বিশেষায়িত ক্লিনিক্যাল শাখা",
+    wingsTitle: "রোগী ও চিকিৎসকদের জন্য দুটি বিশেষায়িত উইং",
     wingsSub:
-      "স্কয়ার মেডট্রাস্ট রোগী ও চিকিৎসক-কেন্দ্রিক একটি ক্লিনিক্যাল প্রতিষ্ঠান হিসেবে দুটি প্রধান স্তম্ভে কাজ করে:",
+      "স্কয়ার মেডট্রাস্ট রোগী ও চিকিৎসক-কেন্দ্রিক একটি ক্লিনিক্যাল প্রতিষ্ঠান হিসেবে দুটি প্রধান স্তম্ভে কাজ করে:",
     wing1Tag: "উইং ০১ • রোগী পরিচর্যা",
-    wing1Title: "ইন্টারন্যাশনাল পেশেন্টস কেয়ার",
+    wing1Title: "ইন্টারন্যাশনাল পেশেন্টস কেয়ার",
     wing1Bullets: [
-      "সেকেন্ড মেডিকেল ওপিনিয়ন ও এমডিটি (MDT) বোর্ড রিভিউ",
+      "সেকেন্ড মেডিকেল ওপিনিয়ন ও এমডিটি (MDT) বোর্ড রিভিউ",
       "অনলাইন বিশেষজ্ঞ পরামর্শ ও কাস্টমাইজড চিকিৎসা পরিকল্পনা",
-      "চীনে সম্পূর্ণ হাসপাতাল রেফারেল ও চিকিৎসা সমন্বয়",
+      "চীনে সম্পূর্ণ হাসপাতাল রেফারেল ও চিকিৎসা সমন্বয়",
     ],
     wing1Btn: "১৩টি সেবা দেখুন",
     wing2Tag: "উইং ০২ • মেডিকেল ফেলোশিপ",
@@ -263,40 +266,40 @@ const TRANSLATIONS = {
     wing2Bullets: [
       "চীনের শীর্ষ হাসপাতালে ক্লিনিক্যাল মেন্টরশিপ ও হাতে-কলমে প্রশিক্ষণ",
       "২৭টিরও বেশি মেডিকেল স্পেশালিটিতে ৬-ধাপের সুশৃঙ্খল প্রশিক্ষণ",
-      "অংশগ্রহণকারী চিকিৎসকদের জন্য অফিশিয়াল সার্টিফিকেট প্রদান",
+      "অংশগ্রহণকারী চিকিৎসকদের জন্য অফিশিয়াল সার্টিফিকেট প্রদান",
     ],
     wing2Btn: "প্রশিক্ষণ সম্পর্কে জানুন",
-    careBadge: "১৩টি বিশেষায়িত রোগী সেবা",
-    careTitle: "ইন্টারন্যাশনাল পেশেন্টস কেয়ার সার্ভিসেস",
+    careBadge: "১৩টি বিশেষায়িত রোগী সেবা",
+    careTitle: "ইন্টারন্যাশনাল পেশেন্টস কেয়ার সার্ভিসেস",
     careSub:
-      "আন্তর্জাতিক রোগীদের জন্য বিশেষজ্ঞ চিকিৎসকের পরামর্শ, রিপোর্ট মূল্যায়ন এবং সম্পূর্ণ হাসপাতাল সমন্বয় সেবা।",
-    askWa: "হোয়াটসঅ্যাপে জিজ্ঞাসা করুন",
-    readMore: "বিস্তারিত পড়ুন",
-    coordTitle: "সরাসরি কেস সমন্বয়",
-    coordBadge: "৪৮–৭২ ঘণ্টায় রিভিউ",
+      "আন্তর্জাতিক রোগীদের জন্য বিশেষজ্ঞ চিকিৎসকের পরামর্শ, রিপোর্ট মূল্যায়ন এবং সম্পূর্ণ হাসপাতাল সমন্বয় সেবা।",
+    askWa: "হোয়াটসঅ্যাপে জিজ্ঞাসা করুন",
+    readMore: "বিস্তারিত পড়ুন",
+    coordTitle: "সরাসরি কেস সমন্বয়",
+    coordBadge: "৪৮–৭২ ঘণ্টায় রিভিউ",
     coordDesc:
       "আপনার চিকিৎসার জন্য কোন সেবাটি উপযুক্ত তা বুঝতে পারছেন না? ব্যক্তিগত পরামর্শের জন্য আপনার মেডিকেল রিপোর্ট আমাদের টিমকে পাঠান।",
-    coordBtn: "সমন্বয়কের সাথে কথা বলুন",
+    coordBtn: "সমন্বয়কের সাথে কথা বলুন",
     services: {
       A: {
-        name: "সেকেন্ড মেডিকেল ওপিনিয়ন",
+        name: "সেকেন্ড মেডিকেল ওপিনিয়ন",
         bullets: [
-          "সার্জারির আগে ৭ দিনের মধ্যে বিশেষজ্ঞ চিকিৎসকের মাধ্যমে রিপোর্ট ও রোগ নির্ণয়ের স্বাধীন পর্যালোচনা।",
-          "একাধিক বিশেষজ্ঞের মতামত তুলনা করে সবচেয়ে নিরাপদ চিকিৎসা পদ্ধতি বেছে নেওয়ার সুযোগ।",
+          "সার্জারির আগে ৭ দিনের মধ্যে বিশেষজ্ঞ চিকিৎসকের মাধ্যমে রিপোর্ট ও রোগ নির্ণয়ের স্বাধীন পর্যালোচনা।",
+          "একাধিক বিশেষজ্ঞের মতামত তুলনা করে সবচেয়ে নিরাপদ চিকিৎসা পদ্ধতি বেছে নেওয়ার সুযোগ।",
         ],
       },
       B: {
-        name: "মাল্টিডিসিপ্লিনারি টিম (MDT) সমন্বয়",
+        name: "মাল্টিডিসিপ্লিনারি টিম (MDT) সমন্বয়",
         bullets: [
           "জটিল রোগের ক্ষেত্রে বিভিন্ন বিভাগের বিশেষজ্ঞ চিকিৎসকরা একসাথে কেস পর্যালোচনা করেন।",
-          "সমন্বিত মতামতের ভিত্তিতে একটি সুনির্দিষ্ট ও কার্যকর চিকিৎসা পরিকল্পনা প্রদান করা হয়।",
+          "সমন্বিত মতামতের ভিত্তিতে একটি সুনির্দিষ্ট ও কার্যকর চিকিৎসা পরিকল্পনা প্রদান করা হয়।",
         ],
       },
       C: {
         name: "আন্তর্জাতিক চিকিৎসকের অনলাইন পরামর্শ",
         bullets: [
           "চীনের অভিজ্ঞ বিশেষজ্ঞ চিকিৎসকদের সাথে সরাসরি ১:১ অনলাইন ভিডিও কনসালটেশন।",
-          "বিদেশে ভ্রমণের আগেই রিপোর্ট দেখিয়ে পরিষ্কার চিকিৎসা নির্দেশনা লাভের সুবিধা।",
+          "বিদেশে ভ্রমণের আগেই রিপোর্ট দেখিয়ে পরিষ্কার চিকিৎসা নির্দেশনা লাভের সুবিধা।",
         ],
       },
       D: {
@@ -309,69 +312,69 @@ const TRANSLATIONS = {
       E: {
         name: "এক্সক্লুসিভ ও উন্নত চিকিৎসা",
         bullets: [
-          "স্থানীয়ভাবে সহজলভ্য নয় এমন বিশেষায়িত থেরাপি ও আধুনিক চিকিৎসা পদ্ধতির সুযোগ।",
-          "চীনের শীর্ষস্থানীয় স্পেশালিটি ক্লিনিক্যাল সেন্টারের সাথে সরাসরি সমন্বয়।",
+          "স্থানীয়ভাবে সহজলভ্য নয় এমন বিশেষায়িত থেরাপি ও আধুনিক চিকিৎসা পদ্ধতির সুযোগ।",
+          "চীনের শীর্ষস্থানীয় স্পেশালিটি ক্লিনিক্যাল সেন্টারের সাথে সরাসরি সমন্বয়।",
         ],
       },
       F: {
         name: "ইন্টারন্যাশনাল মেডিকেল ট্যুরিজম",
         bullets: [
           "৫টিরও বেশি দেশ এবং ১৪টিরও বেশি স্পেশালিটিতে সম্পূর্ণ মেডিকেল ভ্রমণ পরিকল্পনা।",
-          "হাসপাতালে ভর্তি, ভ্রমণ ব্যবস্থাপনা এবং চিকিৎসা পরবর্তী ফলো-আপ সহায়তা।",
+          "হাসপাতালে ভর্তি, ভ্রমণ ব্যবস্থাপনা এবং চিকিৎসা পরবর্তী ফলো-আপ সহায়তা।",
         ],
       },
       G: {
-        name: "মেডট্রাস্ট টিম কুইক ইভ্যালুয়েশন",
+        name: "মেডট্রাস্ট টিম কুইক ইভ্যালুয়েশন",
         bullets: [
-          "আপলোড করা মেডিকেল রিপোর্টের ওপর ৪৮–৭২ ঘণ্টার মধ্যে দ্রুত বিশেষজ্ঞ মূল্যায়ন।",
-          "পরবর্তী পদক্ষেপ নেওয়ার আগেই সম্ভাব্য চিকিৎসা বিকল্পগুলোর স্পষ্ট ধারণা।",
+          "আপলোড করা মেডিকেল রিপোর্টের ওপর ৪৮–৭২ ঘণ্টার মধ্যে দ্রুত বিশেষজ্ঞ মূল্যায়ন।",
+          "পরবর্তী পদক্ষেপ নেওয়ার আগেই সম্ভাব্য চিকিৎসা বিকল্পগুলোর স্পষ্ট ধারণা।",
         ],
       },
       H: {
         name: "ইন্টারন্যাশনাল ডক্টরস ট্রেনিং প্রোগ্রাম",
         bullets: [
-          "২৭টিরও বেশি মেডিকেল বিষয়ে হাতে-কলমে ক্লিনিক্যাল শিক্ষা ও বিশেষজ্ঞ মেন্টরশিপ।",
-          "৬-ধাপের আবেদন প্রক্রিয়া শেষে অফিশিয়াল সার্টিফিকেট অফ কমপ্লিশন প্রদান।",
+          "২৭টিরও বেশি মেডিকেল বিষয়ে হাতে-কলমে ক্লিনিক্যাল শিক্ষা ও বিশেষজ্ঞ মেন্টরশিপ।",
+          "৬-ধাপের আবেদন প্রক্রিয়া শেষে অফিশিয়াল সার্টিফিকেট অফ কমপ্লিশন প্রদান।",
         ],
       },
       I: {
-        name: "চীনে রোগী পরিচর্যা সমন্বয়",
+        name: "চীনে রোগী পরিচর্যা সমন্বয়",
         bullets: [
-          "হাসপাতাল অ্যাপয়েন্টমেন্ট, দোভাষী এবং যাতায়াত ব্যবস্থাপনায় একজন নিবেদিত সমন্বয়কারী।",
-          "চীনে পৌঁছানো থেকে শুরু করে দেশে ফেরা পর্যন্ত ২৪/৭ সার্বক্ষণিক সহায়তা।",
+          "হাসপাতাল অ্যাপয়েন্টমেন্ট, দোভাষী এবং যাতায়াত ব্যবস্থাপনায় একজন নিবেদিত সমন্বয়কারী।",
+          "চীনে পৌঁছানো থেকে শুরু করে দেশে ফেরা পর্যন্ত ২৪/৭ সার্বক্ষণিক সহায়তা।",
         ],
       },
       J: {
-        name: "হাসপাতাল রেফারেল ও চিকিৎসা সমন্বয়",
+        name: "হাসপাতাল রেফারেল ও চিকিৎসা সমন্বয়",
         bullets: [
-          "রোগীর কেস অনুযায়ী সম্পূর্ণ নিরপেক্ষভাবে সেরা হাসপাতাল ও বিশেষজ্ঞ নির্বাচন।",
-          "৮-ধাপের সুশৃঙ্খল ক্লিনিক্যাল রেফারেল প্রক্রিয়ার মাধ্যমে সম্পূর্ণ গাইডলাইন।",
+          "রোগীর কেস অনুযায়ী সম্পূর্ণ নিরপেক্ষভাবে সেরা হাসপাতাল ও বিশেষজ্ঞ নির্বাচন।",
+          "৮-ধাপের সুশৃঙ্খল ক্লিনিক্যাল রেফারেল প্রক্রিয়ার মাধ্যমে সম্পূর্ণ গাইডলাইন।",
         ],
       },
       K: {
-        name: "জরুরি মেডিকেল সহায়তা",
+        name: "জরুরি মেডিকেল সহায়তা",
         bullets: [
-          "তাৎক্ষণিক চিকিৎসার প্রয়োজনে ২৪/৭ দ্রুত জরুরি মেডিকেল রেসপন্স ও সহায়তা।",
-          "জরুরি হাসপাতালে ভর্তি, বিশেষজ্ঞ টিম প্রস্তুতি এবং মেডিকেল ইভাকুয়েশন সমন্বয়।",
+          "তাৎক্ষণিক চিকিৎসার প্রয়োজনে ২৪/৭ দ্রুত জরুরি মেডিকেল রেসপন্স ও সহায়তা।",
+          "জরুরি হাসপাতালে ভর্তি, বিশেষজ্ঞ টিম প্রস্তুতি এবং মেডিকেল ইভাকুয়েশন সমন্বয়।",
         ],
       },
       L: {
         name: "মেডিকেল ভাষা অনুবাদ সেবা",
         bullets: [
-          "৪টিরও বেশি ভাষায় সার্টিফাইড মেডিকেল অনুবাদকের মাধ্যমে নিখুঁত রিপোর্ট অনুবাদ।",
-          "হাসপাতালে চিকিৎসকের সাথে যোগাযোগের জন্য সরাসরি মেডিকেল দোভাষী সহায়তা।",
+          "৪টিরও বেশি ভাষায় সার্টিফাইড মেডিকেল অনুবাদকের মাধ্যমে নিখুঁত রিপোর্ট অনুবাদ।",
+          "হাসপাতালে চিকিৎসকের সাথে যোগাযোগের জন্য সরাসরি মেডিকেল দোভাষী সহায়তা।",
         ],
       },
       M: {
-        name: "মেডিকেল ডকুমেন্টেশন ও প্রশাসনিক সহায়তা",
+        name: "মেডিকেল ডকুমেন্টেশন ও প্রশাসনিক সহায়তা",
         bullets: [
-          "৭-ধাপের চেকলিস্ট অনুযায়ী আপনার সম্পূর্ণ হাসপাতালের নথিপত্র প্রস্তুতি।",
-          "নিবেদিত কেস ম্যানেজারের তত্ত্বাবধানে কোনো বিলম্ব ছাড়াই চিকিৎসা শুরু।",
+          "৭-ধাপের চেকলিস্ট অনুযায়ী আপনার সম্পূর্ণ হাসপাতালের নথিপত্র প্রস্তুতি।",
+          "নিবেদিত কেস ম্যানেজারের তত্ত্বাবধানে কোনো বিলম্ব ছাড়াই চিকিৎসা শুরু।",
         ],
       },
     },
     footerAbout:
-      "চীন ও বাংলাদেশের মধ্যে আধুনিক মেডিকেল প্রযুক্তি, ক্লিনিক্যাল গবেষণা এবং নির্ভরযোগ্য আন্তর্জাতিক চিকিৎসাসেবায় অগ্রণী প্রতিষ্ঠান।",
+      "চীন ও বাংলাদেশের মধ্যে আধুনিক মেডিকেল প্রযুক্তি, ক্লিনিক্যাল গবেষণা এবং নির্ভরযোগ্য আন্তর্জাতিক চিকিৎসাসেবায় অগ্রণী প্রতিষ্ঠান।",
     footerOffices: "আমাদের অফিসসমূহ",
     chinaLabel: "চীন অফিস:",
     chinaAddr:
@@ -379,14 +382,14 @@ const TRANSLATIONS = {
     dhakaLabel: "ঢাকা অফিস:",
     dhakaAddr:
       "রুম নং: ৪, লেভেল ১১, মেডোনা টাওয়ার, ২৮ মহাখালী বা/এ, ঢাকা, বাংলাদেশ, পোস্টাল কোড: ১২১৩।",
-    footerPortals: "অফিশিয়াল পোর্টাল",
+    footerWebsites: "অফিশিয়াল ওয়েবসাইট",
     footerReady: "আপনি কি শুরু করতে প্রস্তুত ?",
     footerReadySub:
-      "মেডিকেল কেস মূল্যায়ন, হাসপাতাল রেফারেল বা চিকিৎসক প্রশিক্ষণের তথ্যের জন্য সরাসরি যোগাযোগ করুন:",
+      "মেডিকেল কেস মূল্যায়ন, হাসপাতাল রেফারেল বা চিকিৎসক প্রশিক্ষণের তথ্যের জন্য সরাসরি যোগাযোগ করুন:",
     emailPlaceholder: "ইমেইল বা প্রশ্ন লিখুন",
     contactBtn: "যোগাযোগ করুন",
-    copyright: "কপিরাইট © স্কয়ার মেডটেক | সর্বস্বত্ব সংরক্ষিত",
-    waSupport: "সরাসরি হোয়াটসঅ্যাপ সাপোর্ট",
+    copyright: "কপিরাইট © স্কয়ার মেডটেক | সর্বস্বত্ব সংরক্ষিত",
+    waSupport: "সরাসরি হোয়াটসঅ্যাপ সাপোর্ট",
   },
 
   ZH: {
@@ -410,7 +413,7 @@ const TRANSLATIONS = {
       "我们的团队融合了临床研究、医疗法规事务、医学数据管理及一线临床诊疗经验，持续专注于医疗创新与实际临床解决方案。",
     specialties: [
       [
-        "心血管内科（导管室介入专科）",
+        "心血管内科",
         "医学超声诊断科",
         "口腔医学科",
       ],
@@ -567,7 +570,7 @@ const TRANSLATIONS = {
     dhakaLabel: "达卡办事处:",
     dhakaAddr:
       "孟加拉国达卡市 Mohakhali 商业区 28 号 Medona Tower 11楼 4室，邮编：1213。",
-    footerPortals: "官方门户网站",
+    footerWebsites: "官方网站",
     footerReady: "准备好开启合作或咨询了吗？",
     footerReadySub:
       "如需病例评估、医院转诊或国际医生培训咨询，请直接联系我们的团队：",
@@ -598,7 +601,7 @@ const TRANSLATIONS = {
       "Bersama-sama, tim kami memadukan pengalaman dalam penelitian klinis, regulasi medis, manajemen data kesehatan, dan perawatan pasien langsung.",
     specialties: [
       [
-        "Kedokteran Kardiovaskular (Spesialis Cath-Lab)",
+        "Kedokteran Kardiovaskular",
         "Ultrasonografi Medis",
         "Kedokteran Gigi",
       ],
@@ -755,7 +758,7 @@ const TRANSLATIONS = {
     dhakaLabel: "Dhaka:",
     dhakaAddr:
       "Ruang No: 4, Lantai 11, Medona Tower, 28 Mohakhali C/A, Dhaka, Bangladesh, Kode Pos: 1213.",
-    footerPortals: "Portal Resmi",
+    footerWebsites: "Situs Web Resmi",
     footerReady: "Apakah Anda Siap Memulai ?",
     footerReadySub:
       "Untuk evaluasi kasus medis, rujukan rumah sakit, atau pertanyaan pelatihan dokter, hubungi tim kami:",
@@ -786,7 +789,7 @@ const TRANSLATIONS = {
       "हमारी टीम नैदानिक अनुसंधान, नियामक मामलों, चिकित्सा डेटा प्रबंधन और प्रत्यक्ष रोगी देखभाल के अनुभव को जोड़कर वास्तविक चिकित्सा समाधान प्रदान करती है।",
     specialties: [
       [
-        "कार्डियोवैस्कुलर मेडिसिन (कैथ-लैब विशेषज्ञता)",
+        "कार्डियोवैस्कुलर मेडिसिन",
         "अल्ट्रा-सोनोग्राफी",
         "दंत चिकित्सा (डेंटिस्ट्री)",
       ],
@@ -943,7 +946,7 @@ const TRANSLATIONS = {
     dhakaLabel: "ढाका कार्यालय:",
     dhakaAddr:
       "रूम नंबर: 4, लेवल 11, मेडोना टावर, 28 मोहाखाली C/A, ढाका, बांग्लादेश, पोस्टल कोड: 1213।",
-    footerPortals: "आधिकारिक पोर्टल",
+    footerWebsites: "आधिकारिक वेबसाइटें",
     footerReady: "क्या आप शुरू करने के लिए तैयार हैं ?",
     footerReadySub:
       "चिकित्सा केस मूल्यांकन, अस्पताल रेफरल या डॉक्टर प्रशिक्षण जानकारी के लिए सीधे हमारी टीम से जुड़ें:",
@@ -951,6 +954,570 @@ const TRANSLATIONS = {
     contactBtn: "संपर्क करें",
     copyright: "कॉपीराइट © स्क्वायर मेड टेक | सर्वाधिकार सुरक्षित",
     waSupport: "प्रत्यक्ष WhatsApp सहायता",
+  },
+
+  RU: {
+    nav: {
+      home: "Главная",
+      about: "О нас",
+      services: "Услуги",
+      treatments: "Лечение",
+      stories: "Истории",
+      partners: "Партнёры",
+      blogs: "Блог",
+    },
+    heroTitle: "Развитие медицинских инноваций и мирового здравоохранения",
+    heroSub:
+      "Объединяя врачей разных специальностей, биомедицинских инженеров и ведущие клиники для надёжной медицинской помощи и клинических исследований.",
+    teamBadge: "НАША МУЛЬТИДИСЦИПЛИНАРНАЯ КОМАНДА",
+    teamTitle: "Клиническая и инженерная база",
+    teamIntro:
+      "SQUARE MEDTECH создана командой квалифицированных врачей и инженеров, работающих вместе над развитием медицинских технологий и клинической практики:",
+    teamClosing:
+      "Наша команда сочетает практический опыт в клинических исследованиях, регуляторных вопросах, управлении медицинскими данными и непосредственном лечении пациентов.",
+    specialties: [
+      [
+        "Кардиология",
+        "Ультразвуковая диагностика",
+        "Стоматология",
+      ],
+      [
+        "Ортопедическая хирургия",
+        "Врачи общей практики",
+        "Инженеры медицинских систем",
+      ],
+    ],
+    ecoBadge: "МЕДИЦИНСКАЯ ЭКОСИСТЕМА",
+    ecoTitle: "Мультидисциплинарная медицинская экосистема",
+    ecoSub:
+      "SQUARE MEDTECH предоставляет специализированные медицинские, исследовательские и закупочные услуги через пять профильных подразделений:",
+    replayOrbit: "Повторить анимацию",
+    parentHub: "Главный хаб",
+    parentHubSub: "Центр MedTech R&D и здравоохранения",
+    subDesc: {
+      medtrust: "Лечение иностранных пациентов и обучение врачей",
+      advisory: "Профессиональный R&D и регуляторный консалтинг",
+      jismt: "Международный рецензируемый научный журнал",
+      great: "Поставки медицинского оборудования и изделий",
+      edutrust: "Консультации по международному образованию",
+    },
+    wingsBadge: "КЛИНИЧЕСКОЕ ПОДРАЗДЕЛЕНИЕ SQUARE MEDTECH",
+    wingsTitle: "Два специализированных направления для пациентов и врачей",
+    wingsSub:
+      "SQUARE MEDTRUST работает как клинический центр, ориентированный на пациентов и врачей, по двум ключевым направлениям:",
+    wing1Tag: "Направление 01 • Помощь пациентам",
+    wing1Title: "Международная помощь пациентам",
+    wing1Bullets: [
+      "Второе медицинское мнение и консилиумы MDT",
+      "Онлайн-консультации врачей и подбор плана лечения",
+      "Направление в клиники Китая и полное сопровождение",
+    ],
+    wing1Btn: "Посмотреть 13 услуг",
+    wing2Tag: "Направление 02 • Стажировки врачей",
+    wing2Title: "Международное обучение врачей",
+    wing2Bullets: [
+      "Клиническое наставничество и практика в больницах Китая",
+      "Более 27 специальностей и чёткий 6-этапный отбор",
+      "Официальный сертификат об окончании стажировки",
+    ],
+    wing2Btn: "Узнать о стажировке",
+    careBadge: "13 СПЕЦИАЛИЗИРОВАННЫХ МЕДИЦИНСКИХ УСЛУГ",
+    careTitle: "Услуги по лечению иностранных пациентов",
+    careSub:
+      "Комплексное клиническое сопровождение, консультации профильных специалистов и полная координация лечения в клиниках для иностранных пациентов.",
+    askWa: "Спросить в WhatsApp",
+    readMore: "Подробнее",
+    coordTitle: "Прямая координация случая",
+    coordBadge: "Оценка за 48–72 ч",
+    coordDesc:
+      "Не уверены, какая услуга подходит в вашем случае? Отправьте медицинские заключения нашей клинической команде для персональной рекомендации.",
+    coordBtn: "Связаться с координатором",
+    services: {
+      A: {
+        name: "Второе медицинское мнение",
+        bullets: [
+          "Независимый пересмотр диагноза и медицинских отчётов профильным специалистом в течение 7 дней до операции.",
+          "Сравнение мнений нескольких экспертов для выбора наиболее безопасного плана лечения.",
+        ],
+      },
+      B: {
+        name: "Координация мультидисциплинарного консилиума (MDT)",
+        bullets: [
+          "Специалисты из разных отделений совместно рассматривают сложные клинические случаи.",
+          "Формируется единый, согласованный план комплексного лечения пациента.",
+        ],
+      },
+      C: {
+        name: "Онлайн-консультация международного врача",
+        bullets: [
+          "Прямая видеоконсультация 1 на 1 с опытными профильными врачами в Китае.",
+          "Разбор результатов обследований и чёткие рекомендации ещё до поездки за границу.",
+        ],
+      },
+      D: {
+        name: "Индивидуальный подбор лечения",
+        bullets: [
+          "Всестороннее сравнение подходящих специалистов, клиник и стоимости лечения на 360°.",
+          "Персонализированный маршрут, оптимальный как с медицинской, так и с финансовой точки зрения.",
+        ],
+      },
+      E: {
+        name: "Эксклюзивные методы лечения",
+        bullets: [
+          "Доступ к передовым видам терапии и высокотехнологичным процедурам, недоступным на месте.",
+          "Прямая координация с ведущими специализированными медицинскими центрами Китая.",
+        ],
+      },
+      F: {
+        name: "Международный медицинский туризм",
+        bullets: [
+          "Организация медицинских поездок полного цикла более чем в 5 странах и по 14+ специальностям.",
+          "Включает госпитализацию, логистику перелётов и наблюдение после завершения лечения.",
+        ],
+      },
+      G: {
+        name: "Быстрая оценка командой MedTrust",
+        bullets: [
+          "Оперативный экспертный разбор загруженных медицинских документов в течение 48–72 часов.",
+          "Понятный обзор возможных вариантов лечения перед принятием дальнейшего решения.",
+        ],
+      },
+      H: {
+        name: "Международная программа обучения врачей",
+        bullets: [
+          "Практическое клиническое обучение и наставничество специалистов по 27+ направлениям.",
+          "Структурированный 6-этапный отбор с выдачей официального сертификата об окончании.",
+        ],
+      },
+      I: {
+        name: "Координация лечения пациентов в Китае",
+        bullets: [
+          "Персональный координатор управляет записью к врачам, переводом и всей логистикой.",
+          "Круглосуточная поддержка пациента 24/7 с момента прилёта в Китай до возвращения домой.",
+        ],
+      },
+      J: {
+        name: "Направление в клинику и координация лечения",
+        bullets: [
+          "Независимый подбор клиники и лечащего врача строго под ваш клинический случай.",
+          "Сопровождение по чётко организованному 8-этапному процессу медицинской маршрутизации.",
+        ],
+      },
+      K: {
+        name: "Экстренная медицинская помощь",
+        bullets: [
+          "Круглосуточное кризисное реагирование 24/7 для неотложных состояний, требующих срочной помощи.",
+          "Координация экстренной госпитализации, выезда специалистов и медицинской эвакуации.",
+        ],
+      },
+      L: {
+        name: "Услуги медицинского перевода",
+        bullets: [
+          "Сертифицированные медицинские переводчики точно переводят истории болезни более чем на 4 языках.",
+          "Сопровождение устного медицинского переводчика в клинике для точного общения с врачами.",
+        ],
+      },
+      M: {
+        name: "Медицинская документация и администрирование",
+        bullets: [
+          "Подготовка полного пакета документов для клиники по 7-этапному чек-листу.",
+          "Ведение персональным кейс-менеджером для своевременного начала лечения без задержек.",
+        ],
+      },
+    },
+    footerAbout:
+      "Развитие медицинских технологий, клинических исследований и надёжной международной помощи пациентам между Китаем и Бангладеш.",
+    footerOffices: "Наши офисы",
+    chinaLabel: "Китай:",
+    chinaAddr:
+      "436, корпус D, № 48 Gaofu Center, Gonghe Industrial Road, район Баоань, Шэньчжэнь, Гуандун, Китай. Индекс: 518000.",
+    dhakaLabel: "Дакка:",
+    dhakaAddr:
+      "Офис № 4, 11 этаж, Medona Tower, 28 Mohakhali C/A, Дакка, Бангладеш, индекс: 1213.",
+    footerWebsites: "Официальные сайты",
+    footerReady: "Готовы начать сотрудничество ?",
+    footerReadySub:
+      "Для оценки медицинских документов, направления в клинику или записи на обучение свяжитесь с нами:",
+    emailPlaceholder: "Введите Email или вопрос",
+    contactBtn: "Связаться",
+    copyright: "Авторские права © Square Med Tech | Все права защищены",
+    waSupport: "Поддержка в WhatsApp",
+  },
+
+  FR: {
+    nav: {
+      home: "Accueil",
+      about: "À propos",
+      services: "Services",
+      treatments: "Traitements",
+      stories: "Témoignages",
+      partners: "Partenaires",
+      blogs: "Blog",
+    },
+    heroTitle: "Faire progresser l'innovation médicale et l'excellence des soins mondiaux",
+    heroSub:
+      "Réunir des cliniciens multidisciplinaires, des ingénieurs biomédicaux et des institutions hospitalières de premier plan pour des soins fiables et la recherche clinique.",
+    teamBadge: "NOTRE ÉQUIPE MULTIDISCIPLINAIRE",
+    teamTitle: "Fondation Clinique & Ingénierie",
+    teamIntro:
+      "SQUARE MEDTECH réunit des professionnels de santé qualifiés et des ingénieurs biomédicaux collaborant pour faire progresser le développement MedTech et les soins cliniques :",
+    teamClosing:
+      "Ensemble, notre équipe combine une solide expérience en recherche clinique, affaires réglementaires, gestion des données médicales et soins directs aux patients.",
+    specialties: [
+      [
+        "Médecine Cardiovasculaire",
+        "Échographie Médicale",
+        "Chirurgie Dentaire",
+      ],
+      [
+        "Chirurgie Orthopédique",
+        "Médecins Généralistes",
+        "Ingénieurs Biomédicaux",
+      ],
+    ],
+    ecoBadge: "ÉCOSYSTÈME MÉDICAL",
+    ecoTitle: "Écosystème Médical Multidisciplinaire",
+    ecoSub:
+      "SQUARE MEDTECH déploie des services spécialisés de santé, de recherche et d'approvisionnement à travers cinq filiales dédiées :",
+    replayOrbit: "Rejouer l'animation",
+    parentHub: "Pôle Central",
+    parentHubSub: "Pôle R&D MedTech & Santé",
+    subDesc: {
+      medtrust: "Soins aux Patients Internationaux & Formation des Médecins",
+      advisory: "Conseil Professionnel en R&D & Affaires Réglementaires",
+      jismt: "Revue Scientifique Internationale à Comité de Lecture",
+      great: "Approvisionnement en Produits & Équipements Médicaux",
+      edutrust: "Conseil en Éducation Internationale",
+    },
+    wingsBadge: "FILIALE CLINIQUE DÉDIÉE DE SQUARE MEDTECH",
+    wingsTitle: "Deux Pôles Spécialisés pour Patients & Médecins",
+    wingsSub:
+      "SQUARE MEDTRUST opère comme une filiale clinique centrée sur les patients et les médecins autour de deux piliers :",
+    wing1Tag: "Pôle 01 • Soins aux Patients",
+    wing1Title: "Soins aux Patients Internationaux",
+    wing1Bullets: [
+      "Deuxième avis médical et réunions de concertation (RCP/MDT)",
+      "Téléconsultations spécialisées et parcours personnalisé",
+      "Orientation hospitalière complète et coordination en Chine",
+    ],
+    wing1Btn: "Voir les 13 services",
+    wing2Tag: "Pôle 02 • Formation Médicale",
+    wing2Title: "Formation des Médecins Internationaux",
+    wing2Bullets: [
+      "Mentorat clinique et immersion hospitalière pratique en Chine",
+      "Plus de 27 spécialités médicales avec admission en 6 étapes",
+      "Certificat officiel d'accomplissement délivré en fin de stage",
+    ],
+    wing2Btn: "Découvrir la formation",
+    careBadge: "13 SERVICES SPÉCIALISÉS AUX PATIENTS",
+    careTitle: "Services de Soins aux Patients Internationaux",
+    careSub:
+      "Accompagnement clinique complet, consultations de spécialistes et coordination hospitalière de bout en bout pour les patients internationaux.",
+    askWa: "Demander sur WhatsApp",
+    readMore: "En savoir plus",
+    coordTitle: "Coordination Directe de Dossier",
+    coordBadge: "Analyse sous 48–72h",
+    coordDesc:
+      "Vous ne savez pas quel service correspond à votre situation ? Partagez vos rapports médicaux avec notre équipe clinique pour un avis personnalisé.",
+    coordBtn: "Consulter un coordinateur",
+    services: {
+      A: {
+        name: "Deuxième Avis Médical",
+        bullets: [
+          "Révision indépendante de votre diagnostic et de vos examens par un spécialiste sous 7 jours avant chirurgie.",
+          "Comparez plusieurs avis d'experts afin de choisir le parcours thérapeutique le plus sûr.",
+        ],
+      },
+      B: {
+        name: "Coordination d'Équipe Multidisciplinaire (MDT)",
+        bullets: [
+          "Des spécialistes de différents services examinent ensemble les dossiers médicaux complexes.",
+          "Aboutit à un plan de traitement clinique unifié et validé collégialement.",
+        ],
+      },
+      C: {
+        name: "Téléconsultation avec un Médecin International",
+        bullets: [
+          "Consultation vidéo en ligne 1:1 en direct avec des médecins expérimentés en Chine.",
+          "Analyse de vos dossiers et conseils clairs sans avoir à voyager avant d'être prêt.",
+        ],
+      },
+      D: {
+        name: "Personnalisation du Traitement",
+        bullets: [
+          "Comparaison à 360° des spécialistes, hôpitaux et coûts de traitement adaptés à votre cas.",
+          "Parcours sur mesure cohérents sur le plan médical comme financier.",
+        ],
+      },
+      E: {
+        name: "Traitements Exclusifs & Avancés",
+        bullets: [
+          "Accès à des thérapies spécialisées et des procédures de pointe difficiles à trouver localement.",
+          "Coordination directe avec les meilleurs centres cliniques spécialisés en Chine.",
+        ],
+      },
+      F: {
+        name: "Tourisme Médical International",
+        bullets: [
+          "Organisation complète de voyages médicaux dans plus de 5 pays et 14 spécialités.",
+          "Couvre l'admission hospitalière, la logistique de voyage et le suivi post-traitement.",
+        ],
+      },
+      G: {
+        name: "Évaluation Rapide par l'Équipe MedTrust",
+        bullets: [
+          "Analyse spécialisée rapide de vos rapports médicaux sous 48 à 72 heures.",
+          "Présentation claire des options thérapeutiques réalisables avant votre décision.",
+        ],
+      },
+      H: {
+        name: "Programme International de Formation des Médecins",
+        bullets: [
+          "Apprentissage clinique pratique et mentorat spécialisé dans plus de 27 disciplines.",
+          "Processus d'admission structuré en 6 étapes avec certificat officiel d'accomplissement.",
+        ],
+      },
+      I: {
+        name: "Coordination des Soins aux Patients en Chine",
+        bullets: [
+          "Un coordinateur dédié gère vos rendez-vous hospitaliers, la traduction et la logistique.",
+          "Assistance continue 24h/24 et 7j/7 de votre arrivée en Chine jusqu'à votre retour.",
+        ],
+      },
+      J: {
+        name: "Orientation Hospitalière & Coordination des Soins",
+        bullets: [
+          "Sélection indépendante de l'hôpital et du spécialiste strictement adaptés à votre pathologie.",
+          "Accompagnement selon un protocole d'orientation clinique structuré en 8 étapes.",
+        ],
+      },
+      K: {
+        name: "Assistance Médicale d'Urgence",
+        bullets: [
+          "Intervention rapide 24h/24 et 7j/7 pour les cas médicaux urgents nécessitant des soins immédiats.",
+          "Coordination de l'admission d'urgence, de l'équipe médicale et de l'évacuation sanitaire.",
+        ],
+      },
+      L: {
+        name: "Services de Traduction Médicale",
+        bullets: [
+          "Linguistes médicaux certifiés traduisant avec précision vos dossiers dans plus de 4 langues.",
+          "Interprètes médicaux sur place garantissant une communication parfaite avec vos médecins.",
+        ],
+      },
+      M: {
+        name: "Documentation Médicale & Gestion Administrative",
+        bullets: [
+          "Liste de contrôle en 7 étapes pour préparer votre dossier hospitalier complet.",
+          "Prise en charge par un gestionnaire dédié afin de démarrer les soins sans délai.",
+        ],
+      },
+    },
+    footerAbout:
+      "Faire progresser la technologie médicale, la recherche clinique et les soins internationaux de confiance entre la Chine et le Bangladesh.",
+    footerOffices: "Nos Bureaux",
+    chinaLabel: "Chine :",
+    chinaAddr:
+      "436, Bâtiment D, N° 48 Gaofu Center, Gonghe Industrial Road, Bao'an, Shenzhen, Guangdong, Chine. Code postal : 518000.",
+    dhakaLabel: "Dacca :",
+    dhakaAddr:
+      "Bureau N° 4, Niveau 11, Medona Tower, 28 Mohakhali C/A, Dacca, Bangladesh, Code postal : 1213.",
+    footerWebsites: "Sites Web Officiels",
+    footerReady: "Êtes-vous prêt à commencer ?",
+    footerReadySub:
+      "Pour une évaluation médicale, une orientation hospitalière ou une formation médicale, contactez notre équipe :",
+    emailPlaceholder: "Entrez votre email ou demande",
+    contactBtn: "Contactez-nous",
+    copyright: "Copyright © Square Med Tech | Tous droits réservés",
+    waSupport: "Support WhatsApp Direct",
+  },
+
+  AR: {
+    nav: {
+      home: "الرئيسية",
+      about: "من نحن",
+      services: "الخدمات",
+      treatments: "العلاجات",
+      stories: "قصص النجاح",
+      partners: "الشركاء",
+      blogs: "المدونة",
+    },
+    heroTitle: "الارتقاء بالابتكار الطبي والتميز في الرعاية الصحية العالمية",
+    heroSub:
+      "نجمع نخبة الأطباء متعددي التخصصات ومهندسي الطب الحيوي والمؤسسات الطبية الرائدة لتقديم رعاية موثوقة وأبحاث سريرية متقدمة.",
+    teamBadge: "فريقنا متعدد التخصصات",
+    teamTitle: "الأساس السريري والهندسي",
+    teamIntro:
+      "تأسست SQUARE MEDTECH على يد فريق من الأطباء المتخصصين ومهندسي الطب الحيوي الذين يعملون معاً لتطوير التقنيات الطبية والرعاية السريرية:",
+    teamClosing:
+      "يجمع فريقنا بين الخبرة العملية في الأبحاث السريرية، والشؤون التنظيمية، وإدارة البيانات الطبية، والرعاية المباشرة للمرضى.",
+    specialties: [
+      [
+        "طب القلب والأوعية الدموية",
+        "التصوير بالموجات فوق الصوتية",
+        "طب وجراحة الأسنان",
+      ],
+      [
+        "جراحة العظام والمفاصل",
+        "الأطباء الممارسون العامون",
+        "مهندسو التقنيات الطبية",
+      ],
+    ],
+    ecoBadge: "المنظومة الطبية",
+    ecoTitle: "المنظومة الطبية المتكاملة متعددة التخصصات",
+    ecoSub:
+      "تقدم SQUARE MEDTECH خدمات الرعاية الصحية والأبحاث والتوريد الطبي عبر خمس مؤسسات متخصصة تابعة لها:",
+    replayOrbit: "إعادة عرض المسار",
+    parentHub: "المركز الرئيسي",
+    parentHubSub: "مركز أبحاث التقنيات الطبية والرعاية",
+    subDesc: {
+      medtrust: "رعاية المرضى الدوليين وتدريب الأطباء",
+      advisory: "الاستشارات البحثية والتنظيمية المتخصصة",
+      jismt: "مجلة علمية دولية محكّمة",
+      great: "توريد المنتجات والمعدات الطبية المعتمدة",
+      edutrust: "استشارات التعليم الطبي الدولي",
+    },
+    wingsBadge: "الذراع السريري المتخصص لـ SQUARE MEDTECH",
+    wingsTitle: "جناحان متخصصان للمرضى والأطباء",
+    wingsSub:
+      "تعمل SQUARE MEDTRUST كمؤسسة سريرية تركز على المرضى والأطباء من خلال ركيزتين أساسيتين:",
+    wing1Tag: "الجناح 01 • رعاية المرضى",
+    wing1Title: "رعاية المرضى الدوليين",
+    wing1Bullets: [
+      "الرأي الطبي الثاني ومراجعة اللجان الطبية متعددة التخصصات (MDT)",
+      "استشارات طبية عبر الإنترنت وتخصيص خطط العلاج",
+      "الإحالة إلى المستشفيات وتنسيق الرعاية الكاملة في الصين",
+    ],
+    wing1Btn: "استكشف 13 خدمة طبية",
+    wing2Tag: "الجناح 02 • الزمالة الطبية",
+    wing2Title: "تدريب الأطباء الدوليين",
+    wing2Bullets: [
+      "إشراف سريري وتدريب عملي مباشر في كبرى مستشفيات الصين",
+      "أكثر من 27 تخصصاً طبياً عبر 6 خطوات قبول منظمة",
+      "شهادة إتمام رسمية معتمدة للأطباء المتدربين",
+    ],
+    wing2Btn: "استفسر عن التدريب",
+    careBadge: "13 خدمة طبية متخصصة للمرضى",
+    careTitle: "خدمات رعاية المرضى الدوليين",
+    careSub:
+      "توجيه سريري شامل واستشارات طبية متخصصة وتنسيق متكامل مع المستشفيات مصمم خصيصاً للمرضى الدوليين.",
+    askWa: "اسأل عبر واتساب",
+    readMore: "اقرأ المزيد",
+    coordTitle: "تنسيق مباشر للحالات الطبية",
+    coordBadge: "مراجعة خلال 48–72 ساعة",
+    coordDesc:
+      "لست متأكداً من الخدمة الأنسب لحالتك؟ شارك تقاريرك الطبية مع فريقنا السريري للحصول على توجيه مخصص.",
+    coordBtn: "تحدث مع المنسق الطبي",
+    services: {
+      A: {
+        name: "الرأي الطبي الثاني",
+        bullets: [
+          "مراجعة مستقلة من طبيب استشاري لتشخيصك وتقاريرك الطبية خلال 7 أيام قبل الجراحة.",
+          "مقارنة آراء عدة خبراء لمساعدتك في اختيار مسار العلاج الأكثر أماناً.",
+        ],
+      },
+      B: {
+        name: "تنسيق الفريق الطبي متعدد التخصصات (MDT)",
+        bullets: [
+          "يجتمع أطباء استشاريون من مختلف الأقسام لمراجعة الحالات الطبية المعقدة معاً.",
+          "تقديم خطة علاجية سريرية موحدة ومتفق عليها بدقة.",
+        ],
+      },
+      C: {
+        name: "استشارة طبية عبر الإنترنت مع أطباء دوليين",
+        bullets: [
+          "استشارة فيديو مباشرة وجهاً لوجه (1:1) مع أطباء استشاريين ذوي خبرة في الصين.",
+          "مراجعة التقارير والحصول على توجيه واضح دون الحاجة للسفر قبل أن تكون مستعداً.",
+        ],
+      },
+      D: {
+        name: "تخصيص خطة العلاج",
+        bullets: [
+          "مقارنة شاملة بزاوية 360° لأفضل الأطباء والمستشفيات وتكاليف العلاج المناسبة.",
+          "مسارات علاجية مصممة خصيصاً لتلائم وضعك الصحي والمالي.",
+        ],
+      },
+      E: {
+        name: "العلاجات المتقدمة والحصرية",
+        bullets: [
+          "الوصول إلى علاجات متخصصة وإجراءات طبية متطورة يصعب توفرها محلياً.",
+          "تنسيق مباشر مع أبرز المراكز الطبية التخصصية الرائدة في الصين.",
+        ],
+      },
+      F: {
+        name: "السياحة العلاجية الدولية",
+        bullets: [
+          "تخطيط متكامل للسفر العلاجي عبر أكثر من 5 دول وأكثر من 14 تخصصاً طبياً.",
+          "يشمل القبول في المستشفى، وترتيبات السفر، والمتابعة الطبية بعد العلاج.",
+        ],
+      },
+      G: {
+        name: "التقييم السريع من فريق MedTrust",
+        bullets: [
+          "مراجعة سريعة لتقاريرك الطبية المرفوعة من قبل المختصين خلال 48–72 ساعة.",
+          "توضيح الخيارات العلاجية المتاحة بدقة قبل اتخاذ خطوتك التالية.",
+        ],
+      },
+      H: {
+        name: "برنامج تدريب الأطباء الدوليين",
+        bullets: [
+          "تدريب سريري عملي وإشراف مباشر من استشاريين في أكثر من 27 تخصصاً طبياً.",
+          "نظام تقديم منظم من 6 خطوات مع شهادة إتمام رسمية معتمدة.",
+        ],
+      },
+      I: {
+        name: "تنسيق رعاية المرضى داخل الصين",
+        bullets: [
+          "منسق مخصص لإدارة مواعيد المستشفى والترجمة الطبية والترتيبات اللوجستية.",
+          "دعم متواصل للمريض على مدار الساعة 24/7 منذ الوصول إلى الصين وحتى العودة للوطن.",
+        ],
+      },
+      J: {
+        name: "الإحالة للمستشفيات وتنسيق العلاج",
+        bullets: [
+          "اختيار مستقل للمستشفى والطبيب المختص بما يتناسب تماماً مع حالتك الطبية.",
+          "إرشاد متكامل عبر عملية إحالة سريرية منظمة من 8 خطوات.",
+        ],
+      },
+      K: {
+        name: "المساعدة الطبية الطارئة",
+        bullets: [
+          "تدخل سريع على مدار الساعة 24/7 للحالات الطبية الحرجة التي تتطلب رعاية فورية.",
+          "تنسيق الدخول الطارئ للمستشفى واستجابة الأطباء المختصين والإخلاء الطبي.",
+        ],
+      },
+      L: {
+        name: "خدمات الترجمة الطبية المتخصصة",
+        bullets: [
+          "مترجمون طبيون معتمدون لترجمة السجلات والتقارير الطبية بدقة بأكثر من 4 لغات.",
+          "مترجم طبي مرافق في المستشفى لضمان التواصل الدقيق بينك وبين أطبائك.",
+        ],
+      },
+      M: {
+        name: "التوثيق الطبي والإجراءات الإدارية",
+        bullets: [
+          "قائمة تدقيق من 7 خطوات لتجهيز ملفك الطبي الكامل لاعتماده في المستشفى.",
+          "إدارة الملف عبر مدير حالة مخصص لضمان بدء العلاج دون أي تأخير.",
+        ],
+      },
+    },
+    footerAbout:
+      "الريادة في التقنيات الطبية والأبحاث السريرية والرعاية الصحية الدولية الموثوقة بين الصين وبنغلاديش.",
+    footerOffices: "مكاتبنا",
+    chinaLabel: "مكتب الصين:",
+    chinaAddr:
+      "436، مبنى D، رقم 48 مركز غاوفو، طريق غونغهي الصناعي، باوان، شنتشن، قوانغدونغ، الصين. الرمز البريدي: 518000.",
+    dhakaLabel: "مكتب دكا:",
+    dhakaAddr:
+      "غرفة رقم 4، الطابق 11، برج ميدونا، 28 موهاخالي، دكا، بنغلاديش، الرمز البريدي: 1213.",
+    footerWebsites: "المواقع الإلكترونية الرسمية",
+    footerReady: "هل أنت مستعد للبدء ؟",
+    footerReadySub:
+      "لتقييم الحالات الطبية أو الإحالة للمستشفيات أو الاستفسار عن تدريب الأطباء، تواصل مع فريقنا مباشرة:",
+    emailPlaceholder: "أدخل البريد الإلكتروني أو الاستفسار",
+    contactBtn: "تواصل معنا",
+    copyright: "حقوق النشر © Square Med Tech | جميع الحقوق محفوظة",
+    waSupport: "دعم واتساب المباشر",
   },
 };
 
@@ -1252,7 +1819,7 @@ function NavbarAndHero({ lang, setLang, t, onNavigate }) {
               </button>
 
               {langMenu && (
-                <div className="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-[#0B2249] shadow-xl">
+                <div className="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-[#0B2249] shadow-xl">
                   {LANGUAGES.map((l) => (
                     <button
                       key={l.code}
@@ -1937,7 +2504,7 @@ function OfficialFooter({ t }) {
           </div>
 
           <div>
-            <h3 className="text-base font-extrabold text-white">{t.footerPortals}</h3>
+            <h3 className="text-base font-extrabold text-white">{t.footerWebsites}</h3>
             <ul className="mt-3.5 space-y-2.5 text-xs font-bold text-slate-200">
               <li>
                 <a href="https://www.squaremedtech.com" target="_blank" rel="noreferrer" className="hover:text-sky-300 hover:underline">
@@ -1947,6 +2514,11 @@ function OfficialFooter({ t }) {
               <li>
                 <a href="https://www.squaremedtrust.com" target="_blank" rel="noreferrer" className="hover:text-sky-300 hover:underline">
                   www.squaremedtrust.com
+                </a>
+              </li>
+              <li>
+                <a href="https://www.squareadvisory.com" target="_blank" rel="noreferrer" className="hover:text-sky-300 hover:underline">
+                  www.squareadvisory.com
                 </a>
               </li>
               <li>
@@ -2011,6 +2583,7 @@ export default function App() {
 
   return (
     <div
+      dir={lang === "AR" ? "rtl" : "ltr"}
       className="min-h-screen overflow-x-hidden bg-white text-[#0B2249]"
       style={{ fontFamily: "'Manrope', system-ui, sans-serif" }}
     >
