@@ -2493,10 +2493,10 @@ const SOCIAL_LINKS = [
 const OFFICIAL_WEBSITES = [
   { label: "www.squaremedtech.com", url: "https://www.squaremedtech.com" },
   { label: "www.squaremedtrust.com", url: "https://www.squaremedtrust.com" },
-  { label: "www.squareadvisory.com", url: "https://www.squareadvisory.com" },
+  { label: "www.squareadvisory.org", url: "https://www.squareadvisory.org" },
   { label: "www.jnlsmt.org", url: "https://www.jnlsmt.org" },
   { label: "www.squareedutrust.com", url: "https://www.squareedutrust.com" },
-  { label: "www.greatsquare.com", url: "https://www.greatsquare.com" },
+  { label: "www.greatsquaremed.com", url: "https://www.greatsquaremed.com" },
 ];
 
 /* ---------- Official Footer - Four Columns ---------- */
