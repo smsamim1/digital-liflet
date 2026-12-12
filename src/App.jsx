@@ -26,7 +26,7 @@ const TRANSLATIONS = {
       partners: "Partners",
       blogs: "Blogs",
     },
-    heroTitle: "International Medical Training & Mentorship",
+    heroTitle: "Your Global Partner for Better Medical Care",
     heroSub:
       "Uniting multidisciplinary clinicians, biomedical engineers, and premier clinical institutions to deliver trusted patient care and medical research.",
     teamBadge: "OUR MULTIDISCIPLINARY TEAM",
