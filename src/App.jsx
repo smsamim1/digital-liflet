@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const WA = "https://wa.me/8619811976744";
+const WA = "https://wa.me/8619512736464";
 const wa = (t) => `${WA}?text=${encodeURIComponent(t)}`;
 
 /* ---------- Complete Top-to-Bottom Translations (EN, BN, ZH, ID, HI, RU, FR, AR) ---------- */
@@ -2564,15 +2564,15 @@ function OfficialFooter({ t }) {
             <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-slate-200">
               <li className="flex items-center gap-2.5">
                 <span className="text-sky-400">📞</span>
-                <a href="tel:+8619811976744" className="font-bold hover:text-sky-300">
-                  +86 19811976744
+                <a href="tel:+8619512736464" className="font-bold hover:text-sky-300">
+                  (+86) 19512736464
                 </a>
               </li>
 
               <li className="flex items-center gap-2.5">
                 <span className="text-sky-400">✉️</span>
-                <a href="mailto:product@squaremedtech.com" className="font-bold hover:text-sky-300">
-                  product@squaremedtech.com
+                <a href="mailto:info@squaremedtech.com" className="font-bold hover:text-sky-300">
+                  info@squaremedtech.com
                 </a>
               </li>
 
